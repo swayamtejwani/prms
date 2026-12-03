@@ -243,7 +243,7 @@ class PRMS_Setup_Command {
 			$item = 'services' === $slug ? $services : $this->find_page_item( $items, $pages[ $slug ], $slug, $services );
 
 			if ( $item ) {
-				$this->prepare_menu_item( $item, 'services' === $slug ? $services_url : '', $dry_run );
+				$this->prepare_menu_item( $item, 'services' === $slug ? $services_url : '', 'digitalmarketing' === $slug ? 'Digital Marketing' : '', $dry_run );
 				$managed[ $slug ] = (int) $item->ID;
 				continue;
 			}
@@ -264,6 +264,10 @@ class PRMS_Setup_Command {
 						'menu-item-object'    => 'page',
 						'menu-item-type'      => 'post_type',
 					);
+
+				if ( 'digitalmarketing' === $slug ) {
+					$details['menu-item-title'] = 'Digital Marketing';
+				}
 
 				$item_id = wp_update_nav_menu_item(
 					$menu_id,
@@ -352,9 +356,10 @@ class PRMS_Setup_Command {
 	 *
 	 * @param WP_Post $item Existing item.
 	 * @param string  $services_url Services destination when applicable.
+	 * @param string  $label Required menu label when applicable.
 	 * @param bool    $dry_run Whether to preview changes.
 	 */
-	private function prepare_menu_item( $item, $services_url, $dry_run ) {
+	private function prepare_menu_item( $item, $services_url, $label, $dry_run ) {
 		$post = array();
 		$meta = array();
 
@@ -363,6 +368,9 @@ class PRMS_Setup_Command {
 		}
 		if ( $item->menu_item_parent ) {
 			$meta['_menu_item_menu_item_parent'] = '0';
+		}
+		if ( $label && $label !== $item->post_title ) {
+			$post['post_title'] = $label;
 		}
 		if ( $services_url ) {
 			if ( 'Services' !== $item->post_title ) {
@@ -383,6 +391,9 @@ class PRMS_Setup_Command {
 
 		if ( $post || $meta ) {
 			WP_CLI::log( sprintf( 'Update managed menu item #%d (%s)%s.', $item->ID, $item->title, $services_url ? ' to point to ' . $services_url : ' for primary navigation' ) );
+		}
+		if ( $label && isset( $post['post_title'] ) ) {
+			WP_CLI::log( sprintf( 'Set the navigation label to %s.', $label ) );
 		}
 		if ( $dry_run ) {
 			return;

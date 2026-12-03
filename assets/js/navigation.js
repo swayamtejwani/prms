@@ -1,6 +1,37 @@
 const prmsHeader = document.querySelector('[data-prms-header]');
 const prmsMenuToggle = prmsHeader?.querySelector('.prms-header__toggle');
 
+const prmsSectionLink = prmsHeader?.querySelector('[data-prms-services-link]');
+
+if (prmsSectionLink) {
+	const sectionItem = prmsSectionLink.parentElement;
+	const homeLinks = [...prmsHeader.querySelectorAll('.prms-header__menu > .current-menu-item > a')]
+		.map((link) => ({ link, current: link.getAttribute('aria-current') }));
+
+	const syncSection = () => {
+		const active = window.location.hash === '#services';
+
+		sectionItem.classList.toggle('current-menu-item', active);
+		if (active) {
+			prmsSectionLink.setAttribute('aria-current', 'location');
+		} else {
+			prmsSectionLink.removeAttribute('aria-current');
+		}
+
+		homeLinks.forEach(({ link, current }) => {
+			link.parentElement.classList.toggle('current-menu-item', !active);
+			if (active || current === null) {
+				link.removeAttribute('aria-current');
+			} else {
+				link.setAttribute('aria-current', current);
+			}
+		});
+	};
+
+	window.addEventListener('hashchange', syncSection);
+	syncSection();
+}
+
 if (prmsMenuToggle) {
 	const panel = document.getElementById(prmsMenuToggle.getAttribute('aria-controls'));
 	const compact = window.matchMedia('(max-width: 1200px)');
