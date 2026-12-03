@@ -1,0 +1,4 @@
+.prms-container {
+	inline-size: min(var(--layout-content-width), calc(100% - 2 * var(--layout-gutter)));
+	margin-inline: auto;
+}

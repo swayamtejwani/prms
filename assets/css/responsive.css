@@ -1,0 +1,18 @@
+/* Provisional gutters pending mobile design review. */
+@media (max-width: 1024px) {
+	:root {
+		--layout-gutter: var(--space-24);
+	}
+}
+
+@media (max-width: 768px) {
+	:root {
+		--layout-gutter: var(--space-20);
+	}
+}
+
+@media (max-width: 480px) {
+	:root {
+		--layout-gutter: var(--space-16);
+	}
+}

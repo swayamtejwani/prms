@@ -1,0 +1,57 @@
+# PRMS design system
+
+Use the finalized website frames for page styling and the brand component library for explicitly requested brand variants. This foundation uses the supplied Figma measurements and prepares components for future templates.
+
+## Color and typography
+
+`assets/css/variables.css` defines the exact red, navy, neutral and status palettes. Use semantic properties such as `--color-primary`, `--color-heading`, `--color-text` and `--color-border` in component styles.
+
+Manrope is the heading family. Inter is the default website body and UI family. The local Latin upright variable WOFF2 files come from Google Fonts and carry their respective SIL Open Font License notices in `assets/fonts/`. Characters outside their coverage use the browser's font fallback.
+
+| Scale | Size / line height | Weight | Tracking |
+| --- | --- | --- | --- |
+| Display XL | 72px / 80px | 800 | -2px |
+| Display L | 56px / 64px | 700 | -1.5px |
+| H1 | 48px / 56px | 700 | -1px |
+| H2 | 36px / 44px | 700 | -0.5px |
+| H3 | 28px / 36px | 600 | -0.3px |
+| H4 | 22px / 30px | 600 | -0.2px |
+| Body Large | 18px / 28px | 400 | normal |
+| Body Medium | 16px / 24px | 400 | normal |
+| Body Small | 14px / 20px | 400 | normal |
+| Caption | 12px / 16px | 500 | 0.2px |
+| Overline | 12px / 16px | 700 | 1.5px |
+| Button | 16px / 24px | 600 | 0.3px |
+
+Each scale entry exposes size, line height, weight and tracking properties under `--type-*`, and has a `.prms-type-*` utility. Choose heading tags by document hierarchy and apply a utility when the frame calls for a different visual size.
+
+Use `.prms-hero-heading`, `.prms-hero-description` and `.prms-hero-eyebrow` for website hero typography. Apply `.prms-nav-link` and `aria-current="page"` to current-page navigation links.
+
+## Layout
+
+Use `.prms-container` inside full-width sections. Its content box reaches 1200px at a 1440px viewport with 120px on each side. At narrower widths the container contracts to retain the minimum gutter.
+
+The provisional responsive reference widths are 1200px, 1024px, 768px and 480px. The default 32px minimum gutter also applies at 1200px. The gutter changes to 24px at 1024px, 20px at 768px and 16px at 480px. Revisit these values against the mobile Figma frames.
+
+Spacing tokens under `--space-*` cover 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96 and 120px. Radius tokens under `--radius-*` cover 4, 8 and 10px. The layout tokens also capture the 80px header, 140 × 50px logo, 24px navigation gap, 12px header CTA gap and 64px hero gap.
+
+## Buttons
+
+Combine `.prms-btn` with one of `--primary`, `--secondary`, `--outline` or `--text` using the full `prms-btn` prefix. Use `.prms-btn__icon` on 16px icons and hide decorative icons from assistive technology. The website outline is transparent by default. Set its `--button-background` to `var(--color-background)` when a section calls for a white fill.
+
+Add `.prms-btn--large` for the Manrope library variant. The 100px library height is implemented as a minimum to let enlarged or wrapped text fit. Website buttons use intrinsic height. The verified neutral border alias supplies the gray for the large outline, since the brief gives no specific gray swatch.
+
+Use a native `button` with `disabled` for unavailable actions. For unavailable navigation, omit `href` and render an anchor with `role="link"` and `aria-disabled="true"`. An unavailable link also omits `tabindex` and click handlers. `aria-disabled` communicates the state to assistive technology. Omitting the navigation target and handlers makes the link inert without JavaScript.
+
+```html
+<button type="button" class="prms-btn prms-btn--primary" disabled>Submit</button>
+<a class="prms-btn prms-btn--outline" role="link" aria-disabled="true">View details</a>
+```
+
+Keyboard focus rings and disabled appearance supplement the supplied Figma styles.
+
+## WordPress integration
+
+Styles enqueue on the front end in this order: variables, reset, typography, layout, components, responsive. The vanilla JavaScript entry point loads in the footer. Asset versions use file modification times when available.
+
+The root `acf-json/` directory is ACF's default Local JSON location in the active theme. Add exported field groups when their implementation begins.

@@ -1,0 +1,93 @@
+.prms-btn {
+	--button-background: transparent;
+	--button-border: transparent;
+	--button-color: var(--color-secondary);
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-8);
+	max-inline-size: 100%;
+	padding: var(--space-12) var(--space-24);
+	border: 1px solid var(--button-border);
+	border-radius: var(--radius-4);
+	background-color: var(--button-background);
+	color: var(--button-color);
+	font: var(--type-button-weight) var(--type-body-small-size) / var(--type-body-small-line-height) var(--font-body);
+	text-align: center;
+	text-decoration: none;
+	overflow-wrap: anywhere;
+	cursor: pointer;
+}
+
+.prms-btn__icon {
+	flex: none;
+	inline-size: var(--space-16);
+	block-size: var(--space-16);
+}
+
+.prms-btn--primary {
+	--button-background: var(--color-primary);
+	--button-color: var(--color-button-on-solid);
+}
+
+.prms-btn--primary:hover:not(:disabled, [aria-disabled="true"]) {
+	--button-background: var(--color-primary-hover);
+}
+
+.prms-btn--secondary {
+	--button-background: var(--color-secondary);
+	--button-color: var(--color-button-on-solid);
+}
+
+.prms-btn--secondary:hover:not(:disabled, [aria-disabled="true"]) {
+	--button-background: var(--color-secondary-hover);
+}
+
+.prms-btn--outline {
+	--button-border: var(--color-button-outline-border);
+
+	border-width: 1.5px;
+}
+
+.prms-btn--text {
+	--button-color: var(--color-primary);
+}
+
+.prms-btn--text:hover:not(:disabled, [aria-disabled="true"]) {
+	--button-color: var(--color-primary-hover);
+}
+
+.prms-btn--large {
+	min-block-size: 100px;
+	padding: 14px 28px;
+	border-radius: var(--radius-10);
+	font-family: var(--font-heading);
+	font-size: var(--type-button-size);
+	line-height: var(--type-button-line-height);
+	letter-spacing: var(--type-button-tracking);
+}
+
+.prms-btn--large.prms-btn--outline {
+	--button-background: var(--color-background);
+	--button-border: var(--color-button-large-outline-border);
+
+	border-width: 1px;
+}
+
+.prms-btn--large.prms-btn--outline:hover:not(:disabled, [aria-disabled="true"]) {
+	--button-background: var(--color-bg-light);
+}
+
+/* Accessibility states supplement the Figma variants. */
+.prms-btn:focus-visible {
+	outline: 2px solid var(--color-focus-ring);
+	outline-offset: 2px;
+	box-shadow: 0 0 0 2px var(--color-background);
+}
+
+.prms-btn:disabled,
+.prms-btn[aria-disabled="true"] {
+	opacity: 0.55;
+	cursor: not-allowed;
+}

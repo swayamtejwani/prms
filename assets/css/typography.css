@@ -1,0 +1,160 @@
+@font-face {
+	font-family: 'Inter';
+	src: url('../fonts/inter-latin-variable.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Manrope';
+	src: url('../fonts/manrope-latin-variable.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 200 800;
+	font-display: swap;
+}
+
+body {
+	background-color: var(--color-background);
+	color: var(--color-text);
+	font-family: var(--font-body);
+	font-size: var(--type-body-medium-size);
+	line-height: var(--type-body-medium-line-height);
+}
+
+h1, h2, h3, h4, h5, h6,
+.prms-type-display-xl, .prms-type-display-l,
+.prms-type-h1, .prms-type-h2, .prms-type-h3, .prms-type-h4,
+.prms-hero-heading {
+	color: var(--color-heading);
+	font-family: var(--font-heading);
+}
+
+.prms-type-body-large, .prms-type-body-medium, .prms-type-body-small,
+.prms-type-caption, .prms-type-overline, .prms-type-button {
+	font-family: var(--font-body);
+}
+
+.prms-type-display-xl {
+	font-size: var(--type-display-xl-size);
+	line-height: var(--type-display-xl-line-height);
+	font-weight: var(--type-display-xl-weight);
+	letter-spacing: var(--type-display-xl-tracking);
+}
+
+.prms-type-display-l {
+	font-size: var(--type-display-l-size);
+	line-height: var(--type-display-l-line-height);
+	font-weight: var(--type-display-l-weight);
+	letter-spacing: var(--type-display-l-tracking);
+}
+
+h1,
+.prms-type-h1 {
+	font-size: var(--type-h1-size);
+	line-height: var(--type-h1-line-height);
+	font-weight: var(--type-h1-weight);
+	letter-spacing: var(--type-h1-tracking);
+}
+
+h2,
+.prms-type-h2 {
+	font-size: var(--type-h2-size);
+	line-height: var(--type-h2-line-height);
+	font-weight: var(--type-h2-weight);
+	letter-spacing: var(--type-h2-tracking);
+}
+
+h3,
+.prms-type-h3 {
+	font-size: var(--type-h3-size);
+	line-height: var(--type-h3-line-height);
+	font-weight: var(--type-h3-weight);
+	letter-spacing: var(--type-h3-tracking);
+}
+
+h4,
+.prms-type-h4 {
+	font-size: var(--type-h4-size);
+	line-height: var(--type-h4-line-height);
+	font-weight: var(--type-h4-weight);
+	letter-spacing: var(--type-h4-tracking);
+}
+
+.prms-type-body-large {
+	font-size: var(--type-body-large-size);
+	line-height: var(--type-body-large-line-height);
+	font-weight: var(--type-body-large-weight);
+	letter-spacing: var(--type-body-large-tracking);
+}
+
+.prms-type-body-medium {
+	font-size: var(--type-body-medium-size);
+	line-height: var(--type-body-medium-line-height);
+	font-weight: var(--type-body-medium-weight);
+	letter-spacing: var(--type-body-medium-tracking);
+}
+
+.prms-type-body-small {
+	font-size: var(--type-body-small-size);
+	line-height: var(--type-body-small-line-height);
+	font-weight: var(--type-body-small-weight);
+	letter-spacing: var(--type-body-small-tracking);
+}
+
+.prms-type-caption {
+	font-size: var(--type-caption-size);
+	line-height: var(--type-caption-line-height);
+	font-weight: var(--type-caption-weight);
+	letter-spacing: var(--type-caption-tracking);
+}
+
+.prms-type-overline {
+	font-size: var(--type-overline-size);
+	line-height: var(--type-overline-line-height);
+	font-weight: var(--type-overline-weight);
+	letter-spacing: var(--type-overline-tracking);
+}
+
+.prms-type-button {
+	font-size: var(--type-button-size);
+	line-height: var(--type-button-line-height);
+	font-weight: var(--type-button-weight);
+	letter-spacing: var(--type-button-tracking);
+}
+
+.prms-hero-heading {
+	font-size: var(--type-h1-size);
+	font-weight: var(--type-display-xl-weight);
+	line-height: 1.15;
+	letter-spacing: normal;
+}
+
+.prms-hero-description,
+.prms-hero-eyebrow,
+.prms-nav-link {
+	font-family: var(--font-body);
+}
+
+.prms-hero-description {
+	font-size: var(--type-body-medium-size);
+	font-weight: var(--type-body-medium-weight);
+	line-height: 1.6;
+}
+
+.prms-nav-link {
+	font-size: var(--type-body-small-size);
+	font-weight: var(--type-caption-weight);
+}
+
+.prms-nav-link[aria-current]:not([aria-current="false"]),
+.current-menu-item > .prms-nav-link {
+	color: var(--color-primary);
+	font-weight: var(--type-overline-weight);
+}
+
+.prms-hero-eyebrow {
+	font-size: var(--type-overline-size);
+	font-weight: var(--type-overline-weight);
+	text-transform: uppercase;
+}
