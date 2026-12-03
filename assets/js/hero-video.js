@@ -7,14 +7,15 @@
 		return;
 	}
 
-	const playLabel = toggle.querySelector('[data-prms-hero-play]');
-	const pauseLabel = toggle.querySelector('[data-prms-hero-pause]');
+	const playIcon = toggle.querySelector('[data-prms-hero-play]');
+	const pauseIcon = toggle.querySelector('[data-prms-hero-pause]');
 	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-	const syncLabel = () => {
+	const syncControl = () => {
 		const paused = video.paused || video.ended;
-		playLabel.hidden = !paused;
-		pauseLabel.hidden = paused;
+		playIcon.toggleAttribute('hidden', !paused);
+		pauseIcon.toggleAttribute('hidden', paused);
+		toggle.setAttribute('aria-label', paused ? toggle.dataset.playLabel : toggle.dataset.pauseLabel);
 	};
 
 	const showFallback = () => {
@@ -28,13 +29,13 @@
 			if (video.error) {
 				showFallback();
 			} else {
-				syncLabel();
+				syncControl();
 			}
 		});
 	};
 
-	for (const event of ['play', 'pause', 'ended']) {
-		video.addEventListener(event, syncLabel);
+	for (const event of ['play', 'playing', 'pause', 'ended']) {
+		video.addEventListener(event, syncControl);
 	}
 	video.addEventListener('error', showFallback);
 
@@ -66,5 +67,5 @@
 		video.autoplay = true;
 		playVideo();
 	}
-	syncLabel();
+	syncControl();
 })();

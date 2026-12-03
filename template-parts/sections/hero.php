@@ -100,9 +100,16 @@ if ( '' === $prms_heading ) {
 							poster="<?php echo esc_url( $prms_poster ); ?>"
 						<?php endif; ?>
 					></video>
-					<button class="prms-btn prms-btn--secondary prms-hero__video-toggle" type="button" aria-controls="prms-home-hero-video" hidden>
-						<span data-prms-hero-play><?php esc_html_e( 'Play video', 'prms' ); ?></span>
-						<span data-prms-hero-pause hidden><?php esc_html_e( 'Pause video', 'prms' ); ?></span>
+					<button class="prms-hero__video-toggle" type="button" aria-controls="prms-home-hero-video"
+						aria-label="<?php esc_attr_e( 'Play video', 'prms' ); ?>"
+						data-play-label="<?php esc_attr_e( 'Play video', 'prms' ); ?>"
+						data-pause-label="<?php esc_attr_e( 'Pause video', 'prms' ); ?>" hidden>
+						<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-prms-hero-play>
+							<path d="M8 5v14l11-7z"/>
+						</svg>
+						<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" data-prms-hero-pause hidden>
+							<path d="M7 5h4v14H7zm6 0h4v14h-4z"/>
+						</svg>
 					</button>
 				<?php endif; ?>
 			</div>

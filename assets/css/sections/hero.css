@@ -105,13 +105,36 @@
 .prms-hero__video-toggle {
 	position: absolute;
 	z-index: 2;
-	inset-block-end: var(--space-24);
-	inset-inline-start: var(--space-24);
+	inset: 50% auto auto 50%;
+	display: grid;
+	place-items: center;
+	inline-size: 56px;
+	block-size: 56px;
+	padding: 0;
+	transform: translate(-50%, -50%);
+	border: 1px solid color-mix(in srgb, var(--color-white) 40%, transparent);
+	border-radius: 50%;
+	background-color: rgb(0 0 0 / 55%);
+	color: var(--color-white);
+	cursor: pointer;
+	transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.prms-hero__video-toggle:hover {
+	border-color: color-mix(in srgb, var(--color-white) 70%, transparent);
+	background-color: rgb(0 0 0 / 75%);
 }
 
 .prms-hero__video-toggle:focus-visible {
-	outline-color: var(--color-white);
+	outline: 2px solid var(--color-white);
+	outline-offset: 2px;
 	box-shadow: 0 0 0 2px var(--color-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.prms-hero__video-toggle {
+		transition: none;
+	}
 }
 
 .prms-hero [hidden] {
