@@ -1,0 +1,31 @@
+{
+	"key": "group_prms_header_settings",
+	"title": "Header Settings",
+	"fields": [
+		{
+			"key": "field_prms_header_find_job_link",
+			"label": "Find a Job",
+			"name": "header_find_job_link",
+			"type": "link",
+			"return_format": "array"
+		},
+		{
+			"key": "field_prms_header_hire_talent_link",
+			"label": "Hire Talent",
+			"name": "header_hire_talent_link",
+			"type": "link",
+			"return_format": "array"
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "options_page",
+				"operator": "==",
+				"value": "prms-theme-settings"
+			}
+		]
+	],
+	"active": true,
+	"modified": 1796299200
+}

@@ -52,6 +52,8 @@ Keyboard focus rings and disabled appearance supplement the supplied Figma style
 
 ## WordPress integration
 
-Styles enqueue on the front end in this order: variables, reset, typography, layout, components, responsive. The vanilla JavaScript entry point loads in the footer. Asset versions use file modification times when available.
+Styles enqueue on the front end in this order: variables, reset, typography, layout, components, responsive, header. The vanilla JavaScript entry point and navigation script load in the footer. Asset versions use file modification times when available.
 
-The root `acf-json/` directory is ACF's default Local JSON location in the active theme. Add exported field groups when their implementation begins.
+The root `acf-json/` directory is ACF's default Local JSON location in the active theme. Header Settings defines two Link fields on Theme Settings. Assign a WordPress menu to the Primary location and fill in the links to display the calls to action. WordPress Custom Logo overrides the original logo exported from Figma.
+
+The provisional header switches to its compact layout at 1200px and below. The menu disclosure supports Escape and returns focus to the controlling button. Submenu disclosures keep the parent page link independently accessible. The navigation and links remain available if JavaScript is disabled.

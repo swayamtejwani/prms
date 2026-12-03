@@ -26,7 +26,7 @@ function prms_asset_version( $asset ) {
 function prms_enqueue_assets() {
 	$dependencies = array();
 
-	foreach ( array( 'variables', 'reset', 'typography', 'layout', 'components', 'responsive' ) as $layer ) {
+	foreach ( array( 'variables', 'reset', 'typography', 'layout', 'components', 'responsive', 'header' ) as $layer ) {
 		$handle = 'prms-' . $layer;
 		$asset  = 'assets/css/' . $layer . '.css';
 
@@ -37,5 +37,8 @@ function prms_enqueue_assets() {
 
 	$script = 'assets/js/main.js';
 	wp_enqueue_script( 'prms-main', get_theme_file_uri( $script ), array(), prms_asset_version( $script ), true );
+
+	$navigation = 'assets/js/navigation.js';
+	wp_enqueue_script( 'prms-navigation', get_theme_file_uri( $navigation ), array(), prms_asset_version( $navigation ), true );
 }
 add_action( 'wp_enqueue_scripts', 'prms_enqueue_assets' );

@@ -1,0 +1,191 @@
+.prms-header {
+	background: var(--color-background);
+	border-block-end: 1px solid var(--color-header-border);
+}
+
+.prms-header__inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	column-gap: var(--space-24);
+	min-block-size: calc(var(--layout-header-height) - 1px);
+}
+
+.prms-header__brand {
+	flex: 0 1 var(--layout-logo-width);
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
+.prms-header__brand img {
+	display: block;
+	inline-size: var(--layout-logo-width);
+	block-size: var(--layout-logo-height);
+	object-fit: contain;
+}
+
+.prms-header__panel {
+	display: contents;
+}
+
+.prms-header [hidden] {
+	display: none;
+}
+
+.prms-header__menu,
+.prms-header .sub-menu {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.prms-header__menu,
+.prms-header__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+.prms-header__menu {
+	column-gap: var(--layout-nav-gap);
+}
+
+.prms-header__actions {
+	gap: var(--layout-header-cta-gap);
+}
+
+.prms-header__actions .prms-btn {
+	line-height: normal;
+}
+
+.prms-header__actions .prms-btn--primary {
+	border-width: 0;
+}
+
+.prms-header__menu a {
+	display: inline-block;
+	max-inline-size: 100%;
+	padding-block: var(--space-8);
+	color: var(--color-secondary);
+	font-family: var(--font-body);
+	font-size: var(--type-body-small-size);
+	font-weight: var(--type-caption-weight);
+	line-height: normal;
+	text-decoration: none;
+	overflow-wrap: anywhere;
+}
+
+.prms-header__menu :is(.current-menu-item, .current-menu-ancestor) > a {
+	color: var(--color-primary);
+	font-weight: var(--type-overline-weight);
+}
+
+.prms-header__menu a:hover {
+	color: var(--color-primary);
+}
+
+.prms-header__brand a:focus-visible,
+.prms-header__menu a:focus-visible,
+.prms-header button:focus-visible {
+	outline: 2px solid var(--color-focus-ring);
+	outline-offset: 2px;
+}
+
+.prms-header__toggle,
+.prms-header__submenu-toggle {
+	display: inline-grid;
+	place-items: center;
+	vertical-align: middle;
+	padding: var(--space-4);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-4);
+	background: var(--color-background);
+	color: var(--color-secondary);
+	cursor: pointer;
+}
+
+.prms-header__toggle {
+	inline-size: calc(var(--space-40) + var(--space-4));
+	block-size: calc(var(--space-40) + var(--space-4));
+}
+
+.prms-header__hamburger {
+	inline-size: var(--space-20);
+	block-size: var(--space-12);
+	border-block: 2px solid;
+}
+
+.prms-header__hamburger::after {
+	display: block;
+	margin-block-start: 3px;
+	border-block-start: 2px solid;
+	content: "";
+}
+
+.prms-header__submenu-toggle {
+	inline-size: var(--space-24);
+	block-size: var(--space-24);
+	margin-inline-start: var(--space-4);
+}
+
+.prms-header__submenu-toggle::after {
+	inline-size: var(--space-8);
+	block-size: var(--space-8);
+	border-inline-end: 2px solid;
+	border-block-end: 2px solid;
+	transform: translateY(-2px) rotate(45deg);
+	content: "";
+}
+
+.prms-header__submenu-toggle[aria-expanded="true"]::after {
+	transform: translateY(2px) rotate(225deg);
+}
+
+.prms-header .sub-menu {
+	padding-inline-start: var(--space-16);
+}
+
+@media (min-width: 1201px) {
+	.prms-header__menu > li {
+		position: relative;
+		min-inline-size: 0;
+	}
+
+	.prms-header__menu > li > .prms-header__submenu {
+		position: absolute;
+		z-index: 2;
+		inset-block-start: 100%;
+		inset-inline-start: 0;
+		inline-size: max-content;
+		max-inline-size: min(240px, 85vw);
+		min-inline-size: 180px;
+		padding: var(--space-8) var(--space-16);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-4);
+		background: var(--color-background);
+	}
+
+	.prms-header__menu > li:nth-last-child(-n+4) > .prms-header__submenu {
+		inset-inline: auto 0;
+	}
+}
+
+@media (max-width: 1200px) {
+	.prms-header__panel {
+		display: grid;
+		flex: 0 0 100%;
+		gap: var(--space-16);
+		min-inline-size: 0;
+		padding-block: var(--space-8) var(--space-24);
+	}
+
+	.prms-header__menu {
+		display: block;
+	}
+
+	.prms-header__submenu-toggle {
+		inline-size: var(--space-32);
+		block-size: var(--space-32);
+	}
+}
