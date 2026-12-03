@@ -26,7 +26,7 @@ function prms_asset_version( $asset ) {
 function prms_enqueue_assets() {
 	$dependencies = array();
 
-	foreach ( array( 'variables', 'reset', 'typography', 'layout', 'components', 'responsive', 'header' ) as $layer ) {
+	foreach ( array( 'variables', 'reset', 'typography', 'layout', 'components', 'responsive', 'header', 'footer' ) as $layer ) {
 		$handle = 'prms-' . $layer;
 		$asset  = 'assets/css/' . $layer . '.css';
 

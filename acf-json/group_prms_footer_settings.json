@@ -1,0 +1,107 @@
+{
+	"key": "group_prms_footer_settings",
+	"title": "Footer Settings",
+	"fields": [
+		{
+			"key": "field_prms_footer_logo",
+			"label": "Footer Logo",
+			"name": "footer_logo",
+			"type": "image",
+			"return_format": "id"
+		},
+		{
+			"key": "field_prms_footer_description",
+			"label": "Description",
+			"name": "footer_description",
+			"type": "textarea",
+			"default_value": "PRMS — Your Partner in Placement, Staffing & HR Consulting."
+		},
+		{
+			"key": "field_prms_footer_linkedin_url",
+			"label": "LinkedIn URL",
+			"name": "footer_linkedin_url",
+			"type": "url"
+		},
+		{
+			"key": "field_prms_footer_twitter_url",
+			"label": "Twitter URL",
+			"name": "footer_twitter_url",
+			"type": "url"
+		},
+		{
+			"key": "field_prms_footer_facebook_url",
+			"label": "Facebook URL",
+			"name": "footer_facebook_url",
+			"type": "url"
+		},
+		{
+			"key": "field_prms_footer_services_heading",
+			"label": "Services Heading",
+			"name": "footer_services_heading",
+			"type": "text",
+			"default_value": "Services"
+		},
+		{
+			"key": "field_prms_footer_company_heading",
+			"label": "Company Heading",
+			"name": "footer_company_heading",
+			"type": "text",
+			"default_value": "Company"
+		},
+		{
+			"key": "field_prms_footer_resources_heading",
+			"label": "Resources Heading",
+			"name": "footer_resources_heading",
+			"type": "text",
+			"default_value": "Resources"
+		},
+		{
+			"key": "field_prms_footer_show_scam_alert",
+			"label": "Show Scam Alert",
+			"name": "footer_show_scam_alert",
+			"type": "true_false",
+			"default_value": 1,
+			"ui": 1
+		},
+		{
+			"key": "field_prms_footer_scam_alert_message",
+			"label": "Scam Alert Message",
+			"name": "footer_scam_alert_message",
+			"type": "textarea",
+			"default_value": "SCAM ALERT: PRMS never charges candidates for job placements. Beware of recruitment scams or individuals fraudulently asking for payments under our brand. Report suspicious activity."
+		},
+		{
+			"key": "field_prms_footer_email",
+			"label": "Email",
+			"name": "footer_email",
+			"type": "email",
+			"default_value": "info@prms.co.in"
+		},
+		{
+			"key": "field_prms_footer_copyright",
+			"label": "Copyright",
+			"name": "footer_copyright",
+			"type": "text",
+			"default_value": "© {year} PR Management Solutions. All rights reserved.",
+			"instructions": "Use {year} to show the current year in the site's timezone."
+		},
+		{
+			"key": "field_prms_footer_developer_credit",
+			"label": "Developer Credit",
+			"name": "footer_developer_credit",
+			"type": "link",
+			"return_format": "array"
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "options_page",
+				"operator": "==",
+				"value": "prms-theme-settings"
+			}
+		]
+	],
+	"active": true,
+	"modified": 1796299200
+}

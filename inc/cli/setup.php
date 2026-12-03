@@ -87,6 +87,8 @@ class PRMS_Setup_Command {
 		}
 
 		$this->setup_header_links( $pages, $dry_run );
+		$this->setup_footer_menus( $pages, $dry_run );
+		$this->setup_footer_settings( $dry_run );
 
 		WP_CLI::success( $dry_run ? 'Dry run complete. No changes written by PRMS setup.' : 'PRMS setup complete.' );
 	}
@@ -203,7 +205,7 @@ class PRMS_Setup_Command {
 		);
 
 		if ( false === $items ) {
-			WP_CLI::error( 'Could not read Primary Menu items.' );
+			WP_CLI::error( 'Could not read items for menu #' . $menu_id . '.' );
 		}
 
 		return $items;
@@ -469,6 +471,179 @@ class PRMS_Setup_Command {
 			$saved = get_field( $key, 'option', false );
 			if ( ! is_array( $saved ) || $label !== ( $saved['title'] ?? null ) || $url !== ( $saved['url'] ?? null ) ) {
 				WP_CLI::error( 'Could not save the ACF header link ' . $label . '.' );
+			}
+		}
+	}
+
+	/**
+	 * Fill the footer menu locations and their missing items.
+	 *
+	 * @param array $pages Setup page IDs keyed by slug.
+	 * @param bool  $dry_run Whether to preview changes.
+	 */
+	private function setup_footer_menus( $pages, $dry_run ) {
+		$services = array();
+		foreach ( array( 'Recruitment & Staffing', 'Executive Search', 'Contract Staffing', 'Payroll Management', 'HR Consulting' ) as $title ) {
+			$services[ $title ] = array( 'url' => home_url( '/#services' ) );
+		}
+
+		$resources  = array();
+		$privacy_id = (int) get_option( 'wp_page_for_privacy_policy' );
+		foreach ( array(
+			'privacy-policy'       => 'Privacy Policy',
+			'terms-of-service'     => 'Terms of Service',
+			'sitemap'              => 'Sitemap',
+			'grievance-redressal' => 'Grievance Redressal',
+		) as $slug => $title ) {
+			$page = 'privacy-policy' === $slug && $privacy_id ? get_post( $privacy_id ) : null;
+			if ( ! $page || 'page' !== $page->post_type || 'publish' !== $page->post_status ) {
+				$page = get_page_by_path( $slug, OBJECT, array( 'page' ) );
+			}
+			$resources[ $title ] = $page && 'publish' === $page->post_status && get_permalink( $page->ID )
+				? array( 'page' => (int) $page->ID )
+				: array();
+		}
+
+		$menus = array(
+			'footer_services'  => array( 'Footer Services', $services ),
+			'footer_company'   => array(
+				'Footer Company',
+				array(
+					'About Us'    => array( 'page' => $pages['about'] ),
+					'Industries' => array( 'url' => home_url( '/#industries' ) ),
+					'Careers'     => array( 'page' => $pages['jobseekers'] ),
+					'Insights'    => array( 'page' => $pages['blog'] ),
+					'Contact'     => array( 'page' => $pages['contact'] ),
+				),
+			),
+			'footer_resources' => array( 'Footer Resources', $resources ),
+		);
+
+		$locations = get_nav_menu_locations();
+		$changed   = false;
+		foreach ( $menus as $location => list( $name, $links ) ) {
+			$assigned = ! empty( $locations[ $location ] ) ? wp_get_nav_menu_object( (int) $locations[ $location ] ) : false;
+			$menu     = $assigned ?: wp_get_nav_menu_object( $name );
+			$menu_id  = $menu ? (int) $menu->term_id : 0;
+
+			if ( ! $menu_id ) {
+				WP_CLI::log( 'Create ' . $name . ' menu.' );
+				if ( ! $dry_run ) {
+					$menu_id = wp_create_nav_menu( $name );
+					$this->require_id( $menu_id, 'Could not create ' . $name . ' menu' );
+				}
+			}
+
+			$items = $menu_id ? $this->get_menu_items( $menu_id ) : array();
+			foreach ( $links as $title => $destination ) {
+				if ( $this->has_footer_item( $items, $title, $destination, 'footer_services' === $location ) ) {
+					continue;
+				}
+				if ( ! $destination ) {
+					WP_CLI::warning( 'No verified destination for ' . $title . '. Footer link skipped.' );
+					continue;
+				}
+
+				WP_CLI::log( 'Add ' . $title . ' to ' . $name . '.' );
+				if ( $dry_run ) {
+					continue;
+				}
+
+				$item = isset( $destination['page'] )
+					? array(
+						'menu-item-type'      => 'post_type',
+						'menu-item-object'    => 'page',
+						'menu-item-object-id' => $destination['page'],
+					)
+					: array(
+						'menu-item-type' => 'custom',
+						'menu-item-url'  => $destination['url'],
+					);
+
+				$this->require_id(
+					wp_update_nav_menu_item(
+						$menu_id,
+						0,
+						$item + array(
+							'menu-item-title'  => wp_slash( $title ),
+							'menu-item-status' => 'publish',
+						)
+					),
+					'Could not add footer link ' . $title
+				);
+			}
+
+			if ( ! $assigned ) {
+				WP_CLI::log( 'Assign ' . $name . ' to ' . $location . '.' );
+				$locations[ $location ] = (int) $menu_id;
+				$changed                = true;
+			}
+		}
+
+		if ( $changed && ! $dry_run ) {
+			set_theme_mod( 'nav_menu_locations', $locations );
+			if ( get_nav_menu_locations() !== $locations ) {
+				WP_CLI::error( 'Could not assign the footer menu locations.' );
+			}
+		}
+	}
+
+	/**
+	 * Match existing footer items without rewriting editor-managed items.
+	 *
+	 * @param array  $items Existing menu items.
+	 * @param string $title Proposed label.
+	 * @param array  $destination Verified destination.
+	 * @param bool   $shared_url Whether distinct labels intentionally share a URL.
+	 * @return bool Whether the item already exists.
+	 */
+	private function has_footer_item( $items, $title, $destination, $shared_url ) {
+		$page_id = $destination['page'] ?? 0;
+		$url     = $page_id ? get_permalink( $page_id ) : ( $destination['url'] ?? '' );
+
+		foreach ( $items as $item ) {
+			if ( 0 === strcasecmp( trim( wp_specialchars_decode( $item->title ) ), $title ) ) {
+				return true;
+			}
+
+			if ( $shared_url ) {
+				continue;
+			}
+			if ( $page_id && 'post_type' === $item->type && 'page' === $item->object && $page_id === (int) $item->object_id ) {
+				return true;
+			}
+			if ( $url && untrailingslashit( $url ) === untrailingslashit( $item->url ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Store default footer copy for fields without a saved value.
+	 *
+	 * @param bool $dry_run Whether to preview changes.
+	 */
+	private function setup_footer_settings( $dry_run ) {
+		if ( ! function_exists( 'acf_add_options_page' ) || ! function_exists( 'update_field' ) ) {
+			WP_CLI::warning( 'ACF Pro is unavailable. Footer settings were skipped.' );
+			return;
+		}
+
+		foreach ( prms_footer_defaults() as $name => $value ) {
+			$option = 'options_' . $name;
+			$stored = get_option( $option, null );
+			if ( null !== $stored && ( is_bool( $value ) || '' !== trim( (string) $stored ) ) ) {
+				continue;
+			}
+
+			WP_CLI::log( 'Set the default for ' . $name . '.' );
+			if ( ! $dry_run ) {
+				update_field( 'field_prms_' . $name, $value, 'option' );
+				if ( (string) get_option( $option, null ) !== (string) $value ) {
+					WP_CLI::error( 'Could not save the default for ' . $name . '.' );
+				}
 			}
 		}
 	}

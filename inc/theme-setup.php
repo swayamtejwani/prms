@@ -31,8 +31,11 @@ function prms_setup() {
 
 	register_nav_menus(
 		array(
-			'primary' => __( 'Primary Menu', 'prms' ),
-			'footer'  => __( 'Footer Menu', 'prms' ),
+			'primary'          => __( 'Primary Menu', 'prms' ),
+			'footer'           => __( 'Footer Menu', 'prms' ),
+			'footer_services'  => __( 'Footer Services', 'prms' ),
+			'footer_company'   => __( 'Footer Company', 'prms' ),
+			'footer_resources' => __( 'Footer Resources', 'prms' ),
 		)
 	);
 }

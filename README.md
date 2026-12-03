@@ -17,4 +17,6 @@ The command creates or reuses **Primary Menu** and assigns it to the **Primary**
 
 Services uses the full homepage URL with the `#services` fragment. Setup retargets an existing matching Services item in place when available. The link reaches the intended section from any page once the homepage template contains `id="services"`.
 
-With ACF Pro active, setup fills empty **Find a Job** and **Hire Talent** links using the Jobseekers and Contact page permalinks. Configured values are preserved. If ACF Pro is unavailable, the command skips this step and can be run again after activation.
+Footer setup creates or reuses the Services, Company and Resources menus. The Services items share the provisional homepage anchor, and Industries uses the homepage `#industries` anchor. Setup reports Resources destinations it cannot verify and skips those items. The WordPress privacy policy setting takes precedence over the matching page slug.
+
+With ACF Pro active, setup fills empty header links and footer copy. It preserves existing values, including a disabled scam alert. In **Theme Settings → Footer Settings**, editors can override the footer logo, configure social profiles, or supply the developer credit link. The default developer credit appears as plain text until a URL is configured. The copyright field accepts `{year}`, which displays the current year in the WordPress site's timezone. Setup can be rerun after activating ACF Pro.
