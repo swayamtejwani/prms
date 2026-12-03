@@ -8,6 +8,7 @@
 - Use global CSS variables for design tokens, native CSS and vanilla JavaScript.
 - Follow WordPress coding standards. Sanitize input and escape output for its context.
 - Use accessible, semantic HTML.
+- Give the homepage Services section `id="services"` so the Primary Menu link works from the homepage and inner pages. Use smooth scrolling for the anchor, respect reduced-motion preferences, and add an appropriate scroll offset if fixed UI obscures the destination.
 - Get explicit approval before introducing dependencies.
 - Keep credentials, database dumps, WordPress core and premium plugin files out of Git.
 - Get explicit approval before committing or pushing.
