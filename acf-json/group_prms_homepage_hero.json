@@ -1,0 +1,81 @@
+{
+	"key": "group_prms_homepage_hero",
+	"title": "Homepage — Hero Section",
+	"fields": [
+		{
+			"key": "field_prms_hero_eyebrow",
+			"label": "Eyebrow",
+			"name": "hero_eyebrow",
+			"type": "text",
+			"default_value": "INDIAN WORKFORCE EXCELLENCE"
+		},
+		{
+			"key": "field_prms_hero_heading",
+			"label": "Heading",
+			"name": "hero_heading",
+			"type": "textarea",
+			"default_value": "Transforming HR Solutions for Business Success"
+		},
+		{
+			"key": "field_prms_hero_heading_highlight",
+			"label": "Heading Highlight",
+			"name": "hero_heading_highlight",
+			"type": "text",
+			"default_value": "Solutions"
+		},
+		{
+			"key": "field_prms_hero_description",
+			"label": "Description",
+			"name": "hero_description",
+			"type": "textarea",
+			"default_value": "Connecting businesses with the right talent through placement, staffing and HR consulting solutions."
+		},
+		{
+			"key": "field_prms_hero_primary_cta",
+			"label": "Primary CTA",
+			"name": "hero_primary_cta",
+			"type": "link",
+			"return_format": "array"
+		},
+		{
+			"key": "field_prms_hero_secondary_cta",
+			"label": "Secondary CTA",
+			"name": "hero_secondary_cta",
+			"type": "link",
+			"return_format": "array"
+		},
+		{
+			"key": "field_prms_hero_image",
+			"label": "Hero Video Poster / Fallback Image",
+			"name": "hero_image",
+			"type": "image",
+			"return_format": "id"
+		},
+		{
+			"key": "field_prms_hero_video",
+			"label": "Hero Video",
+			"name": "hero_video",
+			"type": "file",
+			"return_format": "id",
+			"mime_types": "mp4"
+		},
+		{
+			"key": "field_prms_hero_tagline",
+			"label": "Tagline",
+			"name": "hero_tagline",
+			"type": "text",
+			"default_value": "Placement · Staffing · HR Consulting"
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "page_type",
+				"operator": "==",
+				"value": "front_page"
+			}
+		]
+	],
+	"active": true,
+	"modified": 1796299200
+}

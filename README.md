@@ -20,3 +20,9 @@ Services uses the full homepage URL with the `#services` fragment. Setup retarge
 Footer setup creates or reuses the Services, Company and Resources menus. The Services items share the provisional homepage anchor, and Industries uses the homepage `#industries` anchor. Setup reports Resources destinations it cannot verify and skips those items. The WordPress privacy policy setting takes precedence over the matching page slug.
 
 With ACF Pro active, setup fills empty header links and footer copy. It preserves existing values, including a disabled scam alert. In **Theme Settings → Footer Settings**, editors can override the footer logo, configure social profiles, or supply the developer credit link. The default developer credit appears as plain text until a URL is configured. The copyright field accepts `{year}`, which displays the current year in the WordPress site's timezone. Setup can be rerun after activating ACF Pro.
+
+### Homepage hero
+
+Edit **Homepage — Hero Section** on the static front page. Setup fills fields that have no saved value and retains saved empty fields. The default buttons point to Contact and Jobseekers.
+
+The original MP4 and its WebP poster are bundled with the theme. Setup imports both into the Media Library when their ACF fields are unset and reuses the marked attachments. To replace them, edit **Hero Video** or **Hero Video Poster / Fallback Image** on Home. The bundled files also serve as fallbacks. The decorative video plays muted and inline, with a play/pause control. Visitors who prefer reduced motion can start it manually.

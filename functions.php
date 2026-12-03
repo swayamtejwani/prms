@@ -11,7 +11,7 @@ require_once __DIR__ . '/inc/theme-setup.php';
 require_once __DIR__ . '/inc/enqueue.php';
 require_once __DIR__ . '/inc/acf.php';
 require_once __DIR__ . '/inc/navigation.php';
-require_once __DIR__ . '/inc/navigation.php';
+require_once __DIR__ . '/inc/hero.php';
 
 if ( defined( 'WP_CLI' ) && WP_CLI && class_exists( 'WP_CLI' ) ) {
 	require_once __DIR__ . '/inc/cli/setup.php';

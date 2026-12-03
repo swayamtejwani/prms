@@ -89,6 +89,7 @@ class PRMS_Setup_Command {
 		$this->setup_header_links( $pages, $dry_run );
 		$this->setup_footer_menus( $pages, $dry_run );
 		$this->setup_footer_settings( $dry_run );
+		$this->setup_homepage_hero( $pages, $dry_run );
 
 		WP_CLI::success( $dry_run ? 'Dry run complete. No changes written by PRMS setup.' : 'PRMS setup complete.' );
 	}
@@ -646,6 +647,140 @@ class PRMS_Setup_Command {
 				}
 			}
 		}
+	}
+
+	/**
+	 * Fill unset ACF fields on the Home page.
+	 *
+	 * @param array $pages Setup page IDs keyed by slug.
+	 * @param bool  $dry_run Whether to preview changes.
+	 */
+	private function setup_homepage_hero( $pages, $dry_run ) {
+		if ( ! function_exists( 'acf_add_options_page' ) || ! function_exists( 'update_field' ) ) {
+			WP_CLI::warning( 'ACF Pro is unavailable. Homepage hero fields were skipped.' );
+			return;
+		}
+
+		$home_id = $pages['home'];
+		foreach ( prms_hero_defaults() as $name => $value ) {
+			$this->seed_hero_field( $home_id, $name, $value, $dry_run );
+		}
+
+		foreach ( prms_hero_ctas() as $name => list( $title, $slug ) ) {
+			if ( $home_id && metadata_exists( 'post', $home_id, $name ) ) {
+				continue;
+			}
+
+			$link = prms_hero_page_link( $title, $pages[ $slug ] );
+			if ( ! $link && ! $dry_run ) {
+				WP_CLI::warning( 'No permalink available for the homepage hero link to ' . $slug . '.' );
+				continue;
+			}
+
+			$this->seed_hero_field( $home_id, $name, $link, $dry_run );
+		}
+
+		$media = array(
+			'hero_video' => array( 'homepage-hero-video', prms_hero_video_asset(), 'video/mp4', __( 'PRMS Homepage Hero Video', 'prms' ) ),
+			'hero_image' => array( 'homepage-hero-poster', prms_hero_image_asset(), 'image', __( 'PRMS Homepage Hero Poster', 'prms' ) ),
+		);
+
+		foreach ( $media as $field => list( $marker, $asset, $mime, $title ) ) {
+			if ( $home_id && metadata_exists( 'post', $home_id, $field ) ) {
+				continue;
+			}
+
+			$attachments = get_posts(
+				array(
+					'post_type'      => 'attachment',
+					'post_status'    => 'inherit',
+					'post_mime_type' => $mime,
+					'posts_per_page' => 1,
+					'fields'         => 'ids',
+					'meta_key'       => '_prms_seed_asset',
+					'meta_value'     => $marker,
+				)
+			);
+			$attachment  = $attachments ? (int) $attachments[0] : 0;
+
+			if ( $attachment && wp_get_attachment_url( $attachment ) ) {
+				WP_CLI::log( sprintf( 'Reuse attachment #%d for %s.', $attachment, $field ) );
+			} elseif ( $asset ) {
+				WP_CLI::log( 'Import ' . $asset . ' into the Media Library.' );
+				$attachment = $dry_run ? 0 : $this->import_hero_media( $asset, $home_id, $title, $marker );
+			} else {
+				WP_CLI::warning( 'No bundled asset available for ' . $field . '. Field skipped.' );
+				continue;
+			}
+
+			$this->seed_hero_field( $home_id, $field, $attachment, $dry_run );
+		}
+	}
+
+	/**
+	 * Seed an ACF value only when its storage is absent.
+	 *
+	 * @param int    $home_id Home page ID.
+	 * @param string $name Hero field name.
+	 * @param mixed  $value Default value.
+	 * @param bool   $dry_run Whether to preview changes.
+	 */
+	private function seed_hero_field( $home_id, $name, $value, $dry_run ) {
+		if ( $home_id && metadata_exists( 'post', $home_id, $name ) ) {
+			return;
+		}
+
+		WP_CLI::log( 'Set homepage field ' . $name . '.' );
+		if ( ! $dry_run && ! update_field( 'field_prms_' . $name, $value, $home_id ) ) {
+			WP_CLI::error( 'Could not save homepage field ' . $name . '.' );
+		}
+	}
+
+	/**
+	 * Sideload a copy of bundled media without moving the theme source.
+	 *
+	 * @param string $asset Theme-relative media path.
+	 * @param int    $home_id Home page ID.
+	 * @param string $title Attachment title.
+	 * @param string $marker Stable identifier for reuse.
+	 * @return int Attachment ID.
+	 */
+	private function import_hero_media( $asset, $home_id, $title, $marker ) {
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+
+		$source = get_theme_file_path( $asset );
+		$name   = wp_basename( $source );
+		$temp   = wp_tempnam( $name );
+
+		if ( ! $temp ) {
+			WP_CLI::error( 'Could not allocate a temporary file for ' . $asset . '.' );
+		}
+
+		$attachment = false;
+		try {
+			if ( copy( $source, $temp ) ) {
+				$attachment = media_handle_sideload(
+					array(
+						'name'     => $name,
+						'tmp_name' => $temp,
+						'error'    => 0,
+						'size'     => filesize( $temp ),
+					),
+					$home_id,
+					$title,
+					array( 'meta_input' => array( '_prms_seed_asset' => $marker ) )
+				);
+			}
+		} finally {
+			if ( is_file( $temp ) ) {
+				wp_delete_file( $temp );
+			}
+		}
+
+		$this->require_id( $attachment, 'Could not import ' . $asset );
+		return (int) $attachment;
 	}
 
 	/**

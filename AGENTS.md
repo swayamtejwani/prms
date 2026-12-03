@@ -2,6 +2,7 @@
 
 - Use Figma as the source of truth for visual design. Finalized website frames take priority over generic component styles when they differ.
 - Use original design assets. Implement layouts in code and keep screenshots for reference and review.
+- Keep homepage hero content in the front page's ACF fields. Preserve the hero video's Figma crop, keep its poster eager-loaded, and respect reduced-motion preferences.
 - Record missing Figma specifications for follow-up before treating any provisional value as finalized.
 - Build custom PHP templates with ACF Pro and reuse template parts and components.
 - Keep editor-managed content configurable in WordPress. Version ACF field configurations with ACF Local JSON in `acf-json/`.

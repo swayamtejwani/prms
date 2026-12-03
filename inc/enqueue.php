@@ -35,6 +35,14 @@ function prms_enqueue_assets() {
 		$dependencies = array( $handle );
 	}
 
+	if ( is_front_page() ) {
+		$hero = 'assets/css/sections/hero.css';
+		wp_enqueue_style( 'prms-hero', get_theme_file_uri( $hero ), $dependencies, prms_asset_version( $hero ) );
+
+		$hero_video = 'assets/js/hero-video.js';
+		wp_enqueue_script( 'prms-hero-video', get_theme_file_uri( $hero_video ), array(), prms_asset_version( $hero_video ), true );
+	}
+
 	$script = 'assets/js/main.js';
 	wp_enqueue_script( 'prms-main', get_theme_file_uri( $script ), array(), prms_asset_version( $script ), true );
 

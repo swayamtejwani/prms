@@ -48,7 +48,7 @@ $prms_email       = is_email( $prms_footer['footer_email'] );
 					<ul class="prms-footer__socials" role="list">
 						<?php foreach ( $prms_socials as $prms_platform => list( $prms_label, $prms_url ) ) : ?>
 							<li>
-								<a href="<?php echo esc_url( $prms_url, array( 'http', 'https' ) ); ?>" aria-label="<?php echo esc_attr( $prms_label ); ?>">
+								<a href="<?php echo esc_url( $prms_url, array( 'http', 'https' ) ); ?>" aria-label="<?php echo esc_attr( $prms_label ); ?>" target="_blank" rel="noopener noreferrer">
 									<img src="<?php echo esc_url( get_theme_file_uri( $prms_icon_dir . $prms_platform . '.svg' ) ); ?>" width="16" height="16" alt="">
 								</a>
 							</li>
