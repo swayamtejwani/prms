@@ -17,7 +17,7 @@ defined('ABSPATH') || exit;
 <?php wp_body_open(); ?>
 
 <main>
-    <h1>PRMS Theme Connected Successfully</h1>
+    <h1>PRMS - GitHub Deployment Successful</h1>
 </main>
 
 <?php wp_footer(); ?>
