@@ -1,0 +1,52 @@
+{
+	"key": "group_prms_homepage_about",
+	"title": "Homepage — About PRMS",
+	"fields": [
+		{
+			"key": "field_prms_about_eyebrow",
+			"label": "Eyebrow",
+			"name": "about_eyebrow",
+			"type": "text"
+		},
+		{
+			"key": "field_prms_about_heading",
+			"label": "Heading",
+			"name": "about_heading",
+			"type": "text"
+		},
+		{
+			"key": "field_prms_about_description",
+			"label": "Description",
+			"name": "about_description",
+			"type": "wysiwyg",
+			"tabs": "all",
+			"toolbar": "basic",
+			"media_upload": 0
+		},
+		{
+			"key": "field_prms_about_image",
+			"label": "Image",
+			"name": "about_image",
+			"type": "image",
+			"return_format": "id"
+		},
+		{
+			"key": "field_prms_about_cta",
+			"label": "CTA Button",
+			"name": "about_cta",
+			"type": "link",
+			"return_format": "array"
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "page_type",
+				"operator": "==",
+				"value": "front_page"
+			}
+		]
+	],
+	"active": true,
+	"modified": 1796342400
+}

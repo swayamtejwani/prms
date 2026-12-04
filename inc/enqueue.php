@@ -42,6 +42,9 @@ function prms_enqueue_assets() {
 		$trust_strip = 'assets/css/sections/trust-strip.css';
 		wp_enqueue_style( 'prms-trust-strip', get_theme_file_uri( $trust_strip ), $dependencies, prms_asset_version( $trust_strip ) );
 
+		$about = 'assets/css/sections/about.css';
+		wp_enqueue_style( 'prms-about', get_theme_file_uri( $about ), $dependencies, prms_asset_version( $about ) );
+
 		$hero_video = 'assets/js/hero-video.js';
 		wp_enqueue_script( 'prms-hero-video', get_theme_file_uri( $hero_video ), array(), prms_asset_version( $hero_video ), true );
 	}

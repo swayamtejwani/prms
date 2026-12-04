@@ -91,6 +91,7 @@ class PRMS_Setup_Command {
 		$this->setup_footer_settings( $dry_run );
 		$this->setup_homepage_hero( $pages, $dry_run );
 		$this->setup_homepage_trust_strip( $pages['home'], $dry_run );
+		$this->setup_homepage_about( $pages, $dry_run );
 
 		WP_CLI::success( $dry_run ? 'Dry run complete. No changes written by PRMS setup.' : 'PRMS setup complete.' );
 	}
@@ -709,7 +710,7 @@ class PRMS_Setup_Command {
 
 		$home_id = $pages['home'];
 		foreach ( prms_hero_defaults() as $name => $value ) {
-			$this->seed_hero_field( $home_id, $name, $value, $dry_run );
+			$this->seed_homepage_field( $home_id, $name, $value, $dry_run );
 		}
 
 		foreach ( prms_hero_ctas() as $name => list( $title, $slug ) ) {
@@ -723,7 +724,7 @@ class PRMS_Setup_Command {
 				continue;
 			}
 
-			$this->seed_hero_field( $home_id, $name, $link, $dry_run );
+			$this->seed_homepage_field( $home_id, $name, $link, $dry_run );
 		}
 
 		$media = array(
@@ -736,42 +737,79 @@ class PRMS_Setup_Command {
 				continue;
 			}
 
-			$attachments = get_posts(
-				array(
-					'post_type'      => 'attachment',
-					'post_status'    => 'inherit',
-					'post_mime_type' => $mime,
-					'posts_per_page' => 1,
-					'fields'         => 'ids',
-					'meta_key'       => '_prms_seed_asset',
-					'meta_value'     => $marker,
-				)
-			);
-			$attachment  = $attachments ? (int) $attachments[0] : 0;
+			$attachment = $this->find_seeded_media( $marker, $mime );
 
-			if ( $attachment && wp_get_attachment_url( $attachment ) ) {
+			if ( $attachment ) {
 				WP_CLI::log( sprintf( 'Reuse attachment #%d for %s.', $attachment, $field ) );
 			} elseif ( $asset ) {
 				WP_CLI::log( 'Import ' . $asset . ' into the Media Library.' );
-				$attachment = $dry_run ? 0 : $this->import_hero_media( $asset, $home_id, $title, $marker );
+				$attachment = $dry_run ? 0 : $this->import_bundled_media( $asset, $home_id, $title, $marker );
 			} else {
 				WP_CLI::warning( 'No bundled asset available for ' . $field . '. Field skipped.' );
 				continue;
 			}
 
-			$this->seed_hero_field( $home_id, $field, $attachment, $dry_run );
+			$this->seed_homepage_field( $home_id, $field, $attachment, $dry_run );
 		}
+	}
+
+	/**
+	 * Fill unset ACF fields for the homepage About section.
+	 *
+	 * @param array $pages Setup page IDs keyed by slug.
+	 * @param bool  $dry_run Whether to preview changes.
+	 */
+	private function setup_homepage_about( $pages, $dry_run ) {
+		if ( ! function_exists( 'acf_add_options_page' ) || ! function_exists( 'update_field' ) ) {
+			WP_CLI::warning( 'ACF Pro is unavailable. Homepage About PRMS fields were skipped.' );
+			return;
+		}
+
+		$home_id = $pages['home'];
+		foreach ( prms_about_defaults() as $name => $value ) {
+			$this->seed_homepage_field( $home_id, $name, $value, $dry_run );
+		}
+
+		if ( ! $home_id || ! metadata_exists( 'post', $home_id, 'about_cta' ) ) {
+			$link = prms_about_default_cta( $pages['about'] ?? 0 );
+			if ( $link || ( $dry_run && array_key_exists( 'about', $pages ) && ! $pages['about'] ) ) {
+				$this->seed_homepage_field( $home_id, 'about_cta', $link, $dry_run );
+			} else {
+				WP_CLI::warning( 'No About page permalink is available. Homepage About CTA was skipped.' );
+			}
+		}
+
+		if ( $home_id && metadata_exists( 'post', $home_id, 'about_image' ) ) {
+			return;
+		}
+
+		$marker     = 'homepage-about';
+		$attachment = $this->find_seeded_media( $marker, 'image/jpeg' );
+		$source     = get_theme_file_path( PRMS_ABOUT_IMAGE );
+		if ( $attachment ) {
+			WP_CLI::log( sprintf( 'Reuse attachment #%d for the About PRMS image.', $attachment ) );
+		} elseif ( is_file( $source ) && is_readable( $source ) ) {
+			WP_CLI::log( 'Import the original About PRMS image into the Media Library.' );
+			if ( ! $dry_run ) {
+				$attachment = $this->import_bundled_media( PRMS_ABOUT_IMAGE, $home_id, __( 'PRMS Homepage About', 'prms' ), $marker, prms_about_image_alt() );
+			}
+		} else {
+			WP_CLI::warning( 'The bundled About PRMS image is unavailable. The About Image field was skipped.' );
+			return;
+		}
+
+		$this->seed_homepage_field( $home_id, 'about_image', $attachment, $dry_run );
 	}
 
 	/**
 	 * Seed an ACF value only when its storage is absent.
 	 *
 	 * @param int    $home_id Home page ID.
-	 * @param string $name Hero field name.
+	 * @param string $name Homepage field name.
 	 * @param mixed  $value Default value.
 	 * @param bool   $dry_run Whether to preview changes.
 	 */
-	private function seed_hero_field( $home_id, $name, $value, $dry_run ) {
+	private function seed_homepage_field( $home_id, $name, $value, $dry_run ) {
 		if ( $home_id && metadata_exists( 'post', $home_id, $name ) ) {
 			return;
 		}
@@ -783,15 +821,40 @@ class PRMS_Setup_Command {
 	}
 
 	/**
+	 * Find a previously seeded attachment with a usable URL.
+	 *
+	 * @param string $marker Stable attachment identifier.
+	 * @param string $mime WordPress MIME type or category.
+	 * @return int Attachment ID, or zero when unavailable.
+	 */
+	private function find_seeded_media( $marker, $mime ) {
+		$attachments = get_posts(
+			array(
+				'post_type'      => 'attachment',
+				'post_status'    => 'inherit',
+				'post_mime_type' => $mime,
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'meta_key'       => '_prms_seed_asset',
+				'meta_value'     => $marker,
+			)
+		);
+		$attachment  = (int) ( $attachments[0] ?? 0 );
+
+		return $attachment && wp_get_attachment_url( $attachment ) ? $attachment : 0;
+	}
+
+	/**
 	 * Sideload a copy of bundled media without moving the theme source.
 	 *
 	 * @param string $asset Theme-relative media path.
 	 * @param int    $home_id Home page ID.
 	 * @param string $title Attachment title.
 	 * @param string $marker Stable identifier for reuse.
+	 * @param string $alt Default image alternative text.
 	 * @return int Attachment ID.
 	 */
-	private function import_hero_media( $asset, $home_id, $title, $marker ) {
+	private function import_bundled_media( $asset, $home_id, $title, $marker, $alt = '' ) {
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		require_once ABSPATH . 'wp-admin/includes/media.php';
 		require_once ABSPATH . 'wp-admin/includes/image.php';
@@ -802,6 +865,11 @@ class PRMS_Setup_Command {
 
 		if ( ! $temp ) {
 			WP_CLI::error( 'Could not allocate a temporary file for ' . $asset . '.' );
+		}
+
+		$meta = array( '_prms_seed_asset' => $marker );
+		if ( '' !== $alt ) {
+			$meta['_wp_attachment_image_alt'] = $alt;
 		}
 
 		$attachment = false;
@@ -816,7 +884,7 @@ class PRMS_Setup_Command {
 					),
 					$home_id,
 					$title,
-					array( 'meta_input' => array( '_prms_seed_asset' => $marker ) )
+					array( 'meta_input' => $meta )
 				);
 			}
 		} finally {
