@@ -31,7 +31,17 @@ Use `.prms-hero-heading`, `.prms-hero-description` and `.prms-hero-eyebrow` for 
 
 Use `.prms-container` inside full-width sections. Its content box reaches 1200px at a 1440px viewport with 120px on each side. At narrower widths the container contracts to retain the minimum gutter.
 
-The provisional responsive reference widths are 1200px, 1024px, 768px and 480px. The default 32px minimum gutter also applies at 1200px. The gutter changes to 24px at 1024px, 20px at 768px and 16px at 480px. Revisit these values against the mobile Figma frames.
+Prefer Flexbox for layouts. Use CSS Grid when alignment across both rows and columns is essential.
+
+| Range | Viewport | Media query |
+| --- | --- | --- |
+| Desktop | 1025px and above | Base styles |
+| Tablet | 768px–1024px | `@media (max-width: 1024px)` |
+| Mobile | 767px and below | `@media (max-width: 767px)` |
+
+Use these breakpoints for future homepage sections and inner pages. Add a component-specific breakpoint only when the standard ranges leave a layout issue.
+
+The existing shared container retains its provisional 32px minimum gutter, reduced to 24px at 1024px, 20px at 768px, and 16px at 480px. These gutter thresholds are separate from the standard layout breakpoints.
 
 Spacing tokens under `--space-*` cover 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96 and 120px. Radius tokens under `--radius-*` cover 4, 8 and 10px. The layout tokens also capture the 80px header, 140 × 50px logo, 24px navigation gap, 12px header CTA gap and 64px hero gap.
 

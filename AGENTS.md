@@ -7,6 +7,8 @@
 - Build custom PHP templates with ACF Pro and reuse template parts and components.
 - Keep editor-managed content configurable in WordPress. Version ACF field configurations with ACF Local JSON in `acf-json/`.
 - Use global CSS variables for design tokens, native CSS and vanilla JavaScript.
+- Prefer Flexbox for CSS layouts throughout the PRMS theme. Use CSS Grid only when the layout requires alignment across both rows and columns.
+- Use the standard responsive breakpoints for all future homepage sections and inner pages. Desktop starts at 1025px, tablet spans 768px–1024px, and mobile ends at 767px. Apply `@media (max-width: 1024px)` for tablet and smaller and `@media (max-width: 767px)` for mobile. Add component-specific breakpoints only when needed to solve a layout issue.
 - Follow WordPress coding standards. Sanitize input and escape output for its context.
 - Use accessible, semantic HTML.
 - Give the homepage Services section `id="services"` so the Primary Menu link works from the homepage and inner pages. Use smooth scrolling for the anchor, respect reduced-motion preferences, and add an appropriate scroll offset if fixed UI obscures the destination.
