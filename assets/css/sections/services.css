@@ -1,0 +1,201 @@
+.prms-services {
+	--services-card-gap: var(--space-32);
+
+	padding-block: 110px;
+	scroll-margin-top: calc(var(--layout-header-height) + var(--space-24));
+	background: var(--color-bg-light);
+}
+
+.admin-bar .prms-services {
+	scroll-margin-top: calc(var(--wp-admin--admin-bar--height, 46px) + var(--layout-header-height) + var(--space-24));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html:has(.prms-services) {
+		scroll-behavior: smooth;
+	}
+}
+
+.prms-services__inner,
+.prms-services__heading-group,
+.prms-service-card,
+.prms-service-card__copy {
+	display: flex;
+	flex-direction: column;
+}
+
+.prms-services__inner {
+	gap: 56px;
+}
+
+.prms-services__heading-group {
+	align-items: center;
+	gap: var(--space-16);
+	text-align: center;
+}
+
+.prms-services__eyebrow,
+.prms-service-card__control:not([hidden]) {
+	display: inline-flex;
+	align-items: center;
+}
+
+.prms-services__eyebrow {
+	gap: var(--space-8);
+	color: var(--color-primary);
+	font: var(--type-overline-weight) var(--type-overline-size) / normal var(--font-body);
+	text-transform: uppercase;
+}
+
+.prms-services__eyebrow::before {
+	flex: none;
+	inline-size: var(--space-12);
+	block-size: 2px;
+	background: currentColor;
+	content: "";
+}
+
+.prms-services__heading {
+	font-size: var(--type-h2-size);
+	font-weight: var(--type-display-xl-weight);
+	line-height: 1.25;
+	letter-spacing: normal;
+	overflow-wrap: anywhere;
+}
+
+.prms-services__eyebrow,
+.prms-services__heading,
+.prms-service-card__title,
+.prms-service-card__description {
+	margin: 0;
+}
+
+.prms-services__cards {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--services-card-gap);
+}
+
+.prms-service-card {
+	flex: 0 0 calc((100% - 2 * var(--services-card-gap)) / 3);
+	gap: var(--space-24);
+	min-inline-size: 0;
+	padding: var(--space-32);
+	overflow-wrap: anywhere;
+	border: 1px solid var(--color-header-border);
+	border-radius: 6px;
+	background: var(--color-background);
+	box-shadow: 0 4px 8px color-mix(in srgb, var(--color-secondary) 4%, transparent);
+}
+
+.prms-service-card__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.prms-service-icon {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	inline-size: var(--space-48);
+	block-size: var(--space-48);
+	border-radius: var(--radius-4);
+	background: color-mix(in srgb, var(--color-primary) 6%, transparent);
+}
+
+.prms-service-card__number {
+	--service-sequence-color: #C7CCD1;
+
+	color: var(--service-sequence-color);
+	font: var(--type-overline-weight) var(--type-overline-size) / normal var(--font-body);
+}
+
+.prms-service-card__copy {
+	gap: 10px;
+}
+
+.prms-service-card__title {
+	font: var(--type-display-xl-weight) var(--type-body-large-size) / normal var(--font-heading);
+	letter-spacing: normal;
+}
+
+.prms-service-card__description {
+	font: var(--type-body-small-weight) 13px / 1.5 var(--font-body);
+}
+
+.prms-service-card__control,
+.prms-service-card__fallback {
+	align-self: flex-start;
+	max-inline-size: 100%;
+	margin-block-start: auto;
+}
+
+.prms-service-card__control {
+	gap: 6px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--color-heading);
+	font: var(--type-overline-weight) var(--type-overline-size) / normal var(--font-body);
+	text-align: start;
+	text-transform: uppercase;
+	cursor: pointer;
+	list-style: none;
+}
+
+.prms-service-card__control::-webkit-details-marker {
+	display: none;
+}
+
+.prms-service-card__control img {
+	flex: none;
+}
+
+.prms-service-card__control:hover {
+	color: var(--color-primary);
+}
+
+.prms-service-card__control:focus-visible,
+.prms-service-modal__close:focus-visible {
+	outline: 2px solid var(--color-focus-ring);
+	outline-offset: 3px;
+}
+
+.prms-services[data-service-dialog-ready] .prms-service-card__fallback {
+	display: none;
+}
+
+@media (max-width: 1024px) {
+	.prms-services {
+		--services-card-gap: var(--space-24);
+
+		padding-block: 72px;
+	}
+
+	.prms-service-card {
+		flex-basis: calc((100% - var(--services-card-gap)) / 2);
+	}
+}
+
+@media (max-width: 767px) {
+	.prms-services {
+		--services-card-gap: var(--space-20);
+
+		padding-block: 56px;
+	}
+
+	.prms-services__inner {
+		gap: var(--space-32);
+	}
+
+	.prms-services__heading {
+		font-size: var(--type-h3-size);
+	}
+
+	.prms-service-card {
+		flex-basis: 100%;
+		padding: var(--space-24);
+	}
+}

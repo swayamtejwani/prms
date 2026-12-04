@@ -92,6 +92,7 @@ class PRMS_Setup_Command {
 		$this->setup_homepage_hero( $pages, $dry_run );
 		$this->setup_homepage_trust_strip( $pages['home'], $dry_run );
 		$this->setup_homepage_about( $pages, $dry_run );
+		$this->setup_homepage_services( $pages['home'], $dry_run );
 
 		WP_CLI::success( $dry_run ? 'Dry run complete. No changes written by PRMS setup.' : 'PRMS setup complete.' );
 	}
@@ -799,6 +800,49 @@ class PRMS_Setup_Command {
 		}
 
 		$this->seed_homepage_field( $home_id, 'about_image', $attachment, $dry_run );
+	}
+
+	/**
+	 * Seed the homepage Services fields and initialize the repeater only once.
+	 *
+	 * @param int  $home_id Home page ID, or zero when planned.
+	 * @param bool $dry_run Whether to preview changes.
+	 */
+	private function setup_homepage_services( $home_id, $dry_run ) {
+		if ( ! function_exists( 'acf_add_options_page' ) || ! function_exists( 'update_field' ) ) {
+			WP_CLI::warning( 'ACF Pro is unavailable. Homepage Services fields were skipped.' );
+			return;
+		}
+
+		$marker    = '_prms_services_initialized';
+		$field_key = 'field_prms_services_items';
+		$seed_rows = ! $home_id || ( ! metadata_exists( 'post', $home_id, 'services_items' ) && ! metadata_exists( 'post', $home_id, $marker ) );
+		if ( $seed_rows && 'repeater' !== ( acf_get_field( $field_key )['type'] ?? '' ) ) {
+			WP_CLI::error( 'The Homepage — Services repeater is unavailable. Check that ACF Local JSON is loading.' );
+		}
+
+		foreach ( prms_services_defaults() as $name => $value ) {
+			$this->seed_homepage_field( $home_id, $name, $value, $dry_run );
+		}
+
+		if ( ! $seed_rows ) {
+			return;
+		}
+
+		$items = array();
+		foreach ( prms_service_defaults() as $row ) {
+			$items[] = array(
+				'field_prms_service_icon'          => $row['icon'],
+				'field_prms_service_title'         => $row['title'],
+				'field_prms_service_description'   => $row['description'],
+				'field_prms_service_popup_content' => $row['popup_content'],
+			);
+		}
+
+		$this->seed_homepage_field( $home_id, 'services_items', $items, $dry_run );
+		if ( ! $dry_run && ! update_post_meta( $home_id, $marker, 1 ) && ! metadata_exists( 'post', $home_id, $marker ) ) {
+			WP_CLI::error( 'Could not record Services initialization.' );
+		}
 	}
 
 	/**

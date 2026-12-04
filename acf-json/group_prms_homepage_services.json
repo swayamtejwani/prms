@@ -1,0 +1,85 @@
+{
+	"key": "group_prms_homepage_services",
+	"title": "Homepage — Services",
+	"fields": [
+		{
+			"key": "field_prms_services_eyebrow",
+			"name": "services_eyebrow",
+			"label": "Eyebrow",
+			"type": "text"
+		},
+		{
+			"key": "field_prms_services_heading",
+			"name": "services_heading",
+			"label": "Heading",
+			"type": "text"
+		},
+		{
+			"key": "field_prms_services_cta_label",
+			"name": "services_cta_label",
+			"label": "Learn More Label",
+			"type": "text",
+			"default_value": "Learn More"
+		},
+		{
+			"key": "field_prms_services_items",
+			"name": "services_items",
+			"label": "Services",
+			"type": "repeater",
+			"layout": "row",
+			"collapsed": "field_prms_service_title",
+			"sub_fields": [
+				{
+					"key": "field_prms_service_icon",
+					"name": "icon",
+					"label": "Icon",
+					"type": "select",
+					"required": 1,
+					"return_format": "value",
+					"choices": {
+						"search": "Search",
+						"shield": "Shield",
+						"file-text": "File Text",
+						"credit-card": "Credit Card",
+						"briefcase": "Briefcase",
+						"award": "Award"
+					}
+				},
+				{
+					"key": "field_prms_service_title",
+					"name": "title",
+					"label": "Title",
+					"type": "text",
+					"required": 1
+				},
+				{
+					"key": "field_prms_service_description",
+					"name": "description",
+					"label": "Short Description",
+					"type": "textarea",
+					"required": 1
+				},
+				{
+					"key": "field_prms_service_popup_content",
+					"name": "popup_content",
+					"label": "Popup Content",
+					"type": "wysiwyg",
+					"toolbar": "basic",
+					"media_upload": 0,
+					"required": 1
+				}
+			]
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "page_type",
+				"operator": "==",
+				"value": "front_page"
+			}
+		]
+	],
+	"active": true,
+	"modified": 1796342400
+}
