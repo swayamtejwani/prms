@@ -1,0 +1,87 @@
+.prms-stats {
+	padding-block: 90px;
+	background: var(--color-secondary);
+}
+
+.prms-stats__list {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	margin-block: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.prms-stats__item {
+	display: flex;
+	flex: 0 0 25%;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-8);
+	min-inline-size: 0;
+	text-align: center;
+}
+
+.prms-stats__number {
+	position: relative;
+	color: var(--color-white);
+	font: var(--type-display-xl-weight) var(--type-h2-size) / normal var(--font-heading);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* Reserve the final number's footprint throughout the animation. */
+.prms-stats__reserve {
+	visibility: hidden;
+}
+
+.prms-stats__display {
+	position: absolute;
+	inset: 0;
+}
+
+.prms-stats__label {
+	color: var(--color-header-border);
+	font: var(--type-body-small-weight) var(--type-body-small-size) / normal var(--font-body);
+	opacity: 0.7;
+	overflow-wrap: anywhere;
+}
+
+.prms-stats .screen-reader-text {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+	.prms-stats {
+		padding-block: var(--space-64);
+	}
+}
+
+@media (max-width: 767px) {
+	.prms-stats {
+		padding-block: var(--space-48);
+	}
+
+	.prms-stats__list {
+		row-gap: var(--space-32);
+	}
+
+	.prms-stats__item {
+		flex-basis: 50%;
+	}
+
+	.prms-stats__number {
+		font-size: 30px;
+	}
+
+	.prms-stats__label {
+		font-size: 13px;
+	}
+}

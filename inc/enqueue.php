@@ -57,6 +57,15 @@ function prms_enqueue_assets() {
 		$industries = 'assets/css/sections/industries.css';
 		wp_enqueue_style( 'prms-industries', get_theme_file_uri( $industries ), array( 'prms-services' ), prms_asset_version( $industries ) );
 
+		$process = 'assets/css/sections/recruitment-process.css';
+		wp_enqueue_style( 'prms-recruitment-process', get_theme_file_uri( $process ), array( 'prms-services' ), prms_asset_version( $process ) );
+
+		$stats = 'assets/css/sections/stats.css';
+		wp_enqueue_style( 'prms-stats', get_theme_file_uri( $stats ), $dependencies, prms_asset_version( $stats ) );
+
+		$stats_counter = 'assets/js/stats-counter.js';
+		wp_enqueue_script( 'prms-stats-counter', get_theme_file_uri( $stats_counter ), array( 'jquery' ), prms_asset_version( $stats_counter ), true );
+
 		$service_modal = 'assets/css/components/service-modal.css';
 		wp_enqueue_style( 'prms-service-modal', get_theme_file_uri( $service_modal ), array( 'prms-services' ), prms_asset_version( $service_modal ) );
 
