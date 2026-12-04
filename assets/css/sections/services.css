@@ -77,6 +77,8 @@
 }
 
 .prms-service-card {
+	--service-card-elevation: 0 12px 28px color-mix(in srgb, var(--color-secondary) 10%, transparent);
+
 	flex: 0 0 calc((100% - 2 * var(--services-card-gap)) / 3);
 	gap: var(--space-24);
 	min-inline-size: 0;
@@ -86,6 +88,36 @@
 	border-radius: 6px;
 	background: var(--color-background);
 	box-shadow: 0 4px 8px color-mix(in srgb, var(--color-secondary) 4%, transparent);
+}
+
+.prms-service-card:focus-within {
+	border-color: var(--color-gray-300);
+	box-shadow: var(--service-card-elevation);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.prms-service-card:hover {
+		border-color: var(--color-gray-300);
+		box-shadow: var(--service-card-elevation);
+	}
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+	.prms-service-card {
+		transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
+	}
+
+	.prms-service-card__control img {
+		transition: transform 300ms ease;
+	}
+
+	.prms-service-card:hover {
+		transform: translateY(-5px);
+	}
+
+	.prms-service-card:hover .prms-service-card__control img {
+		transform: translateX(3px);
+	}
 }
 
 .prms-service-card__header {
