@@ -1,0 +1,111 @@
+.prms-industries {
+	--industry-gap: var(--space-24);
+
+	padding-block: 110px;
+	scroll-margin-top: calc(var(--layout-header-height) + var(--space-24));
+	background: var(--color-bg-light);
+}
+
+.admin-bar .prms-industries {
+	scroll-margin-top: calc(var(--wp-admin--admin-bar--height, 46px) + var(--layout-header-height) + var(--space-24));
+}
+
+.prms-industries__inner {
+	display: flex;
+	flex-direction: column;
+	gap: 56px;
+}
+
+.prms-industries .prms-industries__eyebrow {
+	font-family: var(--font-heading);
+	font-size: var(--type-body-small-size);
+}
+
+.prms-industries__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--industry-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.prms-industry {
+	display: flex;
+	flex: 0 0 calc((100% - 2 * var(--industry-gap)) / 3);
+	align-items: center;
+	gap: var(--space-20);
+	min-inline-size: 0;
+	padding: calc(var(--space-32) - 1px);
+	border: 1px solid var(--color-header-border);
+	border-radius: 6px;
+	background: var(--color-background);
+	box-shadow: 0 4px 6px color-mix(in srgb, var(--color-secondary) 2%, transparent);
+}
+
+.prms-industry--full {
+	flex-basis: 100%;
+}
+
+.prms-industry__title {
+	min-inline-size: 0;
+	color: var(--color-heading);
+	font: var(--type-display-xl-weight) var(--type-body-large-size) / normal var(--font-heading);
+	overflow-wrap: anywhere;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.prms-industry:hover {
+		border-color: var(--color-gray-300);
+		box-shadow: 0 12px 28px color-mix(in srgb, var(--color-secondary) 10%, transparent);
+	}
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+	.prms-industry {
+		transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
+	}
+
+	.prms-industry:hover {
+		transform: translateY(-5px);
+	}
+}
+
+@media (max-width: 1024px) {
+	.prms-industries {
+		--industry-gap: var(--space-20);
+
+		padding-block: 72px;
+	}
+
+	.prms-industries__inner {
+		gap: var(--space-40);
+	}
+
+	.prms-industry {
+		flex-basis: calc((100% - var(--industry-gap)) / 2);
+		gap: var(--space-16);
+		padding: var(--space-24);
+	}
+
+	.prms-industry--full {
+		flex-basis: 100%;
+	}
+}
+
+@media (max-width: 767px) {
+	.prms-industries {
+		--industry-gap: var(--space-16);
+
+		padding-block: 56px;
+	}
+
+	.prms-industries__inner {
+		gap: var(--space-32);
+	}
+
+	.prms-industry {
+		flex-basis: 100%;
+		padding: var(--space-20);
+	}
+}

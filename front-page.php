@@ -16,5 +16,6 @@ get_header();
 	<?php get_template_part( 'template-parts/sections/services' ); ?>
 	<?php get_template_part( 'template-parts/sections/employer-jobseeker' ); ?>
 	<?php get_template_part( 'template-parts/sections/why-prms' ); ?>
+	<?php get_template_part( 'template-parts/sections/industries' ); ?>
 </main>
 <?php get_footer(); ?>
