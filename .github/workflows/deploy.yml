@@ -19,9 +19,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Check out the triggering commit
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: $${ github.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
 
       - name: Lint tracked PHP files
@@ -33,13 +33,13 @@ jobs:
       - name: Verify staging, deploy, and check theme files
         shell: bash
         env:
-          SSH_HOST: $${ secrets.SSH_HOST }}
-          SSH_USERNAME: $${ secrets.SSH_USERNAME }}
-          SSH_PORT: $${ secrets.SSH_PORT }}
-          SSH_PRIVATE_KEY: $${ secrets.SSH_PRIVATE_KEY }}
-          SSH_KNOWN_HOSTS: $${ secrets.SSH_KNOWN_HOSTS }}
-          DEPLOY_PATH: $${ secrets.DEPLOY_PATH }}
-          GH_TOKEN: $${ github.token }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USERNAME: ${{ secrets.SSH_USERNAME }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           expected='/home/u105158520/domains/swayamtejwani.com/public_html/prms/wp-content/themes/prms'
           if [[ "${DEPLOY_PATH%/}" != "$expected" ]]; then
