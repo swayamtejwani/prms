@@ -1,0 +1,127 @@
+.prms-testimonials {
+	padding-block: 110px;
+	background: var(--color-background);
+}
+
+.prms-testimonials__inner,
+.prms-testimonials__card,
+.prms-testimonials__attribution {
+	display: flex;
+	flex-direction: column;
+}
+
+.prms-testimonials__inner {
+	gap: 56px;
+}
+
+.prms-testimonials .prms-testimonials__eyebrow {
+	font-family: var(--font-heading);
+	font-size: var(--type-body-small-size);
+}
+
+.prms-testimonials__clients {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-24);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.prms-testimonials__client {
+	--client-display-width: calc(var(--client-image-width) * 0.5px);
+
+	display: flex;
+	flex: 0 1 max(var(--space-120), var(--client-display-width));
+	justify-content: center;
+	min-inline-size: 0;
+	padding-block: var(--space-16);
+}
+
+.prms-testimonials__client img {
+	inline-size: var(--client-display-width);
+	max-inline-size: 100%;
+	block-size: auto;
+}
+
+.prms-testimonials__card {
+	align-items: center;
+	gap: 28px;
+	margin: 0;
+	padding: var(--space-48);
+	border: 1px solid var(--color-header-border);
+	border-radius: var(--radius-8);
+	background: var(--color-bg-light);
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+
+.prms-testimonials__quote,
+.prms-testimonials__quote p {
+	margin: 0;
+}
+
+.prms-testimonials__quote {
+	color: var(--color-heading);
+	font: 500 var(--type-body-large-size) / 1.65 var(--font-body);
+}
+
+.prms-testimonials__attribution {
+	gap: var(--space-4);
+}
+
+.prms-testimonials__role {
+	color: var(--color-heading);
+	font: var(--type-display-xl-weight) var(--type-body-medium-size) / normal var(--font-heading);
+}
+
+.prms-testimonials__organization {
+	color: var(--color-text);
+	font: var(--type-body-small-weight) 13px / normal var(--font-body);
+}
+
+@media (max-width: 1024px) {
+	.prms-testimonials {
+		padding-block: 72px;
+	}
+
+	.prms-testimonials__inner {
+		gap: var(--space-40);
+	}
+
+	.prms-testimonials__card {
+		padding: var(--space-32);
+	}
+}
+
+@media (max-width: 767px) {
+	.prms-testimonials {
+		padding-block: 56px;
+	}
+
+	.prms-testimonials__inner {
+		gap: var(--space-32);
+	}
+
+	.prms-testimonials__clients {
+		flex-wrap: wrap;
+	}
+
+	.prms-testimonials__client {
+		flex: 0 0 calc((100% - var(--space-24)) / 2);
+	}
+
+	.prms-testimonials__client img {
+		/* Scale all four logos by the same factor when the widest logo needs to shrink. */
+		max-inline-size: calc(100% * var(--client-image-width) / 515);
+	}
+
+	.prms-testimonials__card {
+		padding: var(--space-24);
+	}
+
+	.prms-testimonials__quote {
+		font-size: var(--type-body-medium-size);
+	}
+}
