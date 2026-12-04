@@ -90,6 +90,7 @@ class PRMS_Setup_Command {
 		$this->setup_footer_menus( $pages, $dry_run );
 		$this->setup_footer_settings( $dry_run );
 		$this->setup_homepage_hero( $pages, $dry_run );
+		$this->setup_homepage_trust_strip( $pages['home'], $dry_run );
 
 		WP_CLI::success( $dry_run ? 'Dry run complete. No changes written by PRMS setup.' : 'PRMS setup complete.' );
 	}
@@ -646,6 +647,51 @@ class PRMS_Setup_Command {
 					WP_CLI::error( 'Could not save the default for ' . $name . '.' );
 				}
 			}
+		}
+	}
+
+	/**
+	 * Seed the Trust Strip once on the Home page.
+	 *
+	 * @param int  $home_id Home page ID, or zero for a planned page.
+	 * @param bool $dry_run Whether to preview changes.
+	 */
+	private function setup_homepage_trust_strip( $home_id, $dry_run ) {
+		if ( ! function_exists( 'acf_add_options_page' ) || ! function_exists( 'update_field' ) ) {
+			WP_CLI::warning( 'ACF Pro is unavailable. Homepage Trust Strip was skipped.' );
+			return;
+		}
+
+		$field_key = 'field_prms_trust_items';
+		$marker    = '_prms_trust_strip_initialized';
+		if ( $home_id && ( metadata_exists( 'post', $home_id, 'trust_items' ) || metadata_exists( 'post', $home_id, $marker ) ) ) {
+			return;
+		}
+
+		$field = acf_get_field( $field_key );
+		if ( 'repeater' !== ( $field['type'] ?? '' ) ) {
+			WP_CLI::error( 'The Homepage — Trust Strip repeater is unavailable. Check that ACF Local JSON is loading.' );
+		}
+
+		WP_CLI::log( 'Set the four initial homepage Trust Strip items.' );
+		if ( $dry_run ) {
+			return;
+		}
+
+		$items = array(
+			array( 'field_prms_trust_icon' => 'calendar-check', 'field_prms_trust_label' => '12+ Years Experience' ),
+			array( 'field_prms_trust_icon' => 'building', 'field_prms_trust_label' => '50+ Clients' ),
+			array( 'field_prms_trust_icon' => 'users', 'field_prms_trust_label' => '1,500+ Candidates' ),
+			array( 'field_prms_trust_icon' => 'map-pin', 'field_prms_trust_label' => '30+ Openings' ),
+		);
+
+		if ( ! update_field( $field_key, $items, $home_id ) ) {
+			WP_CLI::error( 'Could not save the homepage Trust Strip.' );
+		}
+
+		// Keep the initialization record if the seeded repeater is later deleted.
+		if ( ! update_post_meta( $home_id, $marker, 1 ) && ! metadata_exists( 'post', $home_id, $marker ) ) {
+			WP_CLI::error( 'Could not record Trust Strip initialization.' );
 		}
 	}
 

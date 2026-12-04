@@ -1,0 +1,48 @@
+{
+	"key": "group_prms_homepage_trust_strip",
+	"title": "Homepage — Trust Strip",
+	"fields": [
+		{
+			"key": "field_prms_trust_items",
+			"label": "Trust Items",
+			"name": "trust_items",
+			"type": "repeater",
+			"layout": "row",
+			"collapsed": "field_prms_trust_label",
+			"sub_fields": [
+				{
+					"key": "field_prms_trust_icon",
+					"label": "Icon",
+					"name": "icon",
+					"type": "select",
+					"required": 1,
+					"choices": {
+						"calendar-check": "Calendar Check",
+						"building": "Building",
+						"users": "Users",
+						"map-pin": "Map Pin"
+					},
+					"return_format": "value"
+				},
+				{
+					"key": "field_prms_trust_label",
+					"label": "Label",
+					"name": "label",
+					"type": "text",
+					"required": 1
+				}
+			]
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "page_type",
+				"operator": "==",
+				"value": "front_page"
+			}
+		]
+	],
+	"active": true,
+	"modified": 1796342400
+}
