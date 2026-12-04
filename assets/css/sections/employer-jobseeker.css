@@ -1,0 +1,133 @@
+.prms-audience {
+	--audience-gutter: max(var(--layout-gutter), (100% - var(--layout-content-width)) / 2);
+	--audience-inset: clamp(var(--space-32), 4.166667vw, 60px);
+
+	display: flex;
+	min-block-size: 480px;
+}
+
+.prms-audience__panel {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-inline-size: 0;
+	padding-block: var(--space-80);
+}
+
+.prms-audience__panel--employers {
+	flex: 0 0 calc(var(--audience-gutter) + (100% - 2 * var(--audience-gutter)) * .4);
+	padding-inline: var(--audience-gutter) var(--audience-inset);
+	background: var(--color-bg-light);
+}
+
+.prms-audience__panel--jobseekers {
+	flex: 1;
+	padding-inline: calc(var(--audience-inset) - 1px) var(--audience-gutter);
+	border-inline-start: 1px solid var(--color-header-border);
+	background: var(--color-background);
+}
+
+.prms-audience__panel:only-child {
+	flex: 1;
+	padding-inline: var(--audience-gutter);
+	border: 0;
+}
+
+.prms-audience__content,
+.prms-audience__copy {
+	display: flex;
+	flex-direction: column;
+}
+
+.prms-audience__content {
+	align-items: flex-start;
+	gap: var(--space-32);
+	max-inline-size: 440px;
+	overflow-wrap: anywhere;
+}
+
+.prms-audience__panel--employers .prms-audience__content {
+	max-inline-size: 420px;
+}
+
+.prms-audience__copy {
+	gap: var(--space-16);
+}
+
+.prms-audience__eyebrow,
+.prms-audience__heading,
+.prms-audience__description {
+	margin: 0;
+	letter-spacing: normal;
+}
+
+.prms-audience__eyebrow {
+	color: var(--color-heading);
+	font: 700 12px/normal var(--font-body);
+	text-transform: uppercase;
+}
+
+.prms-audience__panel--employers .prms-audience__eyebrow {
+	color: var(--color-primary);
+}
+
+.prms-audience__heading {
+	color: var(--color-heading);
+	font: 800 32px/1.2 var(--font-heading);
+}
+
+.prms-audience__description {
+	color: var(--color-text);
+	font: 400 14px/1.6 var(--font-body);
+	white-space: pre-line;
+}
+
+.prms-audience__cta {
+	max-inline-size: 100%;
+	line-height: normal;
+}
+
+.prms-audience__cta.prms-btn--primary {
+	border-width: 0;
+}
+
+.prms-audience__cta img {
+	flex: none;
+}
+
+@media (max-width: 1024px) {
+	.prms-audience {
+		--audience-inset: var(--space-32);
+
+		min-block-size: 0;
+	}
+
+	.prms-audience__panel {
+		flex: 0 0 50%;
+		padding-block: var(--space-64);
+	}
+
+	.prms-audience__heading {
+		font-size: 28px;
+	}
+}
+
+@media (max-width: 767px) {
+	.prms-audience {
+		flex-direction: column;
+	}
+
+	.prms-audience .prms-audience__panel {
+		flex: auto;
+		padding-block: var(--space-48);
+		padding-inline: var(--layout-gutter);
+	}
+
+	.prms-audience__panel--jobseekers {
+		border-inline-start: 0;
+	}
+
+	.prms-audience__panel + .prms-audience__panel {
+		border-block-start: 1px solid var(--color-header-border);
+	}
+}

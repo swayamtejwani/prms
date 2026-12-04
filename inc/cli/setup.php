@@ -93,6 +93,7 @@ class PRMS_Setup_Command {
 		$this->setup_homepage_trust_strip( $pages['home'], $dry_run );
 		$this->setup_homepage_about( $pages, $dry_run );
 		$this->setup_homepage_services( $pages['home'], $dry_run );
+		$this->setup_homepage_audience( $pages, $dry_run );
 
 		WP_CLI::success( $dry_run ? 'Dry run complete. No changes written by PRMS setup.' : 'PRMS setup complete.' );
 	}
@@ -842,6 +843,27 @@ class PRMS_Setup_Command {
 		$this->seed_homepage_field( $home_id, 'services_items', $items, $dry_run );
 		if ( ! $dry_run && ! update_post_meta( $home_id, $marker, 1 ) && ! metadata_exists( 'post', $home_id, $marker ) ) {
 			WP_CLI::error( 'Could not record Services initialization.' );
+		}
+	}
+
+	/**
+	 * Seed uninitialized audience panels without replacing editor changes.
+	 *
+	 * @param array $pages Managed page IDs by slug.
+	 * @param bool  $dry_run Whether to preview changes.
+	 */
+	private function setup_homepage_audience( $pages, $dry_run ) {
+		if ( ! function_exists( 'update_field' ) ) {
+			return;
+		}
+
+		foreach ( prms_audience_defaults() as $name => $defaults ) {
+			if ( prms_audience_is_configured( $pages['home'], $name ) ) {
+				continue;
+			}
+
+			$values = prms_audience_initial_values( $defaults, $pages[ $defaults['cta_page'] ] );
+			$this->seed_homepage_field( $pages['home'], $name, $values, $dry_run );
 		}
 	}
 

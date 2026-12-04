@@ -48,6 +48,9 @@ function prms_enqueue_assets() {
 		$services = 'assets/css/sections/services.css';
 		wp_enqueue_style( 'prms-services', get_theme_file_uri( $services ), $dependencies, prms_asset_version( $services ) );
 
+		$audience = 'assets/css/sections/employer-jobseeker.css';
+		wp_enqueue_style( 'prms-employer-jobseeker', get_theme_file_uri( $audience ), $dependencies, prms_asset_version( $audience ) );
+
 		$service_modal = 'assets/css/components/service-modal.css';
 		wp_enqueue_style( 'prms-service-modal', get_theme_file_uri( $service_modal ), array( 'prms-services' ), prms_asset_version( $service_modal ) );
 

@@ -14,5 +14,6 @@ get_header();
 	<?php get_template_part( 'template-parts/sections/trust-strip' ); ?>
 	<?php get_template_part( 'template-parts/sections/about' ); ?>
 	<?php get_template_part( 'template-parts/sections/services' ); ?>
+	<?php get_template_part( 'template-parts/sections/employer-jobseeker' ); ?>
 </main>
 <?php get_footer(); ?>

@@ -1,0 +1,87 @@
+{
+  "key": "group_prms_homepage_employer_jobseeker",
+  "title": "Homepage — Employer & Jobseeker",
+  "fields": [
+    {
+      "key": "field_prms_employers",
+      "label": "Employers",
+      "name": "employers",
+      "type": "group",
+      "layout": "block",
+      "sub_fields": [
+        {
+          "key": "field_prms_employers_eyebrow",
+          "label": "Eyebrow",
+          "name": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "field_prms_employers_heading",
+          "label": "Heading",
+          "name": "heading",
+          "type": "text"
+        },
+        {
+          "key": "field_prms_employers_description",
+          "label": "Description",
+          "name": "description",
+          "type": "textarea"
+        },
+        {
+          "key": "field_prms_employers_cta",
+          "label": "CTA",
+          "name": "cta",
+          "type": "link",
+          "return_format": "array"
+        }
+      ]
+    },
+    {
+      "key": "field_prms_jobseekers",
+      "label": "Job Seekers",
+      "name": "jobseekers",
+      "type": "group",
+      "layout": "block",
+      "sub_fields": [
+        {
+          "key": "field_prms_jobseekers_eyebrow",
+          "label": "Eyebrow",
+          "name": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "field_prms_jobseekers_heading",
+          "label": "Heading",
+          "name": "heading",
+          "type": "text"
+        },
+        {
+          "key": "field_prms_jobseekers_description",
+          "label": "Description",
+          "name": "description",
+          "type": "textarea"
+        },
+        {
+          "key": "field_prms_jobseekers_cta",
+          "label": "CTA",
+          "name": "cta",
+          "type": "link",
+          "return_format": "array"
+        }
+      ]
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "page_type",
+        "operator": "==",
+        "value": "front_page"
+      }
+    ]
+  ],
+  "menu_order": 1,
+  "position": "normal",
+  "style": "default",
+  "active": true
+}
