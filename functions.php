@@ -15,6 +15,7 @@ require_once __DIR__ . '/inc/hero.php';
 require_once __DIR__ . '/inc/about.php';
 require_once __DIR__ . '/inc/services.php';
 require_once __DIR__ . '/inc/employer-jobseeker.php';
+require_once __DIR__ . '/inc/careers.php';
 
 if ( defined( 'WP_CLI' ) && WP_CLI && class_exists( 'WP_CLI' ) ) {
 	require_once __DIR__ . '/inc/cli/setup.php';

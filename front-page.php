@@ -20,5 +20,6 @@ get_header();
 	<?php get_template_part( 'template-parts/sections/recruitment-process' ); ?>
 	<?php get_template_part( 'template-parts/sections/stats' ); ?>
 	<?php get_template_part( 'template-parts/sections/testimonials' ); ?>
+	<?php get_template_part( 'template-parts/sections/careers-cta' ); ?>
 </main>
 <?php get_footer(); ?>

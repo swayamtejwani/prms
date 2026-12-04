@@ -1,0 +1,129 @@
+.prms-careers {
+	--careers-column-gap: clamp(var(--space-32), 5.555556vw, var(--space-80));
+	--careers-image-inset: var(--space-24);
+
+	padding-block: 110px;
+	background: var(--color-bg-light);
+}
+
+.prms-careers__inner {
+	display: flex;
+	align-items: center;
+	gap: var(--careers-column-gap);
+}
+
+.prms-careers__content,
+.prms-careers__copy {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+.prms-careers__content {
+	flex: 1;
+	gap: var(--space-32);
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
+.prms-careers__copy,
+.prms-careers__actions {
+	gap: var(--space-16);
+}
+
+.prms-careers .prms-careers__eyebrow {
+	font-family: var(--font-heading);
+	font-size: var(--type-body-small-size);
+}
+
+.prms-careers__description {
+	margin: 0;
+	color: var(--color-text);
+	font: 400 var(--type-body-medium-size) / 1.6 var(--font-body);
+	white-space: pre-line;
+}
+
+.prms-careers__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+}
+
+.prms-careers .prms-careers__button {
+	padding: 14px 28px;
+	font: 700 15px / normal var(--font-heading);
+}
+
+.prms-careers__button.prms-btn--primary {
+	border-width: 0;
+}
+
+.prms-careers__media {
+	position: relative;
+	flex: 0 0 calc((100% - var(--careers-column-gap)) * 25 / 56);
+	min-inline-size: 0;
+	aspect-ratio: 25 / 19;
+	overflow: hidden;
+	border-radius: 6px;
+}
+
+.prms-careers__image {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: cover;
+}
+
+.prms-careers__media::after {
+	position: absolute;
+	inset: var(--careers-image-inset);
+	border: 1px solid var(--color-white);
+	border-radius: var(--radius-4);
+	opacity: 0.2;
+	pointer-events: none;
+	content: "";
+}
+
+@media (max-width: 1024px) {
+	.prms-careers {
+		--careers-column-gap: var(--space-32);
+		--careers-image-inset: var(--space-20);
+
+		padding-block: 72px;
+	}
+
+	.prms-careers #prms-careers-heading {
+		font-size: 32px;
+	}
+}
+
+@media (max-width: 767px) {
+	.prms-careers {
+		--careers-image-inset: var(--space-16);
+
+		padding-block: 56px;
+	}
+
+	.prms-careers__inner {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.prms-careers__content,
+	.prms-careers__media {
+		flex: none;
+	}
+
+	.prms-careers #prms-careers-heading {
+		font-size: var(--type-h3-size);
+	}
+
+	.prms-careers__description {
+		font-size: 15px;
+	}
+
+	.prms-careers__button {
+		flex: 1 1 220px;
+	}
+}

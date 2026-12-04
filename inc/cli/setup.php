@@ -94,6 +94,7 @@ class PRMS_Setup_Command {
 		$this->setup_homepage_about( $pages, $dry_run );
 		$this->setup_homepage_services( $pages['home'], $dry_run );
 		$this->setup_homepage_audience( $pages, $dry_run );
+		$this->setup_homepage_careers( $pages, $dry_run );
 
 		WP_CLI::success( $dry_run ? 'Dry run complete. No changes written by PRMS setup.' : 'PRMS setup complete.' );
 	}
@@ -865,6 +866,60 @@ class PRMS_Setup_Command {
 			$values = prms_audience_initial_values( $defaults, $pages[ $defaults['cta_page'] ] );
 			$this->seed_homepage_field( $pages['home'], $name, $values, $dry_run );
 		}
+	}
+
+	/**
+	 * Seed unset Careers CTA fields and reuse the imported image on repeat runs.
+	 *
+	 * @param array $pages Setup page IDs keyed by slug.
+	 * @param bool  $dry_run Whether to preview changes.
+	 */
+	private function setup_homepage_careers( $pages, $dry_run ) {
+		if ( ! function_exists( 'acf_add_options_page' ) || ! function_exists( 'update_field' ) ) {
+			WP_CLI::warning( 'ACF Pro is unavailable. Homepage Careers CTA fields were skipped.' );
+			return;
+		}
+
+		$home_id = $pages['home'];
+		foreach ( prms_careers_defaults() as $field => $value ) {
+			$this->seed_homepage_field( $home_id, $field, $value, $dry_run );
+		}
+
+		$jobseekers_id = $pages['jobseekers'] ?? 0;
+		foreach ( prms_careers_ctas() as $field => $label ) {
+			if ( $home_id && metadata_exists( 'post', $home_id, $field ) ) {
+				continue;
+			}
+
+			$link = prms_hero_page_link( $label, $jobseekers_id );
+			if ( $link || ( $dry_run && isset( $pages['jobseekers'] ) && ! $jobseekers_id ) ) {
+				$this->seed_homepage_field( $home_id, $field, $link, $dry_run );
+			} else {
+				WP_CLI::warning( 'No Jobseekers page permalink is available. Skipped ' . $field . '.' );
+			}
+		}
+
+		if ( $home_id && metadata_exists( 'post', $home_id, 'careers_image' ) ) {
+			return;
+		}
+
+		$marker     = 'homepage-careers';
+		$attachment = $this->find_seeded_media( $marker, 'image/jpeg' );
+		$source     = get_theme_file_path( PRMS_CAREERS_IMAGE );
+
+		if ( $attachment ) {
+			WP_CLI::log( sprintf( 'Reuse attachment #%d for the Careers CTA image.', $attachment ) );
+		} elseif ( is_file( $source ) && is_readable( $source ) ) {
+			WP_CLI::log( 'Import the original Careers CTA image into the Media Library.' );
+			if ( ! $dry_run ) {
+				$attachment = $this->import_bundled_media( PRMS_CAREERS_IMAGE, $home_id, __( 'PRMS Homepage Careers', 'prms' ), $marker, prms_careers_image_alt() );
+			}
+		} else {
+			WP_CLI::warning( 'The bundled Careers CTA image is unavailable. The Section Image field was skipped.' );
+			return;
+		}
+
+		$this->seed_homepage_field( $home_id, 'careers_image', $attachment, $dry_run );
 	}
 
 	/**

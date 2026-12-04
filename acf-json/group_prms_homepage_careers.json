@@ -1,0 +1,55 @@
+{
+	"key": "group_prms_homepage_careers",
+	"title": "Homepage — Careers CTA",
+	"fields": [
+		{
+			"key": "field_prms_careers_eyebrow",
+			"label": "Eyebrow",
+			"name": "careers_eyebrow",
+			"type": "text"
+		},
+		{
+			"key": "field_prms_careers_heading",
+			"label": "Heading",
+			"name": "careers_heading",
+			"type": "text"
+		},
+		{
+			"key": "field_prms_careers_description",
+			"label": "Description",
+			"name": "careers_description",
+			"type": "textarea"
+		},
+		{
+			"key": "field_prms_careers_image",
+			"label": "Section Image",
+			"name": "careers_image",
+			"type": "image",
+			"return_format": "id"
+		},
+		{
+			"key": "field_prms_careers_primary_cta",
+			"label": "Primary CTA",
+			"name": "careers_primary_cta",
+			"type": "link",
+			"return_format": "array"
+		},
+		{
+			"key": "field_prms_careers_secondary_cta",
+			"label": "Secondary CTA",
+			"name": "careers_secondary_cta",
+			"type": "link",
+			"return_format": "array"
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "page_type",
+				"operator": "==",
+				"value": "front_page"
+			}
+		]
+	],
+	"active": true
+}
