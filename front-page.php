@@ -21,5 +21,6 @@ get_header();
 	<?php get_template_part( 'template-parts/sections/stats' ); ?>
 	<?php get_template_part( 'template-parts/sections/testimonials' ); ?>
 	<?php get_template_part( 'template-parts/sections/careers-cta' ); ?>
+	<?php get_template_part( 'template-parts/sections/latest-blogs' ); ?>
 </main>
 <?php get_footer(); ?>

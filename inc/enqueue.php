@@ -69,6 +69,12 @@ function prms_enqueue_assets() {
 		$careers = 'assets/css/sections/careers-cta.css';
 		wp_enqueue_style( 'prms-careers-cta', get_theme_file_uri( $careers ), array( 'prms-services' ), prms_asset_version( $careers ) );
 
+		$blog_card = 'assets/css/components/blog-card.css';
+		wp_enqueue_style( 'prms-blog-card', get_theme_file_uri( $blog_card ), $dependencies, prms_asset_version( $blog_card ) );
+
+		$insights = 'assets/css/sections/latest-blogs.css';
+		wp_enqueue_style( 'prms-latest-blogs', get_theme_file_uri( $insights ), array( 'prms-services', 'prms-blog-card' ), prms_asset_version( $insights ) );
+
 		$stats_counter = 'assets/js/stats-counter.js';
 		wp_enqueue_script( 'prms-stats-counter', get_theme_file_uri( $stats_counter ), array( 'jquery' ), prms_asset_version( $stats_counter ), true );
 
