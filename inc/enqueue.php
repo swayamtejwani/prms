@@ -75,6 +75,9 @@ function prms_enqueue_assets() {
 		$insights = 'assets/css/sections/latest-blogs.css';
 		wp_enqueue_style( 'prms-latest-blogs', get_theme_file_uri( $insights ), array( 'prms-services', 'prms-blog-card' ), prms_asset_version( $insights ) );
 
+		$final_cta = 'assets/css/sections/final-cta.css';
+		wp_enqueue_style( 'prms-final-cta', get_theme_file_uri( $final_cta ), $dependencies, prms_asset_version( $final_cta ) );
+
 		$stats_counter = 'assets/js/stats-counter.js';
 		wp_enqueue_script( 'prms-stats-counter', get_theme_file_uri( $stats_counter ), array( 'jquery' ), prms_asset_version( $stats_counter ), true );
 

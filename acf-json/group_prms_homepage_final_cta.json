@@ -1,0 +1,68 @@
+{
+	"key": "group_prms_homepage_final_cta",
+	"title": "Homepage — Final CTA",
+	"fields": [
+		{
+			"key": "field_prms_final_cta_heading",
+			"name": "final_cta_heading",
+			"label": "Heading",
+			"type": "text"
+		},
+		{
+			"key": "field_prms_final_cta_description",
+			"name": "final_cta_description",
+			"label": "Description",
+			"type": "textarea"
+		},
+		{
+			"key": "field_prms_final_cta_features",
+			"name": "final_cta_features",
+			"label": "Feature Cards",
+			"type": "repeater",
+			"layout": "block",
+			"button_label": "Add Feature Card",
+			"collapsed": "field_prms_final_cta_feature_title",
+			"sub_fields": [
+				{
+					"key": "field_prms_final_cta_feature_title",
+					"name": "title",
+					"label": "Feature Title",
+					"type": "text",
+					"required": 1
+				},
+				{
+					"key": "field_prms_final_cta_feature_description",
+					"name": "description",
+					"label": "Feature Description",
+					"type": "textarea",
+					"required": 1
+				}
+			]
+		},
+		{
+			"key": "field_prms_final_cta_primary",
+			"name": "final_cta_primary",
+			"label": "Primary CTA",
+			"type": "link",
+			"return_format": "array"
+		},
+		{
+			"key": "field_prms_final_cta_secondary",
+			"name": "final_cta_secondary",
+			"label": "Secondary CTA",
+			"type": "link",
+			"return_format": "array"
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "page_type",
+				"operator": "==",
+				"value": "front_page"
+			}
+		]
+	],
+	"menu_order": 99,
+	"active": true
+}

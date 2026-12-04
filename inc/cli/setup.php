@@ -95,6 +95,7 @@ class PRMS_Setup_Command {
 		$this->setup_homepage_services( $pages['home'], $dry_run );
 		$this->setup_homepage_audience( $pages, $dry_run );
 		$this->setup_homepage_careers( $pages, $dry_run );
+		$this->setup_homepage_final_cta( $pages, $dry_run );
 
 		WP_CLI::success( $dry_run ? 'Dry run complete. No changes written by PRMS setup.' : 'PRMS setup complete.' );
 	}
@@ -920,6 +921,61 @@ class PRMS_Setup_Command {
 		}
 
 		$this->seed_homepage_field( $home_id, 'careers_image', $attachment, $dry_run );
+	}
+
+	/**
+	 * Initialize unset Final CTA fields and keep a record of seeded feature rows.
+	 *
+	 * @param array $pages Setup page IDs keyed by slug.
+	 * @param bool  $dry_run Whether to preview changes.
+	 */
+	private function setup_homepage_final_cta( $pages, $dry_run ) {
+		if ( ! function_exists( 'acf_add_options_page' ) || ! function_exists( 'update_field' ) ) {
+			WP_CLI::warning( 'ACF Pro is unavailable. Homepage Final CTA fields were skipped.' );
+			return;
+		}
+
+		$home_id   = $pages['home'];
+		$marker    = '_prms_final_cta_features_initialized';
+		$defaults  = prms_final_cta_defaults();
+		$seed_rows = ! $home_id || ( ! metadata_exists( 'post', $home_id, 'final_cta_features' ) && ! metadata_exists( 'post', $home_id, $marker ) );
+
+		if ( $seed_rows && 'repeater' !== ( acf_get_field( 'field_prms_final_cta_features' )['type'] ?? '' ) ) {
+			WP_CLI::error( 'The Homepage Final CTA repeater is unavailable. Check that ACF Local JSON is loading.' );
+		}
+
+		foreach ( array( 'final_cta_heading', 'final_cta_description' ) as $field ) {
+			$this->seed_homepage_field( $home_id, $field, $defaults[ $field ], $dry_run );
+		}
+
+		if ( $seed_rows ) {
+			$rows = array();
+			foreach ( $defaults['final_cta_features'] as $row ) {
+				$rows[] = array(
+					'field_prms_final_cta_feature_title'       => $row['title'],
+					'field_prms_final_cta_feature_description' => $row['description'],
+				);
+			}
+			$this->seed_homepage_field( $home_id, 'final_cta_features', $rows, $dry_run );
+
+			if ( ! $dry_run && ! update_post_meta( $home_id, $marker, 1 ) && ! metadata_exists( 'post', $home_id, $marker ) ) {
+				WP_CLI::error( 'Could not record Final CTA feature initialization.' );
+			}
+		}
+
+		$contact_id = $pages['contact'] ?? 0;
+		foreach ( prms_final_cta_labels() as $field => $label ) {
+			if ( $home_id && metadata_exists( 'post', $home_id, $field ) ) {
+				continue;
+			}
+
+			$link = prms_hero_page_link( $label, $contact_id );
+			if ( $link || ( $dry_run && isset( $pages['contact'] ) && ! $contact_id ) ) {
+				$this->seed_homepage_field( $home_id, $field, $link, $dry_run );
+			} else {
+				WP_CLI::warning( 'No Contact page permalink is available. Skipped ' . $field . '.' );
+			}
+		}
 	}
 
 	/**
