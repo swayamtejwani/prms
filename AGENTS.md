@@ -15,3 +15,10 @@
 - Keep credentials, database dumps, WordPress core and premium plugin files out of Git.
 - Get explicit approval before committing or pushing.
 - Test every change before merging or deploying.
+
+## Staging deployment
+
+- Deploy `main` through **Actions → Deploy PRMS theme**. For a manual deployment, start a fresh run on `main`. Keep Hostinger Git auto-deployment disabled for this site.
+- Use the repository secrets `SSH_HOST`, `SSH_USERNAME`, `SSH_PORT`, `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS` and `DEPLOY_PATH`. Keep strict host verification and the canonical PRMS theme path checks in place.
+- Keep deployment scoped to theme files. Changes to database setup, WordPress configuration or Rsync deletion require separate approval.
+- Troubleshoot using the workflow logs and the steps in `README.md`. Verify the deployed SHA and staging page after a manual run.

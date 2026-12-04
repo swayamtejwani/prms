@@ -1,0 +1,146 @@
+name: Deploy PRMS theme
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prms-staging-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out the triggering commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: $${ github.sha }}
+          persist-credentials: false
+
+      - name: Lint tracked PHP files
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git ls-files -z -- '*.php' | xargs -0 -r -n 1 php -l
+
+      - name: Verify staging, deploy, and check theme files
+        shell: bash
+        env:
+          SSH_HOST: $${ secrets.SSH_HOST }}
+          SSH_USERNAME: $${ secrets.SSH_USERNAME }}
+          SSH_PORT: $${ secrets.SSH_PORT }}
+          SSH_PRIVATE_KEY: $${ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: $${ secrets.SSH_KNOWN_HOSTS }}
+          DEPLOY_PATH: $${ secrets.DEPLOY_PATH }}
+          GH_TOKEN: $${ github.token }}
+        run: |
+          expected='/home/u105158520/domains/swayamtejwani.com/public_html/prms/wp-content/themes/prms'
+          if [[ "${DEPLOY_PATH%/}" != "$expected" ]]; then
+            echo '::error::DEPLOY_PATH must match the verified PRMS theme directory.'
+            exit 1
+          fi
+          if [[ ! "$SSH_HOST" =~ ^[a-zA-Z0-9.:_-]+$ || ! "$SSH_USERNAME" =~ ^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$ ||
+                ! "$SSH_PORT" =~ ^[0-9]{1,5}$ || -z "$SSH_PRIVATE_KEY" || -z "$SSH_KNOWN_HOSTS" ]]; then
+            echo '::error::Check the required SSH repository secrets.'
+            exit 1
+          fi
+          if (( 10#$SSH_PORT < 1 || 10#$SSH_PORT > 65535 )); then
+            echo '::error::SSH_PORT must be a valid TCP port.'
+            exit 1
+          fi
+
+          # Keep credentials separate from the archive and remove all temporary files on exit.
+          work_dir=$(mktemp -d "$RUNNER_TEMP/prms-deploy.XXXXXX")
+          trap 'rm -rf -- "$work_dir"' EXIT
+          trap 'exit 130' INT
+          trap 'exit 143' TERM
+          (
+            umask 077
+            printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > "$work_dir/key"
+            printf '%s\n' "$SSH_KNOWN_HOSTS" | tr -d '\r' > "$work_dir/known_hosts"
+            cat > "$work_dir/ssh_config" <<EOF
+          Host prms-staging
+            HostName $SSH_HOST
+            User $SSH_USERNAME
+            Port $((10#$SSH_PORT))
+            IdentityFile "$work_dir/key"
+            UserKnownHostsFile "$work_dir/known_hosts"
+            GlobalKnownHostsFile /dev/null
+            StrictHostKeyChecking yes
+            IdentitiesOnly yes
+            BatchMode yes
+            ConnectTimeout 15
+          EOF
+          )
+          unset SSH_PRIVATE_KEY SSH_KNOWN_HOSTS
+          mkdir "$work_dir/theme"
+          git archive "$GITHUB_SHA" | tar -xf - -C "$work_dir/theme"
+
+          # Keep this script POSIX-compatible and free of single quotes for the Rsync remote shell.
+          remote_guard=$(cat <<'REMOTE'
+          set -eu
+          target=/home/u105158520/domains/swayamtejwani.com/public_html/prms/wp-content/themes/prms
+          root="${target%/wp-content/themes/prms}"
+          if ! test -d "$target" || ! test -w "$target" || ! cd "$target" || ! test "$(pwd -P)" = "$target"; then
+            echo "Remote PRMS theme directory is missing, unwritable, or resolves to another path." >&2
+            exit 1
+          fi
+          if ! test -f "$root/wp-settings.php" || ! test -d "$root/wp-admin" || ! test -d "$root/wp-includes" ||
+             { ! test -f "$root/wp-config.php" && ! test -f "$root/../wp-config.php"; }; then
+            echo "Remote WordPress installation could not be verified." >&2
+            exit 1
+          fi
+          if ! command -v rsync >/dev/null; then
+            echo "Rsync is unavailable in the remote SSH shell." >&2
+            exit 1
+          fi
+          links=$(find . -type l -print -quit)
+          if test -n "$links"; then
+            echo "Remote PRMS theme contains a symbolic link. Review it before deploying." >&2
+            exit 1
+          fi
+          REMOTE
+          )
+
+          echo 'Checking SSH connectivity and the remote WordPress theme directory.'
+          ssh -F "$work_dir/ssh_config" prms-staging "$remote_guard"
+
+          # A queued run or manual rerun may refer to an older commit.
+          main_sha=$(curl --fail --silent --show-error --max-time 20 \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/git/ref/heads/main" | jq -er '.object.sha')
+          unset GH_TOKEN
+          if [[ "$main_sha" != "$GITHUB_SHA" ]]; then
+            echo '::error::This commit is no longer the tip of main. Start a fresh workflow run.'
+            exit 1
+          fi
+
+          echo "Deploying commit $GITHUB_SHA"
+          rsync --recursive --times --checksum --delay-updates \
+            --exclude='.git/' --exclude='.github/' --exclude='.gitignore' \
+            --exclude='.vscode/' --exclude='.idea/' --exclude='node_modules/' \
+            --exclude='tests/' --exclude='docs/' --exclude='AGENTS.md' \
+            --exclude='README.md' --exclude='.env*' --exclude='wp-config.php' \
+            -e "ssh -F '$work_dir/ssh_config'" \
+            --rsync-path="sh -c '$remote_guard
+          exec rsync \"\$@\"' prms-rsync" \
+            "$work_dir/theme/" prms-staging:./
+
+          ssh -F "$work_dir/ssh_config" prms-staging "$remote_guard
+          for file in style.css functions.php index.php front-page.php header.php footer.php \
+            acf-json/group_prms_homepage_hero.json assets/css/variables.css \
+            assets/js/hero-video.js assets/fonts/inter-latin-variable.woff2 \
+            assets/icons/hero-arrow-right.svg assets/images/homepage-hero.webp assets/videos/prms-hero.mp4; do
+            if ! test -s \"\$file\"; then
+              echo \"Missing or empty deployed theme file: \$file\" >&2
+              exit 1
+            fi
+          done"
+          echo "Verified deployed commit $GITHUB_SHA"

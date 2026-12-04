@@ -1,5 +1,31 @@
 # PRMS WordPress theme
 
+## Deploy the theme to staging
+
+GitHub Actions deploys the latest `main` commit to [PRMS staging](https://prms.swayamtejwani.com/) over SSH and Rsync. Disable the legacy Hostinger Git auto-deployment for this site before enabling the workflow so only one system writes the theme files.
+
+In the GitHub repository, open **Settings → Secrets and variables → Actions → Repository secrets** and confirm these six secrets.
+
+| Secret | Value |
+| --- | --- |
+| `SSH_HOST` | Hostinger SSH hostname or IP address, without a URL scheme |
+| `SSH_USERNAME` | SSH account that can write to the theme directory |
+| `SSH_PORT` | Hostinger SSH port |
+| `SSH_PRIVATE_KEY` | Full dedicated Ed25519 private key for non-interactive authentication |
+| `SSH_KNOWN_HOSTS` | Host key entries verified through a trusted channel. For a non-default port, use the `[host]:port` entry format. |
+| `DEPLOY_PATH` | `/home/u105158520/domains/swayamtejwani.com/public_html/prms/wp-content/themes/prms/` |
+
+Pushes to `main` trigger deployment automatically. To deploy manually, open **Actions → Deploy PRMS theme → Run workflow**, select **main**, and start a fresh run. After it completes, compare the logged verified SHA with the intended commit and check the staging page. The workflow rejects stale runs, so use **Run workflow** to deploy the current tip if an older run is rejected.
+
+The workflow lints PHP before opening SSH, then checks the remote WordPress installation and the canonical theme path. It transfers the committed theme files, including the ACF JSON and media assets. Files removed from Git remain on the server during this initial rollout. Theme deployment and database setup are separate operations.
+
+### Troubleshooting deployment
+
+- For a PHP lint failure, fix the reported file and run the workflow on the corrected `main` commit.
+- For an SSH host key failure, verify the current Hostinger host key independently and update `SSH_KNOWN_HOSTS`. For authentication failures, check the host, port, username and matching authorized public key.
+- For a remote path failure, verify that the exact theme directory already exists, is writable by the SSH account, and resolves to the expected location. Check for symlinks in the theme and confirm Rsync is on the remote SSH shell's path.
+- If a verified deployment still looks stale, confirm that Hostinger Git auto-deploy is disabled and check any hosting, WordPress or CDN cache.
+
 ## Initial site setup
 
 With PRMS active, run these commands from the WordPress installation directory. On multisite, pass the intended site with WP-CLI's `--url=<site-url>` option.
