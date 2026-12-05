@@ -18,6 +18,17 @@
 - Get explicit approval before committing or pushing.
 - Test every change before merging or deploying.
 
+## Figma workflow
+
+- Minimize Figma MCP requests because the project uses a free Figma Starter account.
+- Retrieve design context once per page wherever possible.
+- Store retrieved design specifications, screenshots and original assets locally for subsequent implementation and validation.
+- Reuse previously retrieved design context instead of requesting the same information repeatedly.
+- Do not invoke Figma MCP for routine CSS corrections, responsive adjustments, ACF changes or functionality fixes when sufficient local references exist.
+- If Figma authentication expires, continue using available local specifications wherever possible.
+- Never repeatedly retry failed Figma requests.
+- Report any design details that could not be verified.
+
 ## Staging deployment
 
 - Deploy `main` through **Actions → Deploy PRMS theme**. For a manual deployment, start a fresh run on `main`. Keep Hostinger Git auto-deployment disabled for this site.
