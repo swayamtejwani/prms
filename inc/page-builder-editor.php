@@ -8,6 +8,26 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * Remove legacy homepage panels from the editor while Page Builder owns Home.
+ *
+ * @param string  $post_type Post type being edited.
+ * @param WP_Post $post      Post being edited.
+ */
+function prms_hide_legacy_homepage_meta_boxes( $post_type, $post ) {
+	if ( 'page' !== $post_type || ! prms_homepage_uses_builder( $post->ID ) ) {
+		return;
+	}
+
+	$groups = array( 'about', 'careers', 'employer_jobseeker', 'final_cta', 'hero', 'services', 'trust_strip' );
+	foreach ( $groups as $group ) {
+		foreach ( array( 'normal', 'side', 'advanced', 'acf_after_title' ) as $context ) {
+			remove_meta_box( 'acf-group_prms_homepage_' . $group, $post_type, $context );
+		}
+	}
+}
+add_action( 'add_meta_boxes', 'prms_hide_legacy_homepage_meta_boxes', 20, 2 );
+
+/**
  * Check cross-field constraints when the editor saves builder rows.
  *
  * @param bool|string $valid Current validation result.
