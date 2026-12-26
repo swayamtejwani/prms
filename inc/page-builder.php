@@ -8,6 +8,26 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * Check the explicit renderer selection for this site's static homepage.
+ *
+ * @param int $page_id Queried page ID.
+ * @return bool
+ */
+function prms_homepage_uses_builder( $page_id ) {
+	$selection = get_option( 'prms_homepage_builder' );
+	if ( ! $page_id || ! is_array( $selection ) || ! function_exists( 'acf_get_field' ) ) {
+		return false;
+	}
+
+	$field = acf_get_field( 'field_prms_page_sections' );
+	return 'page' === get_option( 'show_on_front' )
+		&& (int) get_option( 'page_on_front' ) === (int) $page_id
+		&& (int) ( $selection['page_id'] ?? 0 ) === (int) $page_id
+		&& ( $selection['site'] ?? '' ) === home_url( '/' )
+		&& 'flexible_content' === ( $field['type'] ?? '' );
+}
+
+/**
  * Map supported layout variants to shared views and existing asset handles.
  *
  * @return array

@@ -1,6 +1,6 @@
 # Safe homepage migration plan
 
-Phase 1 provides the schema and parallel renderer. The homepage still uses the legacy path. The migration command and cutover remain separate work.
+Phase 1 provides the schema and parallel renderer. The homepage still uses the legacy path. The migration command can save and verify builder rows. Changing the renderer is a separate step.
 
 ## Goal and invariants
 
@@ -30,7 +30,34 @@ Apply the canonical public anchor to the corresponding designated instance, reta
 
 ## Migration command and persistence
 
-Proposed command names below are for implementation review. They do not exist yet.
+Run the preflight with the PRMS theme and ACF Pro active on the intended WordPress installation:
+
+```bash
+wp prms migrate-homepage --dry-run
+```
+
+The command checks the static homepage and registered layout fields, lists all 13 proposed rows, and compares legacy and candidate section output in memory. It reports visibility, public anchors, link and media reference counts, attachment IDs, bundled asset keys, and fingerprints without printing section copy or link destinations. A difference or existing Page Builder metadata, including a previously cleared field, returns a nonzero dry-run exit code. The comparison checks rendered text and references, so verify formatting, media delivery and interactive behavior in a browser before cutover.
+
+For apply, pause edits to Home, supply the two approved dry-run fingerprints and use a private backup directory with permissions `0700`. On an installation where the command is available, run:
+
+```bash
+wp prms migrate-homepage --apply \
+  --source-sha="$source_sha" \
+  --candidate-sha="$candidate_sha" \
+  --backup-dir=/home/u105158520/prms-backups
+```
+
+The command creates and verifies a private JSON snapshot of legacy and existing builder metadata for Home before saving. It serializes apply runs with a database lock and records a pending checkpoint before writing. It then reads the saved rows through ACF, compares their values and rendered output, confirms the legacy data is unchanged, and marks the migration verified. An exact repeat of a verified apply exits without saving. If verification fails or the process stops after saving starts, retain the backup and review the pending checkpoint before attempting recovery. The legacy renderer stays active throughout.
+
+After the cutover code is deployed to staging and approval is recorded, run from the staging WordPress directory:
+
+```bash
+wp prms homepage-renderer builder
+```
+
+This checks all 13 saved rows against the verified migration checkpoint and updates only the staging homepage renderer selection. After switching, verify the homepage as a logged-out visitor, including all sections, hero video and poster, image assets, Services popup content and keyboard controls, and the Services and Industries anchor links. Clear the homepage page cache if it still serves the legacy output.
+
+To roll back the renderer, run `wp prms homepage-renderer legacy` and verify the logged-out homepage again. This preserves both copies of the homepage data.
 
 1. **Baseline and backup.** Export the database and a scoped, access-restricted manifest of applicable Home postmeta, legacy attachment IDs, links, nested repeater rows, hashes and plugin/schema versions. Capture HTML and desktop/tablet/mobile screenshots with and without published Insights posts; use fixtures or an isolated clone to test configurations without editing live posts. Capture effective output while ACF Pro is active. Back up the builder-owned keys and cutover flags separately before any write.
 2. **Preflight and dry run.** Implement `wp prms migrate-homepage --dry-run`. Require ACF Pro, registered source/destination keys, expected site/front-page context, and valid legacy source references. For dry run perform no writes, lock creation, migration markers, attachment imports or cache flushes. Print a sanitized manifest of proposed rows, visibility, counts, missing assets, anchors, destination state and blockers. Fingerprint normalized source and proposed destination values, including IDs and cleared states. Do not log unrestricted HTML or private URLs in shared logs.

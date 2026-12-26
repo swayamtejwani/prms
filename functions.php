@@ -23,4 +23,6 @@ require_once __DIR__ . '/inc/final-cta.php';
 
 if ( defined( 'WP_CLI' ) && WP_CLI && class_exists( 'WP_CLI' ) ) {
 	require_once __DIR__ . '/inc/cli/setup.php';
+	require_once __DIR__ . '/inc/cli/migrate-homepage.php';
+	require_once __DIR__ . '/inc/cli/migrate-homepage.php';
 }
