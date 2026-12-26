@@ -21,6 +21,13 @@ function prms_builder_validate_rows( $valid, $value ) {
 
 	$anchors = array();
 	$page_id = (int) acf_get_form_data( 'post_id' );
+	if ( ! $page_id && wp_doing_ajax() ) {
+		// ACF serializes the form ID, but its validation endpoint does not restore the form store.
+		$submitted_id = acf_maybe_get_POST( '_acf_post_id' ) ?: acf_maybe_get_POST( 'post_ID' );
+		if ( is_scalar( $submitted_id ) && ctype_digit( (string) $submitted_id ) && current_user_can( 'edit_post', (int) $submitted_id ) ) {
+			$page_id = (int) $submitted_id;
+		}
+	}
 	foreach ( $value as $index => $row ) {
 		if ( 'acfcloneindex' === $index || ! is_array( $row ) || empty( $row['acf_fc_layout'] ) ) {
 			continue;
