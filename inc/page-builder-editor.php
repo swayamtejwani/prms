@@ -1,0 +1,129 @@
+<?php
+/**
+ * Editor rules for the Page Builder field.
+ *
+ * @package PRMS
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Check cross-field constraints when the editor saves builder rows.
+ *
+ * @param bool|string $valid Current validation result.
+ * @param mixed       $value Submitted rows.
+ * @return bool|string
+ */
+function prms_builder_validate_rows( $valid, $value ) {
+	if ( true !== $valid || ! is_array( $value ) ) {
+		return $valid;
+	}
+
+	$anchors = array();
+	$page_id = (int) acf_get_form_data( 'post_id' );
+	foreach ( $value as $index => $row ) {
+		if ( 'acfcloneindex' === $index || ! is_array( $row ) || empty( $row['acf_fc_layout'] ) ) {
+			continue;
+		}
+
+		$layout = $row['acf_fc_layout'];
+		$prefix = 'field_prms_pb_' . $layout . '_';
+		$anchor = prms_builder_text( $row[ $prefix . 'anchor' ] ?? null );
+		$variant = $row[ $prefix . 'variant' ] ?? '';
+		if ( '' !== $anchor ) {
+			$normalized = prms_builder_anchor( $anchor, array( 'acf_fc_layout' => $layout, 'variant' => $variant ), $page_id );
+			if ( '' === $normalized || isset( $anchors[ $normalized ] ) ) {
+				return __( 'Section anchors must be valid and unique. The Services and Industries anchors are reserved for their Home sections.', 'prms' );
+			}
+			$anchors[ $normalized ] = true;
+		}
+
+		switch ( $layout ) {
+			case 'feature_grid':
+				if ( in_array( $variant, array( 'service_modal', 'industry_tiles' ), true ) ) {
+					foreach ( prms_builder_items( $row[ $prefix . 'cards' ] ?? null ) as $card ) {
+						if ( empty( $card[ $prefix . 'cards_icon' ] ) ) {
+							return __( 'Service modal cards and industry tiles each require an icon.', 'prms' );
+						}
+					}
+				}
+				break;
+
+			case 'audience_panels':
+				if ( ! array_filter( (array) ( $row[ $prefix . 'employers' ] ?? array() ) ) && ! array_filter( (array) ( $row[ $prefix . 'jobseekers' ] ?? array() ) ) ) {
+					return __( 'Enter content for at least one audience panel.', 'prms' );
+				}
+				break;
+
+			case 'client_testimonials':
+				$logos = prms_builder_items( $row[ $prefix . 'logos' ] ?? null );
+				foreach ( $logos as $logo ) {
+					if ( empty( $logo[ $prefix . 'logos_image' ] ) === empty( $logo[ $prefix . 'logos_asset_key' ] ) ) {
+						return __( 'Choose a Media Library image or one original asset for each client logo.', 'prms' );
+					}
+				}
+				if ( ! $logos && empty( $row[ $prefix . 'testimonial' ][ $prefix . 'testimonial_quote' ] ) ) {
+					return __( 'Add a client logo or a testimonial quote.', 'prms' );
+				}
+				break;
+
+			case 'call_to_action':
+				if ( ! in_array( $variant, array( 'statement', 'photo_statement' ), true )
+					&& ! array_filter( array_intersect_key( $row, array_fill_keys( array( $prefix . 'heading', $prefix . 'description', $prefix . 'eyebrow', $prefix . 'features' ), true ) ) )
+					&& ! prms_builder_link( $row[ $prefix . 'primary_cta' ] ?? null )
+					&& ! prms_builder_link( $row[ $prefix . 'secondary_cta' ] ?? null ) ) {
+					return __( 'Add copy or a link to the call to action, or remove the empty row.', 'prms' );
+				}
+				break;
+
+			case 'faq_explorer':
+				$keys = array();
+				foreach ( prms_builder_items( $row[ $prefix . 'categories' ] ?? null ) as $category ) {
+					$key = prms_builder_text( $category[ $prefix . 'categories_key' ] ?? null );
+					if ( '' === $key || isset( $keys[ $key ] ) ) {
+						return __( 'FAQ category keys must be unique within the section.', 'prms' );
+					}
+					$keys[ $key ] = true;
+				}
+				foreach ( prms_builder_items( $row[ $prefix . 'questions' ] ?? null ) as $question ) {
+					$key = prms_builder_text( $question[ $prefix . 'questions_category_key' ] ?? null );
+					if ( $keys && ! isset( $keys[ $key ] ) ) {
+						return __( 'Choose an existing category for each question in a categorized FAQ section.', 'prms' );
+					}
+				}
+				break;
+		}
+	}
+
+	return $valid;
+}
+add_filter( 'acf/validate_value/key=field_prms_page_sections', 'prms_builder_validate_rows', 10, 2 );
+
+/**
+ * Keep the saved value in the FAQ select until its row options are initialized.
+ *
+ * @param array $field ACF field configuration.
+ * @return array
+ */
+function prms_builder_prepare_faq_category( $field ) {
+	$value = prms_builder_text( $field['value'] ?? null );
+	if ( '' !== $value ) {
+		$field['choices'][ $value ] = $value;
+	}
+	return $field;
+}
+add_filter( 'acf/prepare_field/key=field_prms_pb_faq_explorer_questions_category_key', 'prms_builder_prepare_faq_category' );
+
+/**
+ * Load the builder's editor controls with ACF's input script.
+ */
+function prms_builder_editor_assets() {
+	$screen = get_current_screen();
+	if ( ! $screen || 'post' !== $screen->base || 'page' !== $screen->post_type ) {
+		return;
+	}
+
+	$asset = 'assets/js/page-builder-editor.js';
+	wp_enqueue_script( 'prms-page-builder-editor', get_theme_file_uri( $asset ), array( 'acf-input' ), prms_asset_version( $asset ), true );
+}
+add_action( 'acf/input/admin_enqueue_scripts', 'prms_builder_editor_assets' );

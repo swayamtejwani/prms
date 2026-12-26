@@ -20,10 +20,12 @@ $prms_label = sprintf( __( '%1$s: %2$s', 'prms' ), $args['label'], $args['title'
 	</div>
 	<div class="prms-service-card__copy">
 		<h3 class="prms-service-card__title"><?php echo esc_html( $args['title'] ); ?></h3>
-		<p class="prms-service-card__description"><?php echo esc_html( $args['description'] ); ?></p>
+		<?php if ( '' !== $args['description'] ) : ?>
+			<p class="prms-service-card__description"><?php echo esc_html( $args['description'] ); ?></p>
+		<?php endif; ?>
 	</div>
 	<?php if ( $args['popup'] && $args['label'] ) : ?>
-		<button class="prms-service-card__control" type="button" aria-label="<?php echo esc_attr( $prms_label ); ?>" aria-haspopup="dialog" aria-controls="prms-service-modal" hidden>
+		<button class="prms-service-card__control" type="button" aria-label="<?php echo esc_attr( $prms_label ); ?>" aria-haspopup="dialog" aria-controls="<?php echo esc_attr( $args['dialog_id'] ?? 'prms-service-modal' ); ?>" hidden>
 			<?php echo esc_html( $args['label'] ); ?>
 			<img src="<?php echo esc_url( $prms_arrow ); ?>" width="12" height="12" alt="">
 		</button>

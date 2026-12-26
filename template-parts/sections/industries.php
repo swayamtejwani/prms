@@ -19,23 +19,15 @@ $prms_industries = array(
 	'it'             => array( __( 'Information Technology', 'prms' ), 'industry-coffee.svg' ),
 	'retail'         => array( __( 'Retail Industry', 'prms' ), 'industry-truck.svg' ),
 );
-?>
-<section class="prms-industries" id="industries" aria-labelledby="prms-industries-heading">
-	<div class="prms-container prms-industries__inner">
-		<header class="prms-services__heading-group">
-			<p class="prms-services__eyebrow prms-industries__eyebrow"><?php esc_html_e( 'Sectors We Empower', 'prms' ); ?></p>
-			<h2 class="prms-services__heading" id="prms-industries-heading"><?php esc_html_e( 'Recruitment Expertise Across Industries', 'prms' ); ?></h2>
-		</header>
+foreach ( $prms_industries as $prms_key => &$prms_tile ) {
+	$prms_tile[] = 'retail' === $prms_key;
+}
+unset( $prms_tile );
 
-		<ul class="prms-industries__list" role="list">
-			<?php foreach ( $prms_industries as $prms_industry => list( $prms_label, $prms_icon ) ) : ?>
-				<li class="prms-industry<?php echo 'retail' === $prms_industry ? ' prms-industry--full' : ''; ?>">
-					<span class="prms-service-icon">
-						<img src="<?php echo esc_url( get_theme_file_uri( 'assets/icons/' . $prms_icon ) ); ?>" width="20" height="20" alt="">
-					</span>
-					<span class="prms-industry__title"><?php echo esc_html( $prms_label ); ?></span>
-				</li>
-			<?php endforeach; ?>
-		</ul>
-	</div>
-</section>
+get_template_part(
+	'template-parts/modules/industries',
+	null,
+	array(
+		'industries' => $prms_industries,
+	)
+);

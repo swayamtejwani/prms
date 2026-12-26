@@ -91,3 +91,55 @@
 	opacity: 0.55;
 	cursor: not-allowed;
 }
+
+/* Shared section headings. Keep the established classes for legacy views. */
+.prms-services__heading-group {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-16);
+	text-align: center;
+}
+
+.prms-services__eyebrow {
+	display: inline-flex;
+	align-items: center;
+	margin: 0;
+	gap: var(--space-8);
+	color: var(--color-primary);
+	font: var(--type-overline-weight) var(--type-overline-size) / normal var(--font-body);
+	text-transform: uppercase;
+}
+
+.prms-services__eyebrow::before {
+	flex: none;
+	inline-size: var(--space-12);
+	block-size: 2px;
+	background: currentColor;
+	content: "";
+}
+
+.prms-services__heading {
+	margin: 0;
+	font-size: var(--type-h2-size);
+	font-weight: var(--type-display-xl-weight);
+	line-height: 1.25;
+	letter-spacing: normal;
+	overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+	.prms-services__heading {
+		font-size: var(--type-h3-size);
+	}
+}
+
+.screen-reader-text {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}

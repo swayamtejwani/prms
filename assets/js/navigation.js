@@ -116,7 +116,7 @@ if (prmsMenuToggle) {
 	};
 
 	const openPanel = () => {
-		if (!compact.matches || unlockScroll) {
+		if (!compact.matches || unlockScroll || document.querySelector('.prms-service-modal[open]')) {
 			return;
 		}
 

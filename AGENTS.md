@@ -18,6 +18,13 @@
 - Get explicit approval before committing or pushing.
 - Test every change before merging or deploying.
 
+## Reusable Page Builder
+
+- Build future editable page sections as variants of the approved `page_sections` Flexible Content layouts wherever possible. Add a layout only when the module library cannot express the verified structure.
+- Register each layout and supported variant in the shared renderer allowlist. Keep retrieval and normalization separate from view templates. Use the existing asset handles, components and design tokens.
+- Scope IDs, ARIA references and JavaScript to each module instance. Preserve public anchors and test multiple instances on the same page.
+- Version field changes in ACF Local JSON and update the architecture documentation. Keep global Theme Settings, native posts and structured job records separate. Do not switch the homepage off its legacy adapters until migration and cutover are explicitly approved.
+
 ## Figma workflow
 
 - Minimize Figma MCP requests because the project uses a free Figma Starter account.

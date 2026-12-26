@@ -24,7 +24,7 @@
 	gap: var(--space-16);
 }
 
-.prms-hero :is(h1, p) {
+.prms-hero :is(.prms-hero-heading, p) {
 	margin: 0;
 }
 

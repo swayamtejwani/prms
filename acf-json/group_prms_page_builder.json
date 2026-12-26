@@ -1,0 +1,2014 @@
+{
+	"key": "group_prms_page_builder",
+	"title": "PRMS — Page Builder",
+	"fields": [
+		{
+			"key": "field_prms_page_sections",
+			"name": "page_sections",
+			"label": "Page Sections",
+			"type": "flexible_content",
+			"layouts": {
+				"layout_prms_pb_hero": {
+					"key": "layout_prms_pb_hero",
+					"name": "hero",
+					"label": "Hero",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_prms_pb_hero_anchor",
+							"name": "anchor",
+							"label": "Anchor",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_hero_instance_id",
+							"name": "instance_id",
+							"label": "Instance Id",
+							"type": "text",
+							"readonly": 1,
+							"wrapper": {
+								"class": "prms-builder-internal"
+							}
+						},
+						{
+							"key": "field_prms_pb_hero_variant",
+							"name": "variant",
+							"label": "Design Variant",
+							"type": "select",
+							"default_value": "split_editorial",
+							"required": 1,
+							"choices": {
+								"home_video": "Home Video",
+								"split_editorial": "Split Editorial",
+								"job_search": "Job Search",
+								"centered_intro": "Centered Intro"
+							}
+						},
+						{
+							"key": "field_prms_pb_hero_heading",
+							"name": "heading",
+							"label": "Heading",
+							"type": "textarea",
+							"required": 1
+						},
+						{
+							"key": "field_prms_pb_hero_eyebrow",
+							"name": "eyebrow",
+							"label": "Eyebrow",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_hero_description",
+							"name": "description",
+							"label": "Description",
+							"type": "textarea"
+						},
+						{
+							"key": "field_prms_pb_hero_heading_highlight",
+							"name": "heading_highlight",
+							"label": "Heading Highlight",
+							"type": "text",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_hero_variant",
+										"operator": "==",
+										"value": "home_video"
+									}
+								]
+							]
+						},
+						{
+							"key": "field_prms_pb_hero_tagline",
+							"name": "tagline",
+							"label": "Tagline",
+							"type": "text",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_hero_variant",
+										"operator": "==",
+										"value": "home_video"
+									}
+								],
+								[
+									{
+										"field": "field_prms_pb_hero_variant",
+										"operator": "==",
+										"value": "split_editorial"
+									}
+								]
+							]
+						},
+						{
+							"key": "field_prms_pb_hero_image",
+							"name": "image",
+							"label": "Image",
+							"type": "image",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_hero_variant",
+										"operator": "==",
+										"value": "home_video"
+									}
+								],
+								[
+									{
+										"field": "field_prms_pb_hero_variant",
+										"operator": "==",
+										"value": "split_editorial"
+									}
+								],
+								[
+									{
+										"field": "field_prms_pb_hero_variant",
+										"operator": "==",
+										"value": "job_search"
+									}
+								]
+							],
+							"return_format": "id"
+						},
+						{
+							"key": "field_prms_pb_hero_video",
+							"name": "video",
+							"label": "Video",
+							"type": "file",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_hero_variant",
+										"operator": "==",
+										"value": "home_video"
+									}
+								]
+							],
+							"return_format": "id",
+							"mime_types": "mp4"
+						},
+						{
+							"key": "field_prms_pb_hero_asset_key",
+							"name": "asset_key",
+							"label": "Original Asset",
+							"type": "text",
+							"readonly": 1,
+							"wrapper": {
+								"class": "prms-builder-internal"
+							}
+						},
+						{
+							"key": "field_prms_pb_hero_video_asset_key",
+							"name": "video_asset_key",
+							"label": "Video Asset Key",
+							"type": "text",
+							"readonly": 1,
+							"wrapper": {
+								"class": "prms-builder-internal"
+							}
+						},
+						{
+							"key": "field_prms_pb_hero_primary_cta",
+							"name": "primary_cta",
+							"label": "Primary CTA",
+							"type": "link",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_hero_variant",
+										"operator": "==",
+										"value": "home_video"
+									}
+								],
+								[
+									{
+										"field": "field_prms_pb_hero_variant",
+										"operator": "==",
+										"value": "split_editorial"
+									}
+								]
+							],
+							"return_format": "array"
+						},
+						{
+							"key": "field_prms_pb_hero_secondary_cta",
+							"name": "secondary_cta",
+							"label": "Secondary CTA",
+							"type": "link",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_hero_variant",
+										"operator": "==",
+										"value": "home_video"
+									}
+								],
+								[
+									{
+										"field": "field_prms_pb_hero_variant",
+										"operator": "==",
+										"value": "split_editorial"
+									}
+								]
+							],
+							"return_format": "array"
+						},
+						{
+							"key": "field_prms_pb_hero_search_destination",
+							"name": "search_destination",
+							"label": "Search Destination",
+							"type": "post_object",
+							"required": 1,
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_hero_variant",
+										"operator": "==",
+										"value": "job_search"
+									}
+								]
+							],
+							"return_format": "id",
+							"post_type": [
+								"page"
+							],
+							"post_status": [
+								"publish"
+							]
+						},
+						{
+							"key": "field_prms_pb_hero_resume_cta",
+							"name": "resume_cta",
+							"label": "Resume Link",
+							"type": "link",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_hero_variant",
+										"operator": "==",
+										"value": "job_search"
+									}
+								]
+							],
+							"return_format": "array"
+						}
+					]
+				},
+				"layout_prms_pb_trust_strip": {
+					"key": "layout_prms_pb_trust_strip",
+					"name": "trust_strip",
+					"label": "Trust Strip",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_prms_pb_trust_strip_anchor",
+							"name": "anchor",
+							"label": "Anchor",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_trust_strip_instance_id",
+							"name": "instance_id",
+							"label": "Instance Id",
+							"type": "text",
+							"readonly": 1,
+							"wrapper": {
+								"class": "prms-builder-internal"
+							}
+						},
+						{
+							"key": "field_prms_pb_trust_strip_items",
+							"name": "items",
+							"label": "Items",
+							"type": "repeater",
+							"required": 1,
+							"layout": "block",
+							"sub_fields": [
+								{
+									"key": "field_prms_pb_trust_strip_items_icon",
+									"name": "icon",
+									"label": "Icon",
+									"type": "select",
+									"required": 1,
+									"choices": {
+										"calendar-check": "Calendar-Check",
+										"building": "Building",
+										"users": "Users",
+										"map-pin": "Map-Pin"
+									}
+								},
+								{
+									"key": "field_prms_pb_trust_strip_items_label",
+									"name": "label",
+									"label": "Label",
+									"type": "text",
+									"required": 1
+								}
+							],
+							"min": 1
+						}
+					]
+				},
+				"layout_prms_pb_split_content": {
+					"key": "layout_prms_pb_split_content",
+					"name": "split_content",
+					"label": "Split Content",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_prms_pb_split_content_anchor",
+							"name": "anchor",
+							"label": "Anchor",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_split_content_instance_id",
+							"name": "instance_id",
+							"label": "Instance Id",
+							"type": "text",
+							"readonly": 1,
+							"wrapper": {
+								"class": "prms-builder-internal"
+							}
+						},
+						{
+							"key": "field_prms_pb_split_content_variant",
+							"name": "variant",
+							"label": "Design Variant",
+							"type": "select",
+							"default_value": "editorial",
+							"required": 1,
+							"choices": {
+								"about_home": "About Home",
+								"editorial": "Editorial",
+								"careers_resume": "Careers Resume",
+								"service_detail": "Service Detail"
+							}
+						},
+						{
+							"key": "field_prms_pb_split_content_eyebrow",
+							"name": "eyebrow",
+							"label": "Eyebrow",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_split_content_heading",
+							"name": "heading",
+							"label": "Heading",
+							"type": "text",
+							"required": 1
+						},
+						{
+							"key": "field_prms_pb_split_content_description",
+							"name": "description",
+							"label": "Description",
+							"type": "wysiwyg"
+						},
+						{
+							"key": "field_prms_pb_split_content_image",
+							"name": "image",
+							"label": "Image",
+							"type": "image",
+							"return_format": "id"
+						},
+						{
+							"key": "field_prms_pb_split_content_asset_key",
+							"name": "asset_key",
+							"label": "Original Asset",
+							"type": "text",
+							"readonly": 1,
+							"wrapper": {
+								"class": "prms-builder-internal"
+							}
+						},
+						{
+							"key": "field_prms_pb_split_content_media_side",
+							"name": "media_side",
+							"label": "Media Side",
+							"type": "select",
+							"default_value": "right",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_split_content_variant",
+										"operator": "==",
+										"value": "editorial"
+									}
+								],
+								[
+									{
+										"field": "field_prms_pb_split_content_variant",
+										"operator": "==",
+										"value": "service_detail"
+									}
+								]
+							],
+							"choices": {
+								"left": "Left",
+								"right": "Right"
+							},
+							"allow_null": 1
+						},
+						{
+							"key": "field_prms_pb_split_content_primary_cta",
+							"name": "primary_cta",
+							"label": "Primary CTA",
+							"type": "link",
+							"return_format": "array"
+						},
+						{
+							"key": "field_prms_pb_split_content_secondary_cta",
+							"name": "secondary_cta",
+							"label": "Secondary CTA",
+							"type": "link",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_split_content_variant",
+										"operator": "==",
+										"value": "editorial"
+									}
+								],
+								[
+									{
+										"field": "field_prms_pb_split_content_variant",
+										"operator": "==",
+										"value": "careers_resume"
+									}
+								],
+								[
+									{
+										"field": "field_prms_pb_split_content_variant",
+										"operator": "==",
+										"value": "service_detail"
+									}
+								]
+							],
+							"return_format": "array"
+						},
+						{
+							"key": "field_prms_pb_split_content_highlights",
+							"name": "highlights",
+							"label": "Highlights",
+							"type": "repeater",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_split_content_variant",
+										"operator": "==",
+										"value": "editorial"
+									}
+								],
+								[
+									{
+										"field": "field_prms_pb_split_content_variant",
+										"operator": "==",
+										"value": "service_detail"
+									}
+								]
+							],
+							"layout": "block",
+							"sub_fields": [
+								{
+									"key": "field_prms_pb_split_content_highlights_label",
+									"name": "label",
+									"label": "Label",
+									"type": "text",
+									"required": 1
+								},
+								{
+									"key": "field_prms_pb_split_content_highlights_description",
+									"name": "description",
+									"label": "Description",
+									"type": "textarea"
+								},
+								{
+									"key": "field_prms_pb_split_content_highlights_icon",
+									"name": "icon",
+									"label": "Icon",
+									"type": "select",
+									"choices": {
+										"search": "Search",
+										"shield": "Shield",
+										"award": "Award",
+										"briefcase": "Briefcase"
+									},
+									"allow_null": 1
+								}
+							]
+						},
+						{
+							"key": "field_prms_pb_split_content_callout",
+							"name": "callout",
+							"label": "Callout",
+							"type": "group",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_split_content_variant",
+										"operator": "==",
+										"value": "editorial"
+									}
+								]
+							],
+							"layout": "block",
+							"sub_fields": [
+								{
+									"key": "field_prms_pb_split_content_callout_heading",
+									"name": "heading",
+									"label": "Heading",
+									"type": "text"
+								},
+								{
+									"key": "field_prms_pb_split_content_callout_description",
+									"name": "description",
+									"label": "Description",
+									"type": "textarea"
+								}
+							]
+						}
+					]
+				},
+				"layout_prms_pb_feature_grid": {
+					"key": "layout_prms_pb_feature_grid",
+					"name": "feature_grid",
+					"label": "Feature Grid",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_prms_pb_feature_grid_anchor",
+							"name": "anchor",
+							"label": "Anchor",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_feature_grid_instance_id",
+							"name": "instance_id",
+							"label": "Instance Id",
+							"type": "text",
+							"readonly": 1,
+							"wrapper": {
+								"class": "prms-builder-internal"
+							}
+						},
+						{
+							"key": "field_prms_pb_feature_grid_variant",
+							"name": "variant",
+							"label": "Design Variant",
+							"type": "select",
+							"default_value": "editorial_features",
+							"required": 1,
+							"choices": {
+								"service_modal": "Service Modal",
+								"service_links": "Service Links",
+								"editorial_features": "Editorial Features",
+								"numbered_values": "Numbered Values",
+								"industry_tiles": "Industry Tiles",
+								"guidance_cards": "Guidance Cards",
+								"contact_options": "Contact Options"
+							}
+						},
+						{
+							"key": "field_prms_pb_feature_grid_eyebrow",
+							"name": "eyebrow",
+							"label": "Eyebrow",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_feature_grid_heading",
+							"name": "heading",
+							"label": "Heading",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_feature_grid_description",
+							"name": "description",
+							"label": "Description",
+							"type": "textarea"
+						},
+						{
+							"key": "field_prms_pb_feature_grid_action_label",
+							"name": "action_label",
+							"label": "Action Label",
+							"type": "text",
+							"default_value": "Learn More",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_feature_grid_variant",
+										"operator": "==",
+										"value": "service_modal"
+									}
+								]
+							]
+						},
+						{
+							"key": "field_prms_pb_feature_grid_cards",
+							"name": "cards",
+							"label": "Cards",
+							"type": "repeater",
+							"required": 1,
+							"layout": "block",
+							"sub_fields": [
+								{
+									"key": "field_prms_pb_feature_grid_cards_title",
+									"name": "title",
+									"label": "Title",
+									"type": "text",
+									"required": 1
+								},
+								{
+									"key": "field_prms_pb_feature_grid_cards_eyebrow",
+									"name": "eyebrow",
+									"label": "Eyebrow",
+									"type": "text",
+									"conditional_logic": [
+										[
+											{
+												"field": "field_prms_pb_feature_grid_variant",
+												"operator": "==",
+												"value": "contact_options"
+											}
+										]
+									]
+								},
+								{
+									"key": "field_prms_pb_feature_grid_cards_description",
+									"name": "description",
+									"label": "Description",
+									"type": "textarea"
+								},
+								{
+									"key": "field_prms_pb_feature_grid_cards_icon",
+									"name": "icon",
+									"label": "Icon",
+									"type": "select",
+									"conditional_logic": [
+										[
+											{
+												"field": "field_prms_pb_feature_grid_variant",
+												"operator": "==",
+												"value": "service_modal"
+											}
+										],
+										[
+											{
+												"field": "field_prms_pb_feature_grid_variant",
+												"operator": "==",
+												"value": "service_links"
+											}
+										],
+										[
+											{
+												"field": "field_prms_pb_feature_grid_variant",
+												"operator": "==",
+												"value": "editorial_features"
+											}
+										],
+										[
+											{
+												"field": "field_prms_pb_feature_grid_variant",
+												"operator": "==",
+												"value": "industry_tiles"
+											}
+										]
+									],
+									"choices": {
+										"search": "Search",
+										"shield": "Shield",
+										"file-text": "File-Text",
+										"credit-card": "Credit-Card",
+										"briefcase": "Briefcase",
+										"award": "Award",
+										"experience": "Experience",
+										"industry": "Industry",
+										"talent": "Talent",
+										"recruitment": "Recruitment",
+										"hr": "Hr",
+										"partnerships": "Partnerships",
+										"cpu": "Cpu",
+										"database": "Database",
+										"heart-pulse": "Heart-Pulse",
+										"factory": "Factory",
+										"shopping-cart": "Shopping-Cart",
+										"graduation-cap": "Graduation-Cap",
+										"truck": "Truck",
+										"building": "Building",
+										"coffee": "Coffee"
+									},
+									"allow_null": 1
+								},
+								{
+									"key": "field_prms_pb_feature_grid_cards_image",
+									"name": "image",
+									"label": "Illustration",
+									"type": "image",
+									"conditional_logic": [
+										[
+											{
+												"field": "field_prms_pb_feature_grid_variant",
+												"operator": "==",
+												"value": "guidance_cards"
+											}
+										]
+									],
+									"return_format": "id"
+								},
+								{
+									"key": "field_prms_pb_feature_grid_cards_link",
+									"name": "link",
+									"label": "Action",
+									"type": "link",
+									"conditional_logic": [
+										[
+											{
+												"field": "field_prms_pb_feature_grid_variant",
+												"operator": "==",
+												"value": "service_links"
+											}
+										],
+										[
+											{
+												"field": "field_prms_pb_feature_grid_variant",
+												"operator": "==",
+												"value": "guidance_cards"
+											}
+										],
+										[
+											{
+												"field": "field_prms_pb_feature_grid_variant",
+												"operator": "==",
+												"value": "contact_options"
+											}
+										]
+									],
+									"return_format": "array"
+								},
+								{
+									"key": "field_prms_pb_feature_grid_cards_modal_content",
+									"name": "modal_content",
+									"label": "Dialog Content",
+									"type": "wysiwyg",
+									"conditional_logic": [
+										[
+											{
+												"field": "field_prms_pb_feature_grid_variant",
+												"operator": "==",
+												"value": "service_modal"
+											}
+										]
+									]
+								},
+								{
+									"key": "field_prms_pb_feature_grid_cards_full_row",
+									"name": "full_row",
+									"label": "Full Row",
+									"type": "true_false",
+									"default_value": 0,
+									"conditional_logic": [
+										[
+											{
+												"field": "field_prms_pb_feature_grid_variant",
+												"operator": "==",
+												"value": "industry_tiles"
+											}
+										]
+									],
+									"ui": 1
+								}
+							],
+							"min": 1
+						}
+					]
+				},
+				"layout_prms_pb_audience_panels": {
+					"key": "layout_prms_pb_audience_panels",
+					"name": "audience_panels",
+					"label": "Audience Panels",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_prms_pb_audience_panels_anchor",
+							"name": "anchor",
+							"label": "Anchor",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_audience_panels_instance_id",
+							"name": "instance_id",
+							"label": "Instance Id",
+							"type": "text",
+							"readonly": 1,
+							"wrapper": {
+								"class": "prms-builder-internal"
+							}
+						},
+						{
+							"key": "field_prms_pb_audience_panels_employers",
+							"name": "employers",
+							"label": "Employer Panel",
+							"type": "group",
+							"layout": "block",
+							"sub_fields": [
+								{
+									"key": "field_prms_pb_audience_panels_employers_eyebrow",
+									"name": "eyebrow",
+									"label": "Eyebrow",
+									"type": "text"
+								},
+								{
+									"key": "field_prms_pb_audience_panels_employers_heading",
+									"name": "heading",
+									"label": "Heading",
+									"type": "text"
+								},
+								{
+									"key": "field_prms_pb_audience_panels_employers_description",
+									"name": "description",
+									"label": "Description",
+									"type": "textarea"
+								},
+								{
+									"key": "field_prms_pb_audience_panels_employers_cta",
+									"name": "cta",
+									"label": "CTA",
+									"type": "link",
+									"return_format": "array"
+								}
+							]
+						},
+						{
+							"key": "field_prms_pb_audience_panels_jobseekers",
+							"name": "jobseekers",
+							"label": "Jobseeker Panel",
+							"type": "group",
+							"layout": "block",
+							"sub_fields": [
+								{
+									"key": "field_prms_pb_audience_panels_jobseekers_eyebrow",
+									"name": "eyebrow",
+									"label": "Eyebrow",
+									"type": "text"
+								},
+								{
+									"key": "field_prms_pb_audience_panels_jobseekers_heading",
+									"name": "heading",
+									"label": "Heading",
+									"type": "text"
+								},
+								{
+									"key": "field_prms_pb_audience_panels_jobseekers_description",
+									"name": "description",
+									"label": "Description",
+									"type": "textarea"
+								},
+								{
+									"key": "field_prms_pb_audience_panels_jobseekers_cta",
+									"name": "cta",
+									"label": "CTA",
+									"type": "link",
+									"return_format": "array"
+								}
+							]
+						}
+					]
+				},
+				"layout_prms_pb_process_steps": {
+					"key": "layout_prms_pb_process_steps",
+					"name": "process_steps",
+					"label": "Process Steps",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_prms_pb_process_steps_anchor",
+							"name": "anchor",
+							"label": "Anchor",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_process_steps_instance_id",
+							"name": "instance_id",
+							"label": "Instance Id",
+							"type": "text",
+							"readonly": 1,
+							"wrapper": {
+								"class": "prms-builder-internal"
+							}
+						},
+						{
+							"key": "field_prms_pb_process_steps_eyebrow",
+							"name": "eyebrow",
+							"label": "Eyebrow",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_process_steps_heading",
+							"name": "heading",
+							"label": "Heading",
+							"type": "text",
+							"required": 1
+						},
+						{
+							"key": "field_prms_pb_process_steps_description",
+							"name": "description",
+							"label": "Description",
+							"type": "textarea"
+						},
+						{
+							"key": "field_prms_pb_process_steps_steps",
+							"name": "steps",
+							"label": "Steps",
+							"type": "repeater",
+							"required": 1,
+							"layout": "block",
+							"sub_fields": [
+								{
+									"key": "field_prms_pb_process_steps_steps_title",
+									"name": "title",
+									"label": "Title",
+									"type": "text",
+									"required": 1
+								},
+								{
+									"key": "field_prms_pb_process_steps_steps_description",
+									"name": "description",
+									"label": "Description",
+									"type": "textarea",
+									"required": 1
+								}
+							],
+							"min": 1
+						}
+					]
+				},
+				"layout_prms_pb_stats": {
+					"key": "layout_prms_pb_stats",
+					"name": "stats",
+					"label": "Statistics",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_prms_pb_stats_anchor",
+							"name": "anchor",
+							"label": "Anchor",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_stats_instance_id",
+							"name": "instance_id",
+							"label": "Instance Id",
+							"type": "text",
+							"readonly": 1,
+							"wrapper": {
+								"class": "prms-builder-internal"
+							}
+						},
+						{
+							"key": "field_prms_pb_stats_accessible_label",
+							"name": "accessible_label",
+							"label": "Accessible Label",
+							"type": "text",
+							"default_value": "PRMS statistics"
+						},
+						{
+							"key": "field_prms_pb_stats_animate",
+							"name": "animate",
+							"label": "Animate Counters",
+							"type": "true_false",
+							"default_value": 1,
+							"ui": 1
+						},
+						{
+							"key": "field_prms_pb_stats_items",
+							"name": "items",
+							"label": "Statistics",
+							"type": "repeater",
+							"required": 1,
+							"layout": "block",
+							"sub_fields": [
+								{
+									"key": "field_prms_pb_stats_items_value",
+									"name": "value",
+									"label": "Value",
+									"type": "number",
+									"required": 1,
+									"min": 0,
+									"step": 1
+								},
+								{
+									"key": "field_prms_pb_stats_items_suffix",
+									"name": "suffix",
+									"label": "Suffix",
+									"type": "text"
+								},
+								{
+									"key": "field_prms_pb_stats_items_label",
+									"name": "label",
+									"label": "Label",
+									"type": "text",
+									"required": 1
+								}
+							],
+							"min": 1
+						}
+					]
+				},
+				"layout_prms_pb_client_testimonials": {
+					"key": "layout_prms_pb_client_testimonials",
+					"name": "client_testimonials",
+					"label": "Client Testimonials",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_prms_pb_client_testimonials_anchor",
+							"name": "anchor",
+							"label": "Anchor",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_client_testimonials_instance_id",
+							"name": "instance_id",
+							"label": "Instance Id",
+							"type": "text",
+							"readonly": 1,
+							"wrapper": {
+								"class": "prms-builder-internal"
+							}
+						},
+						{
+							"key": "field_prms_pb_client_testimonials_eyebrow",
+							"name": "eyebrow",
+							"label": "Eyebrow",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_client_testimonials_heading",
+							"name": "heading",
+							"label": "Heading",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_client_testimonials_logos",
+							"name": "logos",
+							"label": "Client Logos",
+							"type": "repeater",
+							"layout": "block",
+							"sub_fields": [
+								{
+									"key": "field_prms_pb_client_testimonials_logos_image",
+									"name": "image",
+									"label": "Logo",
+									"type": "image",
+									"return_format": "id",
+									"conditional_logic": [
+										[
+											{
+												"field": "field_prms_pb_client_testimonials_logos_asset_key",
+												"operator": "==empty"
+											}
+										]
+									]
+								},
+								{
+									"key": "field_prms_pb_client_testimonials_logos_asset_key",
+									"name": "asset_key",
+									"label": "Original Asset",
+									"type": "select",
+									"choices": {
+										"cynnent": "Cynnent",
+										"workenlive": "Workenlive",
+										"edci": "Edci",
+										"lithoera": "Lithoera"
+									},
+									"allow_null": 1,
+									"conditional_logic": [
+										[
+											{
+												"field": "field_prms_pb_client_testimonials_logos_image",
+												"operator": "==empty"
+											}
+										]
+									]
+								},
+								{
+									"key": "field_prms_pb_client_testimonials_logos_label",
+									"name": "label",
+									"label": "Client Name",
+									"type": "text",
+									"required": 1
+								}
+							]
+						},
+						{
+							"key": "field_prms_pb_client_testimonials_testimonial",
+							"name": "testimonial",
+							"label": "Testimonial",
+							"type": "group",
+							"layout": "block",
+							"sub_fields": [
+								{
+									"key": "field_prms_pb_client_testimonials_testimonial_quote",
+									"name": "quote",
+									"label": "Quote",
+									"type": "textarea"
+								},
+								{
+									"key": "field_prms_pb_client_testimonials_testimonial_role",
+									"name": "role",
+									"label": "Role",
+									"type": "text"
+								},
+								{
+									"key": "field_prms_pb_client_testimonials_testimonial_organization",
+									"name": "organization",
+									"label": "Organization",
+									"type": "text"
+								}
+							]
+						}
+					]
+				},
+				"layout_prms_pb_post_collection": {
+					"key": "layout_prms_pb_post_collection",
+					"name": "post_collection",
+					"label": "Post Collection",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_prms_pb_post_collection_anchor",
+							"name": "anchor",
+							"label": "Anchor",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_post_collection_instance_id",
+							"name": "instance_id",
+							"label": "Instance Id",
+							"type": "text",
+							"readonly": 1,
+							"wrapper": {
+								"class": "prms-builder-internal"
+							}
+						},
+						{
+							"key": "field_prms_pb_post_collection_variant",
+							"name": "variant",
+							"label": "Design Variant",
+							"type": "select",
+							"default_value": "latest",
+							"required": 1,
+							"choices": {
+								"latest": "Latest",
+								"archive": "Archive",
+								"related": "Related"
+							}
+						},
+						{
+							"key": "field_prms_pb_post_collection_eyebrow",
+							"name": "eyebrow",
+							"label": "Eyebrow",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_post_collection_heading",
+							"name": "heading",
+							"label": "Heading",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_post_collection_description",
+							"name": "description",
+							"label": "Description",
+							"type": "textarea"
+						},
+						{
+							"key": "field_prms_pb_post_collection_limit",
+							"name": "limit",
+							"label": "Post Limit",
+							"type": "number",
+							"default_value": 3,
+							"required": 1,
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_post_collection_variant",
+										"operator": "==",
+										"value": "latest"
+									}
+								],
+								[
+									{
+										"field": "field_prms_pb_post_collection_variant",
+										"operator": "==",
+										"value": "related"
+									}
+								]
+							],
+							"min": 1,
+							"step": 1,
+							"max": 12
+						},
+						{
+							"key": "field_prms_pb_post_collection_categories",
+							"name": "categories",
+							"label": "Category Filter",
+							"type": "taxonomy",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_post_collection_variant",
+										"operator": "==",
+										"value": "latest"
+									}
+								]
+							],
+							"taxonomy": "category",
+							"field_type": "multi_select",
+							"return_format": "id",
+							"save_terms": 0,
+							"load_terms": 0,
+							"add_term": 0,
+							"allow_null": 1
+						},
+						{
+							"key": "field_prms_pb_post_collection_featured_post",
+							"name": "featured_post",
+							"label": "Featured Post",
+							"type": "post_object",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_post_collection_variant",
+										"operator": "==",
+										"value": "archive"
+									}
+								]
+							],
+							"return_format": "id",
+							"post_type": [
+								"post"
+							],
+							"post_status": [
+								"publish"
+							]
+						},
+						{
+							"key": "field_prms_pb_post_collection_show_categories",
+							"name": "show_categories",
+							"label": "Show Category Filters",
+							"type": "true_false",
+							"default_value": 1,
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_post_collection_variant",
+										"operator": "==",
+										"value": "archive"
+									}
+								]
+							],
+							"ui": 1
+						}
+					]
+				},
+				"layout_prms_pb_call_to_action": {
+					"key": "layout_prms_pb_call_to_action",
+					"name": "call_to_action",
+					"label": "Call to Action",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_prms_pb_call_to_action_anchor",
+							"name": "anchor",
+							"label": "Anchor",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_call_to_action_instance_id",
+							"name": "instance_id",
+							"label": "Instance Id",
+							"type": "text",
+							"readonly": 1,
+							"wrapper": {
+								"class": "prms-builder-internal"
+							}
+						},
+						{
+							"key": "field_prms_pb_call_to_action_variant",
+							"name": "variant",
+							"label": "Design Variant",
+							"type": "select",
+							"default_value": "simple_dark",
+							"required": 1,
+							"choices": {
+								"dark_cards": "Dark Cards",
+								"simple_dark": "Simple Dark",
+								"simple_light": "Simple Light",
+								"support": "Support",
+								"statement": "Statement",
+								"photo_statement": "Photo Statement"
+							}
+						},
+						{
+							"key": "field_prms_pb_call_to_action_eyebrow",
+							"name": "eyebrow",
+							"label": "Eyebrow",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_call_to_action_heading",
+							"name": "heading",
+							"label": "Heading",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_call_to_action_description",
+							"name": "description",
+							"label": "Description",
+							"type": "textarea"
+						},
+						{
+							"key": "field_prms_pb_call_to_action_primary_cta",
+							"name": "primary_cta",
+							"label": "Primary CTA",
+							"type": "link",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_call_to_action_variant",
+										"operator": "==",
+										"value": "dark_cards"
+									}
+								],
+								[
+									{
+										"field": "field_prms_pb_call_to_action_variant",
+										"operator": "==",
+										"value": "simple_dark"
+									}
+								],
+								[
+									{
+										"field": "field_prms_pb_call_to_action_variant",
+										"operator": "==",
+										"value": "simple_light"
+									}
+								],
+								[
+									{
+										"field": "field_prms_pb_call_to_action_variant",
+										"operator": "==",
+										"value": "support"
+									}
+								]
+							],
+							"return_format": "array"
+						},
+						{
+							"key": "field_prms_pb_call_to_action_secondary_cta",
+							"name": "secondary_cta",
+							"label": "Secondary CTA",
+							"type": "link",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_call_to_action_variant",
+										"operator": "==",
+										"value": "dark_cards"
+									}
+								],
+								[
+									{
+										"field": "field_prms_pb_call_to_action_variant",
+										"operator": "==",
+										"value": "simple_dark"
+									}
+								],
+								[
+									{
+										"field": "field_prms_pb_call_to_action_variant",
+										"operator": "==",
+										"value": "simple_light"
+									}
+								],
+								[
+									{
+										"field": "field_prms_pb_call_to_action_variant",
+										"operator": "==",
+										"value": "support"
+									}
+								]
+							],
+							"return_format": "array"
+						},
+						{
+							"key": "field_prms_pb_call_to_action_background_image",
+							"name": "background_image",
+							"label": "Background Image",
+							"type": "image",
+							"required": 1,
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_call_to_action_variant",
+										"operator": "==",
+										"value": "photo_statement"
+									}
+								]
+							],
+							"return_format": "id"
+						},
+						{
+							"key": "field_prms_pb_call_to_action_features",
+							"name": "features",
+							"label": "Feature Cards",
+							"type": "repeater",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_call_to_action_variant",
+										"operator": "==",
+										"value": "dark_cards"
+									}
+								]
+							],
+							"layout": "block",
+							"sub_fields": [
+								{
+									"key": "field_prms_pb_call_to_action_features_title",
+									"name": "title",
+									"label": "Title",
+									"type": "text",
+									"required": 1
+								},
+								{
+									"key": "field_prms_pb_call_to_action_features_description",
+									"name": "description",
+									"label": "Description",
+									"type": "textarea",
+									"required": 1
+								}
+							]
+						}
+					]
+				},
+				"layout_prms_pb_job_directory": {
+					"key": "layout_prms_pb_job_directory",
+					"name": "job_directory",
+					"label": "Job Directory",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_prms_pb_job_directory_anchor",
+							"name": "anchor",
+							"label": "Anchor",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_job_directory_instance_id",
+							"name": "instance_id",
+							"label": "Instance Id",
+							"type": "text",
+							"readonly": 1,
+							"wrapper": {
+								"class": "prms-builder-internal"
+							}
+						},
+						{
+							"key": "field_prms_pb_job_directory_variant",
+							"name": "variant",
+							"label": "Design Variant",
+							"type": "select",
+							"default_value": "openings",
+							"required": 1,
+							"choices": {
+								"openings": "Openings",
+								"similar": "Similar"
+							}
+						},
+						{
+							"key": "field_prms_pb_job_directory_eyebrow",
+							"name": "eyebrow",
+							"label": "Eyebrow",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_job_directory_heading",
+							"name": "heading",
+							"label": "Heading",
+							"type": "text",
+							"required": 1
+						},
+						{
+							"key": "field_prms_pb_job_directory_description",
+							"name": "description",
+							"label": "Description",
+							"type": "textarea"
+						},
+						{
+							"key": "field_prms_pb_job_directory_show_categories",
+							"name": "show_categories",
+							"label": "Show Category Browser",
+							"type": "true_false",
+							"default_value": 1,
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_job_directory_variant",
+										"operator": "==",
+										"value": "openings"
+									}
+								]
+							],
+							"ui": 1
+						},
+						{
+							"key": "field_prms_pb_job_directory_category_eyebrow",
+							"name": "category_eyebrow",
+							"label": "Category Eyebrow",
+							"type": "text",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_job_directory_variant",
+										"operator": "==",
+										"value": "openings"
+									},
+									{
+										"field": "field_prms_pb_job_directory_show_categories",
+										"operator": "==",
+										"value": "1"
+									}
+								]
+							]
+						},
+						{
+							"key": "field_prms_pb_job_directory_category_heading",
+							"name": "category_heading",
+							"label": "Category Heading",
+							"type": "text",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_job_directory_variant",
+										"operator": "==",
+										"value": "openings"
+									},
+									{
+										"field": "field_prms_pb_job_directory_show_categories",
+										"operator": "==",
+										"value": "1"
+									}
+								]
+							]
+						},
+						{
+							"key": "field_prms_pb_job_directory_industries",
+							"name": "industries",
+							"label": "Industry Filter",
+							"type": "taxonomy",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_job_directory_variant",
+										"operator": "==",
+										"value": "openings"
+									}
+								]
+							],
+							"taxonomy": "prms_job_industry",
+							"field_type": "multi_select",
+							"return_format": "id",
+							"save_terms": 0,
+							"load_terms": 0,
+							"add_term": 0,
+							"allow_null": 1
+						},
+						{
+							"key": "field_prms_pb_job_directory_page_size",
+							"name": "page_size",
+							"label": "Page Size",
+							"type": "number",
+							"default_value": 6,
+							"required": 1,
+							"min": 1,
+							"step": 1,
+							"max": 24
+						},
+						{
+							"key": "field_prms_pb_job_directory_more_jobs",
+							"name": "more_jobs",
+							"label": "More Jobs",
+							"type": "link",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_job_directory_variant",
+										"operator": "==",
+										"value": "openings"
+									}
+								]
+							],
+							"return_format": "array"
+						}
+					]
+				},
+				"layout_prms_pb_job_preview": {
+					"key": "layout_prms_pb_job_preview",
+					"name": "job_preview",
+					"label": "Job Preview",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_prms_pb_job_preview_anchor",
+							"name": "anchor",
+							"label": "Anchor",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_job_preview_instance_id",
+							"name": "instance_id",
+							"label": "Instance Id",
+							"type": "text",
+							"readonly": 1,
+							"wrapper": {
+								"class": "prms-builder-internal"
+							}
+						},
+						{
+							"key": "field_prms_pb_job_preview_eyebrow",
+							"name": "eyebrow",
+							"label": "Eyebrow",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_job_preview_heading",
+							"name": "heading",
+							"label": "Heading",
+							"type": "text",
+							"required": 1
+						},
+						{
+							"key": "field_prms_pb_job_preview_job",
+							"name": "job",
+							"label": "Featured Job",
+							"type": "post_object",
+							"required": 1,
+							"return_format": "id",
+							"post_type": [
+								"prms_job"
+							],
+							"post_status": [
+								"publish"
+							]
+						}
+					]
+				},
+				"layout_prms_pb_faq_explorer": {
+					"key": "layout_prms_pb_faq_explorer",
+					"name": "faq_explorer",
+					"label": "FAQ Explorer",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_prms_pb_faq_explorer_anchor",
+							"name": "anchor",
+							"label": "Anchor",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_faq_explorer_instance_id",
+							"name": "instance_id",
+							"label": "Instance Id",
+							"type": "text",
+							"readonly": 1,
+							"wrapper": {
+								"class": "prms-builder-internal"
+							}
+						},
+						{
+							"key": "field_prms_pb_faq_explorer_search_placeholder",
+							"name": "search_placeholder",
+							"label": "Search Placeholder",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_faq_explorer_categories",
+							"name": "categories",
+							"label": "Categories",
+							"type": "repeater",
+							"layout": "block",
+							"sub_fields": [
+								{
+									"key": "field_prms_pb_faq_explorer_categories_key",
+									"name": "key",
+									"label": "Key",
+									"type": "text",
+									"required": 1
+								},
+								{
+									"key": "field_prms_pb_faq_explorer_categories_label",
+									"name": "label",
+									"label": "Label",
+									"type": "text",
+									"required": 1
+								}
+							]
+						},
+						{
+							"key": "field_prms_pb_faq_explorer_questions",
+							"name": "questions",
+							"label": "Questions",
+							"type": "repeater",
+							"required": 1,
+							"layout": "block",
+							"sub_fields": [
+								{
+									"key": "field_prms_pb_faq_explorer_questions_question",
+									"name": "question",
+									"label": "Question",
+									"type": "text",
+									"required": 1
+								},
+								{
+									"key": "field_prms_pb_faq_explorer_questions_answer",
+									"name": "answer",
+									"label": "Answer",
+									"type": "wysiwyg",
+									"required": 1
+								},
+								{
+									"key": "field_prms_pb_faq_explorer_questions_category_key",
+									"name": "category_key",
+									"label": "Category Key",
+									"type": "select",
+									"choices": {},
+									"allow_null": 1
+								}
+							],
+							"min": 1
+						},
+						{
+							"key": "field_prms_pb_faq_explorer_show_search",
+							"name": "show_search",
+							"label": "Show Search",
+							"type": "true_false",
+							"default_value": 1,
+							"ui": 1
+						}
+					]
+				},
+				"layout_prms_pb_form_section": {
+					"key": "layout_prms_pb_form_section",
+					"name": "form_section",
+					"label": "Form Section",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_prms_pb_form_section_anchor",
+							"name": "anchor",
+							"label": "Anchor",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_form_section_instance_id",
+							"name": "instance_id",
+							"label": "Instance Id",
+							"type": "text",
+							"readonly": 1,
+							"wrapper": {
+								"class": "prms-builder-internal"
+							}
+						},
+						{
+							"key": "field_prms_pb_form_section_variant",
+							"name": "variant",
+							"label": "Design Variant",
+							"type": "select",
+							"default_value": "enquiry",
+							"required": 1,
+							"choices": {
+								"consultation": "Consultation",
+								"newsletter": "Newsletter",
+								"enquiry": "Enquiry",
+								"application": "Application"
+							}
+						},
+						{
+							"key": "field_prms_pb_form_section_eyebrow",
+							"name": "eyebrow",
+							"label": "Eyebrow",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_form_section_heading",
+							"name": "heading",
+							"label": "Heading",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_form_section_description",
+							"name": "description",
+							"label": "Description",
+							"type": "textarea"
+						},
+						{
+							"key": "field_prms_pb_form_section_primary_cta",
+							"name": "primary_cta",
+							"label": "Primary CTA",
+							"type": "link",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_form_section_variant",
+										"operator": "==",
+										"value": "consultation"
+									}
+								]
+							],
+							"return_format": "array"
+						},
+						{
+							"key": "field_prms_pb_form_section_form_key",
+							"name": "form_key",
+							"label": "Form Configuration",
+							"type": "select",
+							"required": 1,
+							"choices": {},
+							"instructions": "Pending an approved submission handler."
+						},
+						{
+							"key": "field_prms_pb_form_section_submit_label",
+							"name": "submit_label",
+							"label": "Submit Label",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_form_section_privacy_link",
+							"name": "privacy_link",
+							"label": "Privacy Link",
+							"type": "link",
+							"return_format": "array"
+						},
+						{
+							"key": "field_prms_pb_form_section_form_heading",
+							"name": "form_heading",
+							"label": "Form Heading",
+							"type": "text",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_form_section_variant",
+										"operator": "==",
+										"value": "consultation"
+									}
+								]
+							]
+						}
+					]
+				},
+				"layout_prms_pb_office_information": {
+					"key": "layout_prms_pb_office_information",
+					"name": "office_information",
+					"label": "Office Information",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_prms_pb_office_information_anchor",
+							"name": "anchor",
+							"label": "Anchor",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_office_information_instance_id",
+							"name": "instance_id",
+							"label": "Instance Id",
+							"type": "text",
+							"readonly": 1,
+							"wrapper": {
+								"class": "prms-builder-internal"
+							}
+						},
+						{
+							"key": "field_prms_pb_office_information_eyebrow",
+							"name": "eyebrow",
+							"label": "Eyebrow",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_office_information_heading",
+							"name": "heading",
+							"label": "Heading",
+							"type": "text",
+							"required": 1
+						},
+						{
+							"key": "field_prms_pb_office_information_description",
+							"name": "description",
+							"label": "Description",
+							"type": "wysiwyg"
+						},
+						{
+							"key": "field_prms_pb_office_information_address",
+							"name": "address",
+							"label": "Address",
+							"type": "textarea"
+						},
+						{
+							"key": "field_prms_pb_office_information_telephone",
+							"name": "telephone",
+							"label": "Telephone",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_office_information_email",
+							"name": "email",
+							"label": "Email",
+							"type": "email"
+						},
+						{
+							"key": "field_prms_pb_office_information_hours",
+							"name": "hours",
+							"label": "Hours",
+							"type": "repeater",
+							"layout": "block",
+							"sub_fields": [
+								{
+									"key": "field_prms_pb_office_information_hours_label",
+									"name": "label",
+									"label": "Label",
+									"type": "text",
+									"required": 1
+								},
+								{
+									"key": "field_prms_pb_office_information_hours_time_range",
+									"name": "time_range",
+									"label": "Hours",
+									"type": "text",
+									"required": 1
+								}
+							]
+						}
+					]
+				},
+				"layout_prms_pb_location_map": {
+					"key": "layout_prms_pb_location_map",
+					"name": "location_map",
+					"label": "Location Map",
+					"display": "block",
+					"sub_fields": [
+						{
+							"key": "field_prms_pb_location_map_anchor",
+							"name": "anchor",
+							"label": "Anchor",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_location_map_instance_id",
+							"name": "instance_id",
+							"label": "Instance Id",
+							"type": "text",
+							"readonly": 1,
+							"wrapper": {
+								"class": "prms-builder-internal"
+							}
+						},
+						{
+							"key": "field_prms_pb_location_map_heading",
+							"name": "heading",
+							"label": "Map Title",
+							"type": "text"
+						},
+						{
+							"key": "field_prms_pb_location_map_directions",
+							"name": "directions",
+							"label": "Directions Link",
+							"type": "link",
+							"required": 1,
+							"return_format": "array"
+						},
+						{
+							"key": "field_prms_pb_location_map_image",
+							"name": "image",
+							"label": "Static Map",
+							"type": "image",
+							"return_format": "id"
+						}
+					]
+				}
+			},
+			"button_label": "Add Section"
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "post_type",
+				"operator": "==",
+				"value": "page"
+			}
+		]
+	],
+	"active": true,
+	"modified": 1796428800
+}

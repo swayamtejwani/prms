@@ -17,7 +17,6 @@
 }
 
 .prms-services__inner,
-.prms-services__heading-group,
 .prms-service-card,
 .prms-service-card__copy {
 	display: flex;
@@ -28,43 +27,11 @@
 	gap: 56px;
 }
 
-.prms-services__heading-group {
-	align-items: center;
-	gap: var(--space-16);
-	text-align: center;
-}
-
-.prms-services__eyebrow,
 .prms-service-card__control:not([hidden]) {
 	display: inline-flex;
 	align-items: center;
 }
 
-.prms-services__eyebrow {
-	gap: var(--space-8);
-	color: var(--color-primary);
-	font: var(--type-overline-weight) var(--type-overline-size) / normal var(--font-body);
-	text-transform: uppercase;
-}
-
-.prms-services__eyebrow::before {
-	flex: none;
-	inline-size: var(--space-12);
-	block-size: 2px;
-	background: currentColor;
-	content: "";
-}
-
-.prms-services__heading {
-	font-size: var(--type-h2-size);
-	font-weight: var(--type-display-xl-weight);
-	line-height: 1.25;
-	letter-spacing: normal;
-	overflow-wrap: anywhere;
-}
-
-.prms-services__eyebrow,
-.prms-services__heading,
 .prms-service-card__title,
 .prms-service-card__description {
 	margin: 0;
@@ -220,10 +187,6 @@
 
 	.prms-services__inner {
 		gap: var(--space-32);
-	}
-
-	.prms-services__heading {
-		font-size: var(--type-h3-size);
 	}
 
 	.prms-service-card {

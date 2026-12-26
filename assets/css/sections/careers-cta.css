@@ -127,3 +127,11 @@
 		flex: 1 1 220px;
 	}
 }
+
+.prms-careers__description > :first-child {
+	margin-block-start: 0;
+}
+
+.prms-careers__description > :last-child {
+	margin-block-end: 0;
+}
