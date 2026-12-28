@@ -60,14 +60,14 @@ The [inventory](figma-section-inventory.md) records the observed source frames. 
 | Node | Region | Proposed owner |
 | --- | --- | --- |
 | `2036:3` | header | Shell |
-| `2036:28` | hero | hero |
-| `2036:57` | job-categories | job_directory |
-| `2036:90` | job-results | job_directory |
-| `2036:205` | job-detail-panel | job_preview |
-| `2036:269` | why-prms | feature_grid |
-| `2036:306` | resume-cta | split_content |
-| `2036:320` | career-guidance | feature_grid |
-| `2036:357` | final-cta | call_to_action |
+| `2036:28` | hero | `hero / job_search`, with published-job locations and keyword search |
+| `2036:57` | job-categories | `job_directory / openings`, with taxonomy archive links |
+| `2036:90` | job-results | Same directory row, scoped View All interaction and native job permalinks |
+| `2036:205` | job-detail-panel | Omitted per the approved Jobseekers scope |
+| `2036:269` | why-prms | `feature_grid / job_benefits` |
+| `2036:306` | resume-cta | `split_content / resume_dark` |
+| `2036:320` | career-guidance | `feature_grid / guidance_cards`, seeded with placeholder links |
+| `2036:357` | final-cta | `call_to_action / simple_light`, one resume CTA |
 | `2036:366` | footer | Shell |
 
 ## Job Details — `2036:412`

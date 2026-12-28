@@ -359,7 +359,8 @@
 								"editorial": "Editorial",
 								"careers_resume": "Careers Resume",
 								"service_detail": "Service Detail",
-								"text_columns": "Text Columns"
+								"text_columns": "Text Columns",
+								"resume_dark": "Dark Resume CTA"
 							}
 						},
 						{
@@ -606,7 +607,8 @@
 								"icon_features": "Icon Features",
 								"sector_cards": "Sector Cards",
 								"photo_modal": "Photo Service Cards",
-								"numbered_rows": "Numbered Rows"
+								"numbered_rows": "Numbered Rows",
+								"job_benefits": "Jobseeker Benefits"
 							}
 						},
 						{
@@ -735,6 +737,13 @@
 											{
 												"field": "field_prms_pb_feature_grid_variant",
 												"value": "sector_cards",
+												"operator": "=="
+											}
+										],
+										[
+											{
+												"field": "field_prms_pb_feature_grid_variant",
+												"value": "job_benefits",
 												"operator": "=="
 											}
 										]
@@ -1753,7 +1762,7 @@
 						{
 							"key": "field_prms_pb_job_directory_industries",
 							"name": "industries",
-							"label": "Industry Filter",
+							"label": "Job Category Filter",
 							"type": "taxonomy",
 							"conditional_logic": [
 								[
@@ -1764,7 +1773,7 @@
 									}
 								]
 							],
-							"taxonomy": "prms_job_industry",
+							"taxonomy": "prms_job_category",
 							"field_type": "multi_select",
 							"return_format": "id",
 							"save_terms": 0,
@@ -1784,10 +1793,10 @@
 							"max": 24
 						},
 						{
-							"key": "field_prms_pb_job_directory_more_jobs",
-							"name": "more_jobs",
-							"label": "More Jobs",
-							"type": "link",
+							"key": "field_prms_pb_job_directory_more_label",
+							"name": "more_label",
+							"label": "View All Button Label",
+							"type": "text",
 							"conditional_logic": [
 								[
 									{
@@ -1797,7 +1806,7 @@
 									}
 								]
 							],
-							"return_format": "array"
+							"default_value": "View All Opportunities"
 						}
 					]
 				},
@@ -2200,5 +2209,5 @@
 		]
 	],
 	"active": true,
-	"modified": 1798443652
+	"modified": 1798443653
 }

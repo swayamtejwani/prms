@@ -63,6 +63,14 @@ function prms_enqueue_assets() {
 		$asset = 'assets/css/sections/digital-editorial.css';
 		wp_enqueue_style( 'prms-digital-editorial', get_theme_file_uri( $asset ), array( 'prms-editorial' ), prms_asset_version( $asset ) );
 	}
+	if ( isset( $modules['jobseekers'] ) ) {
+		$asset = 'assets/css/sections/jobseekers.css';
+		wp_enqueue_style( 'prms-jobseekers', get_theme_file_uri( $asset ), array( 'prms-editorial' ), prms_asset_version( $asset ) );
+	}
+	if ( isset( $modules['job-directory'] ) ) {
+		$asset = 'assets/js/job-directory.js';
+		wp_enqueue_script( 'prms-job-directory', get_theme_file_uri( $asset ), array(), prms_asset_version( $asset ), true );
+	}
 
 	$script = 'assets/js/main.js';
 	wp_enqueue_script( 'prms-main', get_theme_file_uri( $script ), array(), prms_asset_version( $script ), true );

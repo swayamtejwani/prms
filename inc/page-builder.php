@@ -37,6 +37,7 @@ function prms_builder_registry() {
 		'hero'                => array(
 			'home_video'      => array( 'hero', 'hero' ),
 			'split_editorial' => array( 'editorial-split', 'editorial' ),
+			'job_search'      => array( 'editorial-split', 'editorial', 'jobseekers' ),
 		),
 		'trust_strip'         => array( '' => array( 'trust-strip', 'trust-strip' ) ),
 		'split_content'       => array(
@@ -45,6 +46,7 @@ function prms_builder_registry() {
 			'editorial'      => array( 'editorial-split', 'editorial' ),
 			'text_columns'   => array( 'editorial-split', 'editorial', 'digital-editorial' ),
 			'service_detail' => array( 'editorial-split', 'editorial', 'digital-editorial' ),
+			'resume_dark'    => array( 'editorial-split', 'editorial', 'jobseekers' ),
 		),
 		'feature_grid'        => array(
 			'service_modal'      => array( 'services', 'services', 'service-modal' ),
@@ -55,6 +57,8 @@ function prms_builder_registry() {
 			'sector_cards'      => array( 'editorial-cards', 'editorial' ),
 			'photo_modal'       => array( 'editorial-cards', 'editorial', 'digital-editorial', 'service-modal' ),
 			'numbered_rows'     => array( 'editorial-cards', 'editorial', 'digital-editorial' ),
+			'job_benefits'      => array( 'editorial-cards', 'editorial', 'jobseekers' ),
+			'guidance_cards'    => array( 'editorial-cards', 'editorial', 'jobseekers' ),
 		),
 		'audience_panels'      => array( '' => array( 'employer-jobseeker', 'employer-jobseeker' ) ),
 		'process_steps'        => array(
@@ -71,8 +75,9 @@ function prms_builder_registry() {
 			'statement'       => array( 'editorial-statement', 'editorial' ),
 			'photo_statement' => array( 'editorial-statement', 'editorial' ),
 			'simple_dark'     => array( 'editorial-statement', 'editorial' ),
+			'simple_light'    => array( 'editorial-statement', 'editorial' ),
 		),
-		'job_directory'       => array(),
+		'job_directory'       => array( 'openings' => array( 'job-directory', 'editorial', 'jobseekers', 'job-directory' ) ),
 		'job_preview'         => array(),
 		'faq_explorer'         => array(),
 		'form_section'         => array( 'consultation' => array( 'consultation', 'editorial', 'digital-editorial' ) ),

@@ -98,6 +98,7 @@ function prms_builder_view_data( $view, $row ) {
 				'highlights'=> prms_builder_items( $row['highlights'] ?? null ),
 				'primary'   => $primary,
 				'secondary' => $secondary,
+				'search_page' => absint( $row['search_destination'] ?? 0 ),
 			) : null;
 
 		case 'editorial-cards':
@@ -117,6 +118,16 @@ function prms_builder_view_data( $view, $row ) {
 				'privacy'      => prms_builder_link( $row['privacy_link'] ?? null ),
 				'primary'      => $primary,
 				'secondary'    => array(),
+			) : null;
+
+		case 'job-directory':
+			return $heading ? $header + array(
+				'show_categories'   => ! empty( $row['show_categories'] ),
+				'category_eyebrow'  => prms_builder_text( $row['category_eyebrow'] ?? '' ),
+				'category_heading'  => prms_builder_text( $row['category_heading'] ?? '' ),
+				'categories'        => array_filter( array_map( 'absint', (array) ( $row['industries'] ?? array() ) ) ),
+				'page_size'         => max( 1, min( 24, absint( $row['page_size'] ?? 6 ) ) ),
+				'more_label'        => prms_builder_text( $row['more_label'] ?? '' ) ?: __( 'View All Opportunities', 'prms' ),
 			) : null;
 
 		case 'editorial-statement':

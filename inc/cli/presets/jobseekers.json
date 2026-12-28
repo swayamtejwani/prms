@@ -1,0 +1,113 @@
+[
+	{
+		"acf_fc_layout": "hero",
+		"variant": "job_search",
+		"eyebrow": "Careers & Opportunities",
+		"heading": "Find Your Next <span class=\"prms-hero__highlight\">Opportunity</span>",
+		"description": "Discover meaningful career opportunities with trusted organizations across India. PRMS connects talented professionals with roles that match their skills, experience and ambitions.",
+		"image": "hero.png"
+	},
+	{
+		"acf_fc_layout": "job_directory",
+		"variant": "openings",
+		"anchor": "open-opportunities",
+		"show_categories": 1,
+		"category_eyebrow": "Explore by Category",
+		"category_heading": "Browse Opportunities by Industry",
+		"eyebrow": "Latest Opportunities",
+		"heading": "Current Openings",
+		"description": "Explore professional roles with market leaders",
+		"page_size": 6,
+		"more_label": "View All Opportunities"
+	},
+	{
+		"acf_fc_layout": "feature_grid",
+		"variant": "job_benefits",
+		"eyebrow": "Why Choose PRMS",
+		"heading": "Why Find Your Next Role With Us",
+		"cards": [
+			{
+				"title": "Relevant Opportunities",
+				"description": "Access curated roles from verified employers across diverse industries and experience levels.",
+				"icon_image": "briefcase.svg"
+			},
+			{
+				"title": "Industry Expertise",
+				"description": "Our specialized recruiters understand your domain and match you with roles that fit your career trajectory.",
+				"icon_image": "award.svg"
+			},
+			{
+				"title": "Trusted Recruitment Partner",
+				"description": "Over 12 years of connecting professionals with leading companies across India.",
+				"icon_image": "shield.svg"
+			},
+			{
+				"title": "Personalized Support",
+				"description": "Dedicated guidance through every step of your job search, from application to offer.",
+				"icon_image": "users.svg"
+			}
+		]
+	},
+	{
+		"acf_fc_layout": "split_content",
+		"variant": "resume_dark",
+		"eyebrow": "Immediate Placement",
+		"heading": "Looking for the Right Opportunity?",
+		"description": "<p>Share your profile with PRMS and let our expert recruiters connect you with roles that match your skills, experience and career goals.</p>",
+		"primary_cta": {
+			"title": "Submit Your Resume",
+			"url": "contact",
+			"target": ""
+		},
+		"image": "resume.png"
+	},
+	{
+		"acf_fc_layout": "feature_grid",
+		"variant": "guidance_cards",
+		"eyebrow": "Career Resources",
+		"heading": "Your Career Journey Starts Here",
+		"cards": [
+			{
+				"title": "Prepare Your Profile",
+				"description": "Build a compelling resume and professional profile that showcases your skills and experience effectively.",
+				"image": "profile.png",
+				"link": {
+					"title": "Read More",
+					"url": "#",
+					"target": ""
+				}
+			},
+			{
+				"title": "Explore Opportunities",
+				"description": "Browse roles across industries, set up job alerts and stay informed about new openings that match your goals.",
+				"image": "opportunities.png",
+				"link": {
+					"title": "Read More",
+					"url": "#",
+					"target": ""
+				}
+			},
+			{
+				"title": "Stay Connected",
+				"description": "Join our talent network to receive personalized job recommendations and career insights from PRMS.",
+				"image": "network.png",
+				"link": {
+					"title": "Read More",
+					"url": "#",
+					"target": ""
+				}
+			}
+		]
+	},
+	{
+		"acf_fc_layout": "call_to_action",
+		"variant": "simple_light",
+		"heading": "Ready for Your Next Career Move?",
+		"description": "Whether you are actively searching or open to new possibilities, PRMS is here to help you find your next great role.",
+		"secondary_cta": {
+			"title": "Submit Resume",
+			"url": "contact",
+			"target": ""
+		}
+	}
+]
