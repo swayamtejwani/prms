@@ -14,24 +14,42 @@ function prms_builder_original_icon( $variant, $icon ) {
 	if ( ! is_string( $icon ) || ! preg_match( '/^[a-z][a-z-]+$/D', $icon ) ) {
 		return '';
 	}
+	if ( in_array( $variant, array( 'icon_features', 'sector_cards' ), true ) ) {
+		return prms_editorial_icon_path( $variant, $icon );
+	}
 	$prefixes = array(
 		'service_modal'      => 'assets/icons/service-',
 		'editorial_features' => 'assets/icons/why-prms-',
 		'industry_tiles'     => 'assets/icons/industry-',
-		'icon_features'      => 'assets/images/editorial/',
-		'sector_cards'       => 'assets/images/editorial/',
 	);
 	if ( ! isset( $prefixes[ $variant ] ) ) {
 		return '';
 	}
-	if ( in_array( $variant, array( 'icon_features', 'sector_cards' ), true ) ) {
-		if ( 0 !== strpos( $icon, 'editorial-' ) ) {
-			return '';
-		}
-		$icon = substr( $icon, strlen( 'editorial-' ) );
-	}
 	$asset = $prefixes[ $variant ] . $icon . '.svg';
 	return is_readable( get_theme_file_path( $asset ) ) ? $asset : '';
+}
+
+/**
+ * Identify an unchanged attachment seeded with an obsolete sector SVG.
+ */
+function prms_is_obsolete_sector_icon( $key, $attachment ) {
+	if ( ! is_string( $key ) || 0 !== strpos( $key, 'editorial-' ) ) {
+		return false;
+	}
+	$name = substr( $key, strlen( 'editorial-' ) );
+	if ( ! isset( prms_sector_icon_replacements()[ $name ] ) ) {
+		return false;
+	}
+
+	$asset = 'assets/images/editorial/' . $name . '.svg';
+	if ( 'builder-icon/' . $asset !== get_post_meta( $attachment, '_prms_seed_asset', true ) ) {
+		return false;
+	}
+
+	$attached = get_attached_file( $attachment );
+	$original = get_theme_file_path( $asset );
+	return $attached && is_readable( $attached ) && is_readable( $original )
+		&& hash_file( 'sha256', $attached ) === hash_file( 'sha256', $original );
 }
 
 /**
@@ -89,14 +107,17 @@ function prms_update_builder_fields( $args, $assoc_args ) {
 				$card_prefix = $prefix . 'cards_' . $card . '_';
 				$name = $card_prefix . 'icon_image';
 				$key  = get_post_meta( $page_id, $card_prefix . 'icon', true );
-				if ( ! $key || metadata_exists( 'post', $page_id, $name ) ) {
+				$before = get_post_meta( $page_id, $name, true );
+				$replace = $page_id === (int) ( $about->ID ?? 0 ) && 'sector_cards' === $variant
+					&& $before && prms_is_obsolete_sector_icon( $key, (int) $before );
+				if ( ! $key || ( ! $replace && metadata_exists( 'post', $page_id, $name ) ) ) {
 					continue;
 				}
 				$asset = prms_builder_original_icon( $variant, $key );
 				if ( ! $asset || ! prms_is_static_svg( get_theme_file_path( $asset ) ) ) {
 					WP_CLI::error( 'Could not verify original icon ' . $key . ' for ' . $name . '.' );
 				}
-				$changes[] = array( $page_id, $name, $icon, '', $asset, true );
+				$changes[] = array( $page_id, $name, $icon, $before, $asset, true );
 			}
 		}
 	}
@@ -110,7 +131,7 @@ function prms_update_builder_fields( $args, $assoc_args ) {
 			$value = prms_import_builder_asset( $page_id, $value );
 		}
 		wp_cache_delete( $page_id, 'post_meta' );
-		if ( $before !== get_post_meta( $page_id, $name, true ) || ( $is_icon && metadata_exists( 'post', $page_id, $name ) ) ) {
+		if ( $before !== get_post_meta( $page_id, $name, true ) || ( $is_icon && '' === $before && metadata_exists( 'post', $page_id, $name ) ) ) {
 			WP_CLI::error( 'Field changed during migration: ' . $name );
 		}
 		$field['name'] = $name;

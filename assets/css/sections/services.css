@@ -2,12 +2,7 @@
 	--services-card-gap: var(--space-32);
 
 	padding-block: 110px;
-	scroll-margin-top: calc(var(--layout-header-height) + var(--space-24));
 	background: var(--color-bg-light);
-}
-
-.admin-bar .prms-services {
-	scroll-margin-top: calc(var(--wp-admin--admin-bar--height, 46px) + var(--layout-header-height) + var(--space-24));
 }
 
 @media (prefers-reduced-motion: no-preference) {
