@@ -56,6 +56,13 @@ document.querySelectorAll('[data-job-directory]').forEach((directory) => {
 						filter.removeAttribute('aria-current');
 					}
 				});
+				if (hadFocus) {
+					results.querySelector('h2')?.focus({ preventScroll: true });
+				}
+				results.scrollIntoView({
+					block: 'start',
+					behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+				});
 			}
 			status.textContent = showAll ? status.dataset.loaded : nextContent.dataset.summary;
 		} catch {
