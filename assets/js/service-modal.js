@@ -62,7 +62,9 @@
 			content.querySelectorAll('[id]').forEach((element) => element.removeAttribute('id'));
 
 			title.textContent = card.querySelector('.prms-service-card__title').textContent;
-			icon.replaceChildren(card.querySelector('.prms-service-icon img').cloneNode(true));
+			const cardIcon = card.querySelector('.prms-service-icon img');
+			icon.hidden = !cardIcon;
+			icon.replaceChildren(...(cardIcon ? [cardIcon.cloneNode(true)] : []));
 			body.replaceChildren(...content.childNodes);
 			trigger = button;
 			unlock = lockScroll();
@@ -119,5 +121,5 @@
 		section.setAttribute('data-service-dialog-ready', '');
 	};
 
-	document.querySelectorAll('.prms-services').forEach(initialize);
+	document.querySelectorAll('.prms-services, [data-prms-service-dialog]').forEach(initialize);
 })();

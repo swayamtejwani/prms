@@ -28,6 +28,12 @@ The workflow lints PHP before opening SSH, then checks the remote WordPress inst
 
 ## Initial site setup
 
+### Digital Marketing page
+
+After deploying the theme with ACF Pro active, run `wp prms seed-digital-marketing --dry-run` and then `wp prms seed-digital-marketing --apply` from the WordPress root. The command targets the existing published Digital Marketing page and stops if the page has existing editor content or Page Builder data. It installs nine sections from Figma `215:4`, imports the original photos, and resolves both CTA links to the published Contact page. Edit the result under **Pages → Digital Marketing → PRMS — Page Builder**.
+
+The consultation form uses the site's WordPress administration email as its recipient and WordPress mail delivery. Confirm mail delivery on staging before relying on the form for enquiries. The finalized source frame is desktop-only, so tablet and mobile follow the theme breakpoints.
+
 ### About page
 
 The existing About page uses the shared Page Builder. To populate an empty About page once, run these commands from the WordPress root after deploying the theme with ACF Pro active:

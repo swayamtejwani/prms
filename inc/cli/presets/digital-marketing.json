@@ -1,0 +1,181 @@
+[
+	{
+		"acf_fc_layout": "hero",
+		"variant": "split_editorial",
+		"anchor": "",
+		"eyebrow": "DIGITAL MARKETING & COMMUNICATIONS",
+		"heading": "Build Visibility. Create <span class=\"prms-hero__highlight\">Influence.</span> Grow Your Brand.",
+		"description": "For over 12 years, PRMS has helped businesses build powerful brand identities through strategic PR, social media marketing, publications and digital communications. We combine deep industry understanding with creative storytelling to deliver campaigns that resonate.",
+		"image": "hero.png",
+		"primary_cta": {
+			"title": "Talk to Our Experts",
+			"page": "contact"
+		}
+	},
+	{
+		"acf_fc_layout": "split_content",
+		"variant": "text_columns",
+		"anchor": "our-philosophy",
+		"eyebrow": "Our Philosophy",
+		"heading": "Your Brand Deserves to Be Seen.",
+		"description": "<p>In today's competitive landscape, visibility is everything. PRMS helps organizations craft compelling narratives that build credibility, foster trust and create meaningful audience engagement. From media relations to digital campaigns, we deliver integrated communications strategies that amplify your brand's voice across every channel that matters.</p>\n<p>We work as an extension of your team, ensuring that every piece of messaging matches your long-term business goals. Whether you are launching a product, navigating change, or scaling your online footprint, our dedicated specialists build the bridges that connect your brand with stakeholders.</p>"
+	},
+	{
+		"acf_fc_layout": "feature_grid",
+		"variant": "photo_modal",
+		"anchor": "digital-services",
+		"eyebrow": "WHAT WE DO",
+		"heading": "Comprehensive Digital Marketing Solutions",
+		"action_label": "Explore Service",
+		"cards": [
+			{
+				"title": "PR & Brand Management",
+				"description": "Strategic media relations, brand positioning and reputation management that builds lasting credibility.",
+				"image": "pr-card.png",
+				"modal_content": "<p>At PRMS, we craft PR strategies that not only get attention but build trust and credibility for your brand. Our experienced team handles press relations, media outreach, brand positioning, and reputation management to make sure your message resonates and strengthens your brand's identity.</p>"
+			},
+			{
+				"title": "Social Media Marketing",
+				"description": "Data-informed social strategies, content creation and community management across all platforms.",
+				"image": "social-card.png",
+				"modal_content": "<p>We specialize in data-driven social media strategies, content creation, influencer collaborations, and community management. Our team harnesses the power of social platforms to grow your audience, increase engagement, and drive tangible results for your business.</p>"
+			},
+			{
+				"title": "Strategic Publications",
+				"description": "Custom publications, newsletters and editorial content that positions your brand as a thought leader.",
+				"image": "publications-card.png",
+				"modal_content": "<p>PRMS has a strong track record in election campaigning, helping political clients reach and inspire supporters. From impactful publications to voter outreach programs, we provide customized, high-impact solutions that drive awareness and support.</p>"
+			},
+			{
+				"title": "Campaign Communications",
+				"description": "Integrated communication campaigns designed to engage audiences and deliver measurable results.",
+				"image": "campaign-card.png",
+				"modal_content": "<p>We create and manage strategic campaign communications that help your brand connect with the right audience. From crafting compelling messages to coordinating multi-channel campaigns, we ensure consistent brand communication that drives engagement, builds awareness, and encourages meaningful customer action.</p>"
+			}
+		]
+	},
+	{
+		"acf_fc_layout": "split_content",
+		"variant": "service_detail",
+		"anchor": "pr-brand-management",
+		"eyebrow": "PR & BRAND MANAGEMENT",
+		"heading": "Shape Your Narrative. Own Your Reputation.",
+		"description": "<p>Our PR and brand management services help organizations build and protect their reputation through strategic media outreach, press relations and brand positioning. We craft compelling stories that resonate with your target audience and ensure consistent messaging across all touchpoints.</p>",
+		"media_side": "left",
+		"image": "pr-team.png",
+		"highlights": [
+			{
+				"label": "Press Relations & Media Outreach"
+			},
+			{
+				"label": "Brand Positioning & Strategy"
+			},
+			{
+				"label": "Reputation Management"
+			},
+			{
+				"label": "Crisis Communications Support"
+			}
+		]
+	},
+	{
+		"acf_fc_layout": "split_content",
+		"variant": "service_detail",
+		"anchor": "social-media-marketing",
+		"eyebrow": "SOCIAL MEDIA MARKETING",
+		"heading": "Engage. Influence. Convert.",
+		"description": "<p>From content creation to community management, our social media team builds strategies that grow your digital presence and drive real engagement. We help brands connect authentically with their audiences across every platform.</p>",
+		"media_side": "right",
+		"surface": "tinted",
+		"image": "social-team.png",
+		"highlights": [
+			{
+				"label": "Social Media Strategy & Planning"
+			},
+			{
+				"label": "Content Creation & Curation"
+			},
+			{
+				"label": "Influencer Collaboration"
+			},
+			{
+				"label": "Community Management & Growth"
+			}
+		]
+	},
+	{
+		"acf_fc_layout": "call_to_action",
+		"variant": "photo_statement",
+		"anchor": "editorial-campaign-services",
+		"eyebrow": "EDITORIAL & CAMPAIGN SERVICES",
+		"heading": "Stories That Inspire. Campaigns That Deliver.",
+		"description": "We create customized publications and communication campaigns that inform, engage and inspire. From corporate newsletters to large-scale campaign rollouts, every piece of content is crafted to align with your brand voice and business objectives.",
+		"background_image": "publications-banner.png",
+		"photo_treatment": "strong"
+	},
+	{
+		"acf_fc_layout": "feature_grid",
+		"variant": "numbered_rows",
+		"anchor": "prms-advantage",
+		"eyebrow": "WHY CHOOSE US",
+		"heading": "The PRMS Advantage",
+		"cards": [
+			{
+				"title": "Experience You Can Trust",
+				"description": "Over a decade of expertise across industries, delivering communications solutions that create lasting impact."
+			},
+			{
+				"title": "Customized Strategies",
+				"description": "Every campaign is tailored to your unique business goals, audience and industry landscape."
+			},
+			{
+				"title": "Full-Service Expertise",
+				"description": "From PR to social media to publications, we offer end-to-end communications support under one roof."
+			}
+		]
+	},
+	{
+		"acf_fc_layout": "process_steps",
+		"variant": "connected",
+		"anchor": "digital-process",
+		"eyebrow": "HOW WE WORK",
+		"heading": "Our Process",
+		"steps": [
+			{
+				"title": "Understand",
+				"description": "Deep-dive into your brand and goals"
+			},
+			{
+				"title": "Strategize",
+				"description": "Develop a tailored communications plan"
+			},
+			{
+				"title": "Create",
+				"description": "Craft compelling content and campaigns"
+			},
+			{
+				"title": "Execute",
+				"description": "Launch across targeted channels"
+			},
+			{
+				"title": "Measure",
+				"description": "Track performance and optimize"
+			}
+		]
+	},
+	{
+		"acf_fc_layout": "form_section",
+		"variant": "consultation",
+		"anchor": "consultation",
+		"eyebrow": "GET STARTED",
+		"heading": "Ready to Elevate Your Brand?",
+		"description": "Partner with PRMS to build visibility, credibility and lasting influence. Let's create something remarkable together.",
+		"primary_cta": {
+			"title": "Let's Talk",
+			"page": "contact"
+		},
+		"form_key": "prms_consultation",
+		"form_heading": "Request Consultation",
+		"submit_label": "Send Message"
+	}
+]

@@ -43,6 +43,8 @@ function prms_builder_registry() {
 			'about_home'     => array( 'about', 'about' ),
 			'careers_resume' => array( 'careers-cta', 'careers-cta' ),
 			'editorial'      => array( 'editorial-split', 'editorial' ),
+			'text_columns'   => array( 'editorial-split', 'editorial', 'digital-editorial' ),
+			'service_detail' => array( 'editorial-split', 'editorial', 'digital-editorial' ),
 		),
 		'feature_grid'        => array(
 			'service_modal'      => array( 'services', 'services', 'service-modal' ),
@@ -51,12 +53,15 @@ function prms_builder_registry() {
 			'icon_features'     => array( 'editorial-cards', 'editorial' ),
 			'numbered_values'   => array( 'editorial-cards', 'editorial' ),
 			'sector_cards'      => array( 'editorial-cards', 'editorial' ),
+			'photo_modal'       => array( 'editorial-cards', 'editorial', 'digital-editorial', 'service-modal' ),
+			'numbered_rows'     => array( 'editorial-cards', 'editorial', 'digital-editorial' ),
 		),
 		'audience_panels'      => array( '' => array( 'employer-jobseeker', 'employer-jobseeker' ) ),
 		'process_steps'        => array(
 			''          => array( 'recruitment-process', 'recruitment-process' ),
 			'default'   => array( 'recruitment-process', 'recruitment-process' ),
 			'editorial' => array( 'recruitment-process', 'recruitment-process', 'editorial' ),
+			'connected' => array( 'recruitment-process', 'recruitment-process', 'editorial', 'digital-editorial' ),
 		),
 		'stats'                => array( '' => array( 'stats', 'stats' ) ),
 		'client_testimonials'  => array( '' => array( 'testimonials', 'testimonials' ) ),
@@ -70,7 +75,7 @@ function prms_builder_registry() {
 		'job_directory'       => array(),
 		'job_preview'         => array(),
 		'faq_explorer'         => array(),
-		'form_section'         => array(),
+		'form_section'         => array( 'consultation' => array( 'consultation', 'editorial', 'digital-editorial' ) ),
 		'office_information'   => array(),
 		'location_map'         => array(),
 	);
@@ -153,6 +158,8 @@ function prms_render_page_sections( $rows, $page_id, $page_title = '' ) {
 			'dialog_title_id' => $base . '-dialog-title',
 			'priority'        => ! $rendered && 'hero' === $row['acf_fc_layout'] ? 'high' : 'auto',
 			'heading_level'   => ! $has_h1 && 'hero' === $row['acf_fc_layout'] && ! empty( $row['heading'] ) ? 1 : 2,
+			'page_id'         => $page_id,
+			'instance_id'     => $instance,
 		);
 
 		ob_start();

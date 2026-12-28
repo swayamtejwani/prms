@@ -7,10 +7,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$prms_numbered = 'numbered_values' === $args['variant'];
+$prms_numbered = in_array( $args['variant'], array( 'numbered_values', 'numbered_rows' ), true );
+$prms_photo    = 'photo_modal' === $args['variant'];
 $prms_list = $prms_numbered ? 'ol' : 'ul';
 ?>
-<section id="<?php echo esc_attr( $args['section_id'] ); ?>" class="prms-editorial prms-editorial-cards prms-editorial-cards--<?php echo esc_attr( $args['variant'] ); ?>" <?php if ( $args['heading'] ) : ?>aria-labelledby="<?php echo esc_attr( $args['heading_id'] ); ?>"<?php endif; ?>>
+<section id="<?php echo esc_attr( $args['section_id'] ); ?>" class="prms-editorial prms-editorial-cards prms-editorial-cards--<?php echo esc_attr( $args['variant'] ); ?>" <?php if ( $prms_photo ) : ?>data-prms-service-dialog<?php endif; ?> <?php if ( $args['heading'] ) : ?>aria-labelledby="<?php echo esc_attr( $args['heading_id'] ); ?>"<?php endif; ?>>
 	<div class="prms-container prms-editorial-cards__inner">
 		<?php if ( $args['heading'] || $args['eyebrow'] || $args['description'] ) : ?>
 			<header class="prms-editorial__header">
@@ -22,6 +23,10 @@ $prms_list = $prms_numbered ? 'ol' : 'ul';
 		<<?php echo esc_attr( $prms_list ); ?> class="prms-editorial-cards__list" role="list">
 			<?php foreach ( $args['cards'] as $prms_index => $prms_card ) : ?>
 				<?php
+				if ( $prms_photo ) {
+					get_template_part( 'template-parts/components/photo-service-card', null, array( 'card' => $prms_card, 'action' => $args['action'], 'dialog_id' => $args['dialog_id'] ) );
+					continue;
+				}
 				$prms_icon = $prms_card['icon'] ?? '';
 				$prms_url  = prms_builder_icon_url( absint( $prms_card['icon_image'] ?? 0 ) );
 				$prms_file = prms_editorial_icon_path( $args['variant'], $prms_icon );
@@ -40,4 +45,7 @@ $prms_list = $prms_numbered ? 'ol' : 'ul';
 			<?php endforeach; ?>
 		</<?php echo esc_attr( $prms_list ); ?>>
 	</div>
+	<?php if ( $prms_photo ) : ?>
+		<?php get_template_part( 'template-parts/components/service-modal', null, $args ); ?>
+	<?php endif; ?>
 </section>

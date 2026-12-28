@@ -44,15 +44,15 @@ The [inventory](figma-section-inventory.md) records the observed source frames. 
 | Node | Region | Proposed owner |
 | --- | --- | --- |
 | `215:5` | header | Shell |
-| `215:30` | hero | hero |
-| `215:47` | introduction | split_content |
-| `215:57` | services | feature_grid |
-| `215:92` | pr-brand-management | split_content |
-| `215:117` | social-media-marketing | split_content |
+| `215:30` | hero | hero / split_editorial |
+| `215:47` | introduction | split_content / text_columns |
+| `215:57` | services | feature_grid / photo_modal |
+| `215:92` | pr-brand-management | split_content / service_detail |
+| `215:117` | social-media-marketing | split_content / service_detail |
 | `215:142` | publications-campaign | call_to_action (photo_statement) |
-| `215:149` | why-choose-us | feature_grid |
-| `215:171` | our-approach | process_steps |
-| `215:216` | final-cta | form_section |
+| `215:149` | why-choose-us | feature_grid / numbered_rows |
+| `215:171` | our-approach | process_steps / connected |
+| `215:216` | final-cta | form_section / consultation |
 | `215:254` | footer | Shell |
 
 ## Jobseekers — `2036:2`

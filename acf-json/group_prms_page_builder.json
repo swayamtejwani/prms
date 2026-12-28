@@ -358,7 +358,8 @@
 								"about_home": "About Home",
 								"editorial": "Editorial",
 								"careers_resume": "Careers Resume",
-								"service_detail": "Service Detail"
+								"service_detail": "Service Detail",
+								"text_columns": "Text Columns"
 							}
 						},
 						{
@@ -542,6 +543,26 @@
 									"type": "textarea"
 								}
 							]
+						},
+						{
+							"key": "field_prms_pb_split_content_surface",
+							"name": "surface",
+							"label": "Background",
+							"type": "select",
+							"choices": {
+								"white": "White",
+								"tinted": "Light Gray"
+							},
+							"default_value": "white",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_split_content_variant",
+										"operator": "==",
+										"value": "service_detail"
+									}
+								]
+							]
 						}
 					]
 				},
@@ -583,7 +604,9 @@
 								"guidance_cards": "Guidance Cards",
 								"contact_options": "Contact Options",
 								"icon_features": "Icon Features",
-								"sector_cards": "Sector Cards"
+								"sector_cards": "Sector Cards",
+								"photo_modal": "Photo Service Cards",
+								"numbered_rows": "Numbered Rows"
 							}
 						},
 						{
@@ -616,6 +639,13 @@
 										"field": "field_prms_pb_feature_grid_variant",
 										"operator": "==",
 										"value": "service_modal"
+									}
+								],
+								[
+									{
+										"field": "field_prms_pb_feature_grid_variant",
+										"operator": "==",
+										"value": "photo_modal"
 									}
 								]
 							]
@@ -822,6 +852,13 @@
 												"operator": "==",
 												"value": "guidance_cards"
 											}
+										],
+										[
+											{
+												"field": "field_prms_pb_feature_grid_variant",
+												"operator": "==",
+												"value": "photo_modal"
+											}
 										]
 									],
 									"return_format": "id"
@@ -867,6 +904,13 @@
 												"field": "field_prms_pb_feature_grid_variant",
 												"operator": "==",
 												"value": "service_modal"
+											}
+										],
+										[
+											{
+												"field": "field_prms_pb_feature_grid_variant",
+												"operator": "==",
+												"value": "photo_modal"
 											}
 										]
 									]
@@ -1014,7 +1058,8 @@
 							"type": "select",
 							"choices": {
 								"default": "Default",
-								"editorial": "Editorial"
+								"editorial": "Editorial",
+								"connected": "Connected"
 							},
 							"default_value": "default"
 						},
@@ -1977,7 +2022,9 @@
 							"label": "Form Configuration",
 							"type": "select",
 							"required": 1,
-							"choices": {},
+							"choices": {
+								"prms_consultation": "PRMS Brand Consultation"
+							},
 							"instructions": "Pending an approved submission handler."
 						},
 						{
@@ -2153,5 +2200,5 @@
 		]
 	],
 	"active": true,
-	"modified": 1798440495
+	"modified": 1798443652
 }

@@ -1,0 +1,328 @@
+.prms-editorial-split--text-columns .prms-editorial-split__inner,
+.prms-consultation__inner {
+	align-items: flex-start;
+}
+
+.prms-editorial-split--text-columns .prms-editorial-split__copy {
+	flex: 0 0 min(42%, 500px);
+	gap: var(--space-24);
+}
+
+.prms-editorial-split__column {
+	flex: 1;
+	min-inline-size: 0;
+	font-size: 1rem;
+	line-height: 1.75;
+}
+
+.prms-editorial-split__column p + p {
+	margin-block-start: var(--space-24);
+}
+
+.prms-editorial-split--tinted,
+.prms-process--connected {
+	background: var(--color-bg-light);
+}
+
+.prms-editorial-split--service-detail .prms-editorial-split__highlights {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-12);
+	margin: var(--space-12) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.prms-editorial-split__highlights li {
+	display: flex;
+	align-items: center;
+	gap: var(--space-12);
+	color: var(--color-heading);
+	font-size: 0.9375rem;
+}
+
+.prms-editorial-split__highlights img {
+	flex: none;
+}
+
+.prms-editorial-split--service-detail.prms-editorial-split--tinted .prms-editorial-split__media::after {
+	inset: 30px 30px 0 0;
+}
+
+.prms-editorial-split--service-detail.prms-editorial-split--tinted .prms-editorial-split__media > img:first-child {
+	inset-inline: auto 0;
+}
+
+.prms-editorial-split--service-detail.prms-editorial-split--tinted .prms-editorial-split__dot {
+	inset-inline: 20px auto;
+}
+
+.prms-editorial-cards--photo_modal .prms-editorial__header,
+.prms-editorial-cards--numbered_rows .prms-editorial__header,
+.prms-process--connected .prms-services__heading-group {
+	align-items: flex-start;
+	text-align: start;
+}
+
+.prms-editorial-cards--photo_modal .prms-photo-service {
+	flex: 0 0 calc((100% - 3 * var(--space-24)) / 4);
+	align-items: stretch;
+	gap: 0;
+	padding: 0;
+	overflow: hidden;
+	box-shadow: none;
+}
+
+.prms-photo-service__media {
+	block-size: 200px;
+	overflow: hidden;
+}
+
+.prms-photo-service__media img {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: cover;
+}
+
+.prms-photo-service .prms-editorial-cards__copy {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-16);
+	padding: var(--space-24);
+}
+
+.prms-photo-service .prms-editorial-cards__copy p {
+	margin: 0;
+	font-size: 0.8125rem;
+}
+
+.prms-photo-service .prms-photo-service__action {
+	margin-block-start: auto;
+	color: var(--color-primary);
+	font: 700 0.8125rem / 1.5 var(--font-body);
+	text-transform: none;
+	cursor: pointer;
+}
+
+.prms-photo-service__action:hover {
+	color: var(--color-primary-hover);
+}
+
+[data-prms-service-dialog][data-service-dialog-ready] .prms-service-card__fallback,
+[data-prms-service-dialog] [data-service-modal-icon][hidden] {
+	display: none;
+}
+
+.prms-editorial-cards--numbered_rows {
+	border-block-start: 1px solid var(--color-header-border);
+	background: var(--color-background);
+}
+
+.prms-editorial-cards--numbered_rows .prms-editorial-cards__inner {
+	gap: var(--space-64);
+}
+
+.prms-editorial-cards--numbered_rows .prms-editorial-cards__card {
+	flex: 0 0 100%;
+	flex-direction: row;
+	align-items: center;
+	gap: var(--space-40);
+	box-shadow: none;
+}
+
+.prms-editorial-cards--numbered_rows .prms-editorial-cards__number {
+	font-size: 3rem;
+}
+
+.prms-process--connected .prms-process__steps {
+	column-gap: var(--space-16);
+}
+
+.prms-process--connected .prms-process__step {
+	flex-basis: calc((100% - 4 * var(--space-16)) / 5);
+	gap: var(--space-16);
+}
+
+.prms-process--connected .prms-process__eyebrow {
+	color: var(--color-primary);
+}
+
+.prms-process--connected .prms-process__sequence {
+	gap: var(--space-12);
+}
+
+.prms-process--connected .prms-process__step .prms-process__sequence::after {
+	display: none;
+}
+
+.prms-process__connector {
+	flex: 1;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	min-inline-size: 0;
+	background: url('../../images/digital-marketing/process-line.svg') no-repeat left center;
+}
+
+.prms-process__step:first-child .prms-process__connector {
+	background-image: url('../../images/digital-marketing/process-line-start.svg');
+}
+
+.prms-process__step:nth-child(4) .prms-process__connector {
+	background-image: url('../../images/digital-marketing/process-line-end.svg');
+}
+
+.prms-consultation {
+	background: var(--color-secondary);
+}
+
+.prms-consultation__inner {
+	display: flex;
+	gap: var(--space-80);
+}
+
+.prms-consultation__intro {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-20);
+	min-inline-size: 0;
+}
+
+.prms-consultation__intro .prms-editorial__actions {
+	margin-block-start: var(--space-12);
+}
+
+.prms-consultation .prms-editorial__heading {
+	color: var(--color-white);
+	font-size: clamp(1.875rem, 4vw, 2.625rem);
+	line-height: 1.2;
+}
+
+.prms-consultation .prms-editorial__description {
+	color: var(--color-header-border);
+	font-size: 1rem;
+}
+
+.prms-consultation__form {
+	flex: 0 0 min(42%, 500px);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-24);
+	min-inline-size: 0;
+	padding: var(--space-40);
+	border: 1px solid color-mix(in srgb, var(--color-white) 10%, transparent);
+	border-radius: var(--radius-8);
+	background: color-mix(in srgb, var(--color-white) 3%, transparent);
+	color: var(--color-white);
+}
+
+.prms-consultation__form h3 {
+	margin: 0;
+	color: inherit;
+	font: 800 1.25rem / 1.25 var(--font-heading);
+}
+
+.prms-consultation__fields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-16);
+}
+
+.prms-consultation__field {
+	flex: 0 0 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-inline-size: 0;
+	color: var(--color-header-border);
+	font: 600 0.75rem / 1.4 var(--font-body);
+}
+
+.prms-consultation__field--half {
+	flex-basis: calc((100% - var(--space-16)) / 2);
+}
+
+.prms-consultation__field :is(input, textarea) {
+	min-inline-size: 0;
+	padding: var(--space-12);
+	border: 1px solid color-mix(in srgb, var(--color-white) 18%, transparent);
+	border-radius: var(--radius-4);
+	background: color-mix(in srgb, var(--color-white) 3%, transparent);
+	color: var(--color-white);
+	font: 400 0.875rem / 1.4 var(--font-body);
+}
+
+.prms-consultation__field textarea {
+	min-block-size: 100px;
+	resize: vertical;
+}
+
+.prms-consultation__field ::placeholder {
+	color: var(--color-gray-400);
+}
+
+.prms-consultation :is(input, textarea, a, button):focus-visible {
+	outline: 2px solid var(--color-white);
+	outline-offset: 2px;
+}
+
+.prms-consultation__form > a {
+	color: var(--color-white);
+}
+
+@media (max-width: 1024px) {
+	.prms-editorial-cards--photo_modal .prms-photo-service {
+		flex-basis: calc((100% - var(--space-24)) / 2);
+	}
+
+	.prms-process--connected .prms-process__step {
+		flex-basis: calc((100% - 2 * var(--space-16)) / 3);
+	}
+
+	.prms-process--connected .prms-process__step:nth-child(3n) .prms-process__connector {
+		display: none;
+	}
+
+	.prms-consultation__inner {
+		gap: var(--space-32);
+	}
+
+	.prms-consultation__form {
+		flex-basis: 50%;
+		padding: var(--space-24);
+	}
+}
+
+@media (max-width: 767px) {
+	.prms-editorial-split--text-columns .prms-editorial-split__copy,
+	.prms-editorial-cards--photo_modal .prms-photo-service,
+	.prms-process--connected .prms-process__step {
+		flex-basis: 100%;
+	}
+
+	.prms-process--connected .prms-process__connector {
+		display: none;
+	}
+
+	.prms-editorial-cards--numbered_rows .prms-editorial-cards__card {
+		gap: var(--space-20);
+		padding: var(--space-24);
+	}
+
+	.prms-editorial-cards--numbered_rows .prms-editorial-cards__number {
+		font-size: 2rem;
+	}
+
+	.prms-consultation__inner {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.prms-consultation__field--half {
+		flex-basis: 100%;
+	}
+}

@@ -59,6 +59,10 @@ function prms_enqueue_assets() {
 		$editorial_dependencies = isset( $modules['recruitment-process'] ) ? array( 'prms-recruitment-process' ) : $dependencies;
 		wp_enqueue_style( 'prms-editorial', get_theme_file_uri( $asset ), $editorial_dependencies, prms_asset_version( $asset ) );
 	}
+	if ( isset( $modules['digital-editorial'] ) ) {
+		$asset = 'assets/css/sections/digital-editorial.css';
+		wp_enqueue_style( 'prms-digital-editorial', get_theme_file_uri( $asset ), array( 'prms-editorial' ), prms_asset_version( $asset ) );
+	}
 
 	$script = 'assets/js/main.js';
 	wp_enqueue_script( 'prms-main', get_theme_file_uri( $script ), array(), prms_asset_version( $script ), true );

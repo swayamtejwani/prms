@@ -89,6 +89,8 @@ function prms_builder_view_data( $view, $row ) {
 		case 'editorial-split':
 			return $heading ? $header + array(
 				'hero'      => 'hero' === $row['acf_fc_layout'],
+				'variant'   => $row['variant'],
+				'tinted'    => 'tinted' === ( $row['surface'] ?? '' ),
 				'left'      => 'left' === ( $row['media_side'] ?? '' ),
 				'highlight' => prms_builder_text( $row['heading_highlight'] ?? null ),
 				'image'     => $image,
@@ -102,7 +104,20 @@ function prms_builder_view_data( $view, $row ) {
 			$cards = array_filter( prms_builder_items( $row['cards'] ?? null ), static function ( $card ) {
 				return '' !== prms_builder_text( $card['title'] ?? null );
 			} );
-			return $cards ? $header + array( 'cards' => array_values( $cards ), 'variant' => $row['variant'] ) : null;
+			return $cards ? $header + array(
+				'cards'   => array_values( $cards ),
+				'variant' => $row['variant'],
+				'action'  => prms_builder_text( $row['action_label'] ?? null ) ?: __( 'Explore Service', 'prms' ),
+			) : null;
+
+		case 'consultation':
+			return $heading && 'prms_consultation' === ( $row['form_key'] ?? '' ) ? $header + array(
+				'form_heading' => prms_builder_text( $row['form_heading'] ?? null ) ?: __( 'Request Consultation', 'prms' ),
+				'submit_label' => prms_builder_text( $row['submit_label'] ?? null ) ?: __( 'Send Message', 'prms' ),
+				'privacy'      => prms_builder_link( $row['privacy_link'] ?? null ),
+				'primary'      => $primary,
+				'secondary'    => array(),
+			) : null;
 
 		case 'editorial-statement':
 			return $heading ? $header + array(
@@ -201,7 +216,11 @@ function prms_builder_view_data( $view, $row ) {
 
 		case 'recruitment-process':
 			$steps = prms_builder_copy_rows( $row['steps'] ?? null );
-			return $steps ? $header + array( 'steps' => $steps, 'editorial' => 'editorial' === ( $row['variant'] ?? '' ) ) : null;
+			return $steps ? $header + array(
+				'steps'     => $steps,
+				'editorial' => 'editorial' === ( $row['variant'] ?? '' ),
+				'connected' => 'connected' === ( $row['variant'] ?? '' ),
+			) : null;
 
 		case 'stats':
 			$stats = array();
