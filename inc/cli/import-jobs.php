@@ -293,7 +293,8 @@ class PRMS_Import_Jobs {
 		}
 		$meta = array( self::ID_KEY => $id );
 		foreach ( self::SOURCES as $column => $key ) {
-			$meta[ $key ] = sanitize_text_field( $row[ $column ] );
+			// Keep percent-encoded characters in the already validated legacy URL path.
+			$meta[ $key ] = 'Jobs (Job Title)' === $column ? $path : sanitize_text_field( $row[ $column ] );
 		}
 		$fields = array(
 			'id'           => sanitize_text_field( $row['Job Id'] ),
