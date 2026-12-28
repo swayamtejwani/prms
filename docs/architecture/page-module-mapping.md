@@ -27,16 +27,16 @@ The [inventory](figma-section-inventory.md) records the observed source frames. 
 | Node | Region | Proposed owner |
 | --- | --- | --- |
 | `197:5` | header | Shell |
-| `197:30` | hero | hero |
-| `197:47` | who-we-are | split_content |
-| `197:62` | our-approach | process_steps |
-| `197:89` | our-vision | call_to_action |
-| `197:96` | why-prms | feature_grid |
-| `197:147` | mission | call_to_action |
-| `197:154` | our-values | feature_grid |
+| `197:30` | hero | hero / split_editorial |
+| `197:47` | who-we-are | split_content / editorial |
+| `197:62` | our-approach | process_steps / editorial |
+| `197:89` | our-vision | call_to_action / photo_statement (subtle photo) |
+| `197:96` | why-prms | feature_grid / icon_features |
+| `197:147` | mission | call_to_action / statement |
+| `197:154` | our-values | feature_grid / numbered_values |
 | `197:176` | our-philosophy | call_to_action (photo_statement) |
-| `197:183` | industries | feature_grid |
-| `197:254` | final-cta | call_to_action |
+| `197:183` | industries | feature_grid / sector_cards |
+| `197:254` | final-cta | call_to_action / simple_dark |
 | `197:265` | footer | Shell |
 
 ## Digital Marketing — `215:4`

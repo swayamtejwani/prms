@@ -1,0 +1,225 @@
+[
+	{
+		"acf_fc_layout": "hero",
+		"variant": "split_editorial",
+		"anchor": "",
+		"eyebrow": "ABOUT PRMS",
+		"heading": "12+ Years of Connecting Talent with Opportunity",
+		"heading_highlight": "Talent",
+		"description": "PRMS provides placement, staffing and HR consulting solutions that help businesses find, manage and develop the right talent.",
+		"image": "about-hero.png",
+		"primary_cta": {
+			"title": "Work With Us",
+			"page": "contact"
+		}
+	},
+	{
+		"acf_fc_layout": "split_content",
+		"variant": "editorial",
+		"anchor": "who-we-are",
+		"eyebrow": "Who We Are",
+		"heading": "People Power Business. We Help Organizations Find It.",
+		"description": "<p>PRMS is a premier Indian workforce consultancy helping businesses find the talent they need to grow and succeed. We combine local insights with national reach to design talent solutions that scale. Our human-first methodology ensures recruitment is not just a transaction, but a catalyst for sustained organizational evolution.</p>",
+		"image": "about-team.png",
+		"media_side": "left",
+		"callout": {
+			"heading": "12+ Years of Experience",
+			"description": "Delivering high-fidelity recruiting, payroll, and workforce solutions across India."
+		}
+	},
+	{
+		"acf_fc_layout": "process_steps",
+		"variant": "editorial",
+		"anchor": "our-approach",
+		"eyebrow": "The Methodology",
+		"heading": "How We Work",
+		"steps": [
+			{
+				"title": "Understand",
+				"description": "Understand the role, business and workforce requirement."
+			},
+			{
+				"title": "Source",
+				"description": "Identify and connect with relevant talent."
+			},
+			{
+				"title": "Deliver",
+				"description": "Present the right candidates and support successful hiring."
+			}
+		]
+	},
+	{
+		"acf_fc_layout": "call_to_action",
+		"variant": "photo_statement",
+		"anchor": "our-vision",
+		"eyebrow": "Our Vision",
+		"heading": "\"To be the leading global HR service provider, recognized for innovation, integrity and impact in shaping the future of work.\"",
+		"background_image": "about-vision.png",
+		"photo_treatment": "subtle"
+	},
+	{
+		"acf_fc_layout": "feature_grid",
+		"variant": "icon_features",
+		"anchor": "why-prms",
+		"eyebrow": "Why Choose Us",
+		"heading": "Why Leading Companies Choose PRMS",
+		"cards": [
+			{
+				"title": "Comprehensive HR Services",
+				"description": "End-to-end solutions from talent acquisition to workforce management and HR consulting.",
+				"icon": "editorial-consulting"
+			},
+			{
+				"title": "Industry Expertise",
+				"description": "Deep domain knowledge across IT, engineering, banking, pharma, FMCG and more.",
+				"icon": "editorial-expertise"
+			},
+			{
+				"title": "Advanced HR Technology",
+				"description": "Leveraging cutting-edge tools and data-driven insights for smarter hiring decisions.",
+				"icon": "editorial-technology"
+			},
+			{
+				"title": "Dynamic HR Solutions",
+				"description": "Flexible, scalable services designed to adapt as your business evolves.",
+				"icon": "editorial-flexibility"
+			},
+			{
+				"title": "Strategic Talent Management",
+				"description": "Building leadership pipelines and succession plans for long-term organizational health.",
+				"icon": "editorial-talent"
+			},
+			{
+				"title": "Dedicated Support",
+				"description": "A committed team of HR specialists providing personalized guidance at every step.",
+				"icon": "editorial-support"
+			},
+			{
+				"title": "Compliance & Expertise",
+				"description": "Understanding labor laws and compliance requirements to help organizations minimize workforce-related risks.",
+				"icon": "editorial-compliance"
+			},
+			{
+				"title": "Proven Track Record",
+				"description": "Successful placements and satisfied clients reflecting our commitment to delivering results that drive growth.",
+				"icon": "editorial-track-record"
+			},
+			{
+				"title": "People-Centric Approach",
+				"description": "Matching organizational needs with human potential to create meaningful, long-term connections.",
+				"icon": "editorial-partnership"
+			}
+		]
+	},
+	{
+		"acf_fc_layout": "call_to_action",
+		"variant": "statement",
+		"anchor": "our-mission",
+		"eyebrow": "Our Mission",
+		"heading": "Building Better Workforces. Creating Sustainable Growth.",
+		"description": "Our mission is to empower organizations with strategic HR solutions that unlock human potential. We believe that the right talent, placed in the right role, transforms businesses and creates lasting value for communities across India."
+	},
+	{
+		"acf_fc_layout": "feature_grid",
+		"variant": "numbered_values",
+		"anchor": "our-values",
+		"eyebrow": "What We Stand For",
+		"heading": "Our Core Values",
+		"cards": [
+			{
+				"title": "Discretion",
+				"description": "We handle every engagement with the utmost confidentiality and professional integrity."
+			},
+			{
+				"title": "Innovation",
+				"description": "We continuously evolve our methods, tools and thinking to stay ahead of the talent landscape."
+			},
+			{
+				"title": "Partnership",
+				"description": "We build deep, lasting relationships with clients, becoming an extension of their leadership team."
+			}
+		]
+	},
+	{
+		"acf_fc_layout": "call_to_action",
+		"variant": "photo_statement",
+		"anchor": "our-philosophy",
+		"eyebrow": "Our Belief",
+		"heading": "Great Businesses Are Built by Great People.",
+		"description": "At PRMS, we believe that talent is the single greatest competitive advantage. Our philosophy centers on identifying not just skills, but potential — connecting organizations with professionals who will shape their future. We invest in understanding people, because the right match creates exponential value.",
+		"background_image": "about-philosophy.png",
+		"photo_treatment": "strong"
+	},
+	{
+		"acf_fc_layout": "feature_grid",
+		"variant": "sector_cards",
+		"anchor": "industry-expertise",
+		"eyebrow": "Sectors We Empower",
+		"heading": "Industry Expertise",
+		"cards": [
+			{
+				"title": "Information Technology",
+				"icon": "editorial-information-technology"
+			},
+			{
+				"title": "Engineering",
+				"icon": "editorial-engineering"
+			},
+			{
+				"title": "Banking & Finance",
+				"icon": "editorial-banking"
+			},
+			{
+				"title": "Biotechnology",
+				"icon": "editorial-biotechnology"
+			},
+			{
+				"title": "FMCG",
+				"icon": "editorial-fmcg"
+			},
+			{
+				"title": "Insurance",
+				"icon": "editorial-insurance"
+			},
+			{
+				"title": "Pharmaceuticals",
+				"icon": "editorial-pharmaceuticals"
+			},
+			{
+				"title": "Retail",
+				"icon": "editorial-retail"
+			},
+			{
+				"title": "Telecommunications",
+				"icon": "editorial-telecommunications"
+			},
+			{
+				"title": "Infrastructure",
+				"icon": "editorial-infrastructure"
+			},
+			{
+				"title": "Automotive",
+				"icon": "editorial-automotive"
+			},
+			{
+				"title": "BPO & KPO",
+				"icon": "editorial-bpo"
+			}
+		]
+	},
+	{
+		"acf_fc_layout": "call_to_action",
+		"variant": "simple_dark",
+		"anchor": "work-with-prms",
+		"heading": "Let's Build the Future of Work Together",
+		"description": "Whether you are scaling your team or seeking your next career move, PRMS is your trusted partner.",
+		"primary_cta": {
+			"title": "Hire Talent",
+			"page": "contact"
+		},
+		"secondary_cta": {
+			"title": "Join Our Network",
+			"page": "jobseekers"
+		}
+	}
+]

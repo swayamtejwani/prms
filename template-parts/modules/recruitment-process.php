@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 $prms_steps = $args['steps'];
 ?>
-<section class="prms-process" id="<?php echo esc_attr( $args['section_id'] ?? 'recruitment-process' ); ?>" <?php if ( ! isset( $args['heading'] ) || '' !== $args['heading'] ) : ?>aria-labelledby="<?php echo esc_attr( $args['heading_id'] ?? 'prms-process-heading' ); ?>"<?php endif; ?>>
+<section class="prms-process<?php if ( ! empty( $args['editorial'] ) ) : ?> prms-process--editorial<?php endif; ?>" id="<?php echo esc_attr( $args['section_id'] ?? 'recruitment-process' ); ?>" <?php if ( ! isset( $args['heading'] ) || '' !== $args['heading'] ) : ?>aria-labelledby="<?php echo esc_attr( $args['heading_id'] ?? 'prms-process-heading' ); ?>"<?php endif; ?>>
 	<div class="prms-container prms-process__inner">
 		<?php if ( ! isset( $args['heading'] ) || $args['heading'] || ! empty( $args['eyebrow'] ) || ! empty( $args['description'] ) ) : ?>
 		<header class="prms-services__heading-group">

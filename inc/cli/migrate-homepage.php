@@ -421,7 +421,7 @@ function prms_homepage_apply( $page_id, $field, $rows, $signatures, $source_patt
 		$keyed = array();
 		$definitions = array_column( $field['layouts'], 'sub_fields', 'name' );
 		foreach ( $rows as $row ) {
-			$keyed[] = prms_homepage_key_fields( $row, $definitions[ $row['acf_fc_layout'] ] );
+			$keyed[] = prms_builder_key_fields( $row, $definitions[ $row['acf_fc_layout'] ] );
 		}
 
 		$backup = prms_homepage_backup( $backup_dir, $page_id, array(
@@ -450,7 +450,7 @@ function prms_homepage_apply( $page_id, $field, $rows, $signatures, $source_patt
 		}
 
 		foreach ( $keyed as $index => $planned ) {
-			if ( ! prms_homepage_values_match( $planned, $saved[ $index ] ?? null ) ) {
+			if ( ! prms_builder_values_match( $planned, $saved[ $index ] ?? null ) ) {
 				throw new RuntimeException( sprintf( 'Saved values differ on row %d. Review the pending checkpoint and backup.', $index + 1 ) );
 			}
 
@@ -495,7 +495,7 @@ function prms_homepage_apply( $page_id, $field, $rows, $signatures, $source_patt
 /**
  * Translate editor-facing names into the registered ACF keys recursively.
  */
-function prms_homepage_key_fields( $values, $fields ) {
+function prms_builder_key_fields( $values, $fields ) {
 	$keyed = array_intersect_key( $values, array( 'acf_fc_layout' => true ) );
 	foreach ( $fields as $field ) {
 		$name = $field['name'];
@@ -505,11 +505,11 @@ function prms_homepage_key_fields( $values, $fields ) {
 		$value = $values[ $name ];
 		if ( 'repeater' === $field['type'] ) {
 			$value = array_map(
-				static function ( $item ) use ( $field ) { return prms_homepage_key_fields( $item, $field['sub_fields'] ); },
+				static function ( $item ) use ( $field ) { return prms_builder_key_fields( $item, $field['sub_fields'] ); },
 				$value
 			);
 		} elseif ( 'group' === $field['type'] ) {
-			$value = prms_homepage_key_fields( $value, $field['sub_fields'] );
+			$value = prms_builder_key_fields( $value, $field['sub_fields'] );
 		}
 		$keyed[ $field['key'] ] = $value;
 	}
@@ -519,7 +519,7 @@ function prms_homepage_key_fields( $values, $fields ) {
 /**
  * Compare supplied values with ACF's raw return, which also includes defaults.
  */
-function prms_homepage_values_match( $expected, $saved ) {
+function prms_builder_values_match( $expected, $saved ) {
 	if ( is_array( $expected ) ) {
 		if ( ! $expected ) {
 			return empty( $saved ) || ( is_array( $saved ) && ! array_filter( $saved ) );
@@ -528,7 +528,7 @@ function prms_homepage_values_match( $expected, $saved ) {
 			return false;
 		}
 		foreach ( $expected as $key => $value ) {
-			if ( ! prms_homepage_values_match( $value, $saved[ $key ] ?? null ) ) {
+			if ( ! prms_builder_values_match( $value, $saved[ $key ] ?? null ) ) {
 				return false;
 			}
 		}

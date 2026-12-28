@@ -28,6 +28,17 @@ The workflow lints PHP before opening SSH, then checks the remote WordPress inst
 
 ## Initial site setup
 
+### About page
+
+The existing About page uses the shared Page Builder. To populate an empty About page once, run these commands from the WordPress root after deploying the theme with ACF Pro active:
+
+```bash
+wp prms seed-about --dry-run
+wp prms seed-about --apply
+```
+
+The preset uses the ten sections from Figma frame `197:4`. It imports the four original photographs as editable Media Library fields and refuses to overwrite existing About page content or Page Builder rows. Work With Us and Hire Talent point to Contact, and Join Our Network points to Jobseekers. Edit the seeded sections from **Pages → About → PRMS — Page Builder**. About's tablet and mobile styling follows the theme breakpoints. The source frame is desktop-only.
+
 With PRMS active, run these commands from the WordPress installation directory. On multisite, pass the intended site with WP-CLI's `--url=<site-url>` option.
 
 ```sh

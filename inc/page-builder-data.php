@@ -86,6 +86,33 @@ function prms_builder_view_data( $view, $row ) {
 	$header      = compact( 'heading', 'eyebrow', 'description' );
 
 	switch ( $view ) {
+		case 'editorial-split':
+			return $heading ? $header + array(
+				'hero'      => 'hero' === $row['acf_fc_layout'],
+				'left'      => 'left' === ( $row['media_side'] ?? '' ),
+				'highlight' => prms_builder_text( $row['heading_highlight'] ?? null ),
+				'image'     => $image,
+				'callout'   => $row['callout'] ?? array(),
+				'highlights'=> prms_builder_items( $row['highlights'] ?? null ),
+				'primary'   => $primary,
+				'secondary' => $secondary,
+			) : null;
+
+		case 'editorial-cards':
+			$cards = array_filter( prms_builder_items( $row['cards'] ?? null ), static function ( $card ) {
+				return '' !== prms_builder_text( $card['title'] ?? null );
+			} );
+			return $cards ? $header + array( 'cards' => array_values( $cards ), 'variant' => $row['variant'] ) : null;
+
+		case 'editorial-statement':
+			return $heading ? $header + array(
+				'variant'   => $row['variant'],
+				'image'     => absint( $row['background_image'] ?? 0 ),
+				'subtle'    => 'subtle' === ( $row['photo_treatment'] ?? '' ),
+				'primary'   => $primary,
+				'secondary' => $secondary,
+			) : null;
+
 		case 'hero':
 			$video = absint( $row['video'] ?? 0 );
 			if ( ! $heading && ! $eyebrow && ! $description && ! $primary && ! $secondary && ! $image && ! $video && empty( $row['tagline'] ) && empty( $row['asset_key'] ) && empty( $row['video_asset_key'] ) ) {
@@ -174,7 +201,7 @@ function prms_builder_view_data( $view, $row ) {
 
 		case 'recruitment-process':
 			$steps = prms_builder_copy_rows( $row['steps'] ?? null );
-			return $steps ? $header + array( 'steps' => $steps ) : null;
+			return $steps ? $header + array( 'steps' => $steps, 'editorial' => 'editorial' === ( $row['variant'] ?? '' ) ) : null;
 
 		case 'stats':
 			$stats = array();

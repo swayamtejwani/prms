@@ -75,6 +75,13 @@
 										"operator": "==",
 										"value": "home_video"
 									}
+								],
+								[
+									{
+										"field": "field_prms_pb_hero_variant",
+										"value": "split_editorial",
+										"operator": "=="
+									}
 								]
 							]
 						},
@@ -565,7 +572,9 @@
 								"numbered_values": "Numbered Values",
 								"industry_tiles": "Industry Tiles",
 								"guidance_cards": "Guidance Cards",
-								"contact_options": "Contact Options"
+								"contact_options": "Contact Options",
+								"icon_features": "Icon Features",
+								"sector_cards": "Sector Cards"
 							}
 						},
 						{
@@ -671,6 +680,20 @@
 												"operator": "==",
 												"value": "industry_tiles"
 											}
+										],
+										[
+											{
+												"field": "field_prms_pb_feature_grid_variant",
+												"value": "icon_features",
+												"operator": "=="
+											}
+										],
+										[
+											{
+												"field": "field_prms_pb_feature_grid_variant",
+												"value": "sector_cards",
+												"operator": "=="
+											}
 										]
 									],
 									"choices": {
@@ -694,7 +717,28 @@
 										"graduation-cap": "Graduation-Cap",
 										"truck": "Truck",
 										"building": "Building",
-										"coffee": "Coffee"
+										"coffee": "Coffee",
+										"editorial-consulting": "consulting",
+										"editorial-expertise": "expertise",
+										"editorial-technology": "technology",
+										"editorial-flexibility": "flexibility",
+										"editorial-talent": "talent",
+										"editorial-support": "support",
+										"editorial-compliance": "compliance",
+										"editorial-track-record": "track record",
+										"editorial-partnership": "partnership",
+										"editorial-information-technology": "information technology",
+										"editorial-engineering": "engineering",
+										"editorial-banking": "banking",
+										"editorial-biotechnology": "biotechnology",
+										"editorial-fmcg": "fmcg",
+										"editorial-insurance": "insurance",
+										"editorial-pharmaceuticals": "pharmaceuticals",
+										"editorial-retail": "retail",
+										"editorial-telecommunications": "telecommunications",
+										"editorial-infrastructure": "infrastructure",
+										"editorial-automotive": "automotive",
+										"editorial-bpo": "bpo"
 									},
 									"allow_null": 1
 								},
@@ -894,6 +938,17 @@
 							"wrapper": {
 								"class": "prms-builder-internal"
 							}
+						},
+						{
+							"key": "field_prms_pb_process_steps_variant",
+							"name": "variant",
+							"label": "Design Variant",
+							"type": "select",
+							"choices": {
+								"default": "Default",
+								"editorial": "Editorial"
+							},
+							"default_value": "default"
 						},
 						{
 							"key": "field_prms_pb_process_steps_eyebrow",
@@ -1448,6 +1503,26 @@
 									"type": "textarea",
 									"required": 1
 								}
+							]
+						},
+						{
+							"key": "field_prms_pb_call_to_action_photo_treatment",
+							"name": "photo_treatment",
+							"label": "Photo Treatment",
+							"type": "select",
+							"choices": {
+								"strong": "Dark Overlay",
+								"subtle": "Subtle Photo on Navy"
+							},
+							"default_value": "strong",
+							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_call_to_action_variant",
+										"operator": "==",
+										"value": "photo_statement"
+									}
+								]
 							]
 						}
 					]
@@ -2010,5 +2085,5 @@
 		]
 	],
 	"active": true,
-	"modified": 1796428800
+	"modified": 1798298668
 }

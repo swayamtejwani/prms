@@ -34,23 +34,39 @@ function prms_homepage_uses_builder( $page_id ) {
  */
 function prms_builder_registry() {
 	return array(
-		'hero'                => array( 'home_video' => array( 'hero', 'hero' ) ),
+		'hero'                => array(
+			'home_video'      => array( 'hero', 'hero' ),
+			'split_editorial' => array( 'editorial-split', 'editorial' ),
+		),
 		'trust_strip'         => array( '' => array( 'trust-strip', 'trust-strip' ) ),
 		'split_content'       => array(
 			'about_home'     => array( 'about', 'about' ),
 			'careers_resume' => array( 'careers-cta', 'careers-cta' ),
+			'editorial'      => array( 'editorial-split', 'editorial' ),
 		),
 		'feature_grid'        => array(
 			'service_modal'      => array( 'services', 'services', 'service-modal' ),
 			'editorial_features' => array( 'why-prms', 'why-prms' ),
 			'industry_tiles'    => array( 'industries', 'industries' ),
+			'icon_features'     => array( 'editorial-cards', 'editorial' ),
+			'numbered_values'   => array( 'editorial-cards', 'editorial' ),
+			'sector_cards'      => array( 'editorial-cards', 'editorial' ),
 		),
 		'audience_panels'      => array( '' => array( 'employer-jobseeker', 'employer-jobseeker' ) ),
-		'process_steps'        => array( '' => array( 'recruitment-process', 'recruitment-process' ) ),
+		'process_steps'        => array(
+			''          => array( 'recruitment-process', 'recruitment-process' ),
+			'default'   => array( 'recruitment-process', 'recruitment-process' ),
+			'editorial' => array( 'recruitment-process', 'recruitment-process', 'editorial' ),
+		),
 		'stats'                => array( '' => array( 'stats', 'stats' ) ),
 		'client_testimonials'  => array( '' => array( 'testimonials', 'testimonials' ) ),
 		'post_collection'     => array( 'latest' => array( 'latest-blogs', 'latest-blogs' ) ),
-		'call_to_action'      => array( 'dark_cards' => array( 'final-cta', 'final-cta' ) ),
+		'call_to_action'      => array(
+			'dark_cards'      => array( 'final-cta', 'final-cta' ),
+			'statement'       => array( 'editorial-statement', 'editorial' ),
+			'photo_statement' => array( 'editorial-statement', 'editorial' ),
+			'simple_dark'     => array( 'editorial-statement', 'editorial' ),
+		),
 		'job_directory'       => array(),
 		'job_preview'         => array(),
 		'faq_explorer'         => array(),
@@ -135,8 +151,8 @@ function prms_render_page_sections( $rows, $page_id, $page_title = '' ) {
 			'video_id'        => $base . '-video',
 			'dialog_id'       => $base . '-dialog',
 			'dialog_title_id' => $base . '-dialog-title',
-			'priority'        => ! $rendered && 'hero' === $view[0] ? 'high' : 'auto',
-			'heading_level'   => ! $has_h1 && 'hero' === $view[0] && ! empty( $row['heading'] ) ? 1 : 2,
+			'priority'        => ! $rendered && 'hero' === $row['acf_fc_layout'] ? 'high' : 'auto',
+			'heading_level'   => ! $has_h1 && 'hero' === $row['acf_fc_layout'] && ! empty( $row['heading'] ) ? 1 : 2,
 		);
 
 		ob_start();
