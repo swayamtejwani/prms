@@ -32,10 +32,11 @@ function prms_register_jobs() {
 				'name'          => __( 'Job Categories', 'prms' ),
 				'singular_name' => __( 'Job Category', 'prms' ),
 			),
-			'public'       => true,
-			'hierarchical' => true,
-			'show_in_rest' => true,
-			'rewrite'      => array( 'slug' => 'job-category', 'with_front' => false ),
+			'public'            => true,
+			'hierarchical'      => true,
+			'show_in_rest'      => true,
+			'show_admin_column' => true,
+			'rewrite'           => array( 'slug' => 'job-category', 'with_front' => false ),
 		)
 	);
 }
