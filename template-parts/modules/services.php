@@ -21,16 +21,18 @@ $prms_icons = array(
 $prms_cards = array();
 foreach ( (array) ( $prms_rows ?? prms_service_defaults() ) as $prms_row ) {
 	$prms_key         = $prms_row['icon'] ?? '';
+	$prms_icon_url    = prms_builder_icon_url( absint( $prms_row['icon_image'] ?? 0 ) );
 	$prms_title       = is_string( $prms_row['title'] ?? null ) ? trim( $prms_row['title'] ) : '';
 	$prms_description = is_string( $prms_row['description'] ?? null ) ? trim( $prms_row['description'] ) : '';
-	if ( ! is_string( $prms_key ) || ! isset( $prms_icons[ $prms_key ] ) || '' === $prms_title || ( ! isset( $args['section_id'] ) && '' === $prms_description ) ) {
+	if ( ( ! $prms_icon_url && ( ! is_string( $prms_key ) || ! isset( $prms_icons[ $prms_key ] ) ) ) || '' === $prms_title || ( ! isset( $args['section_id'] ) && '' === $prms_description ) ) {
 		continue;
 	}
 
 	$prms_popup      = is_string( $prms_row['popup_content'] ?? null ) ? wp_kses_post( $prms_row['popup_content'] ) : '';
 	$prms_popup_text = html_entity_decode( wp_strip_all_tags( $prms_popup ), ENT_QUOTES, 'UTF-8' );
 	$prms_cards[] = array(
-		'icon'        => $prms_icons[ $prms_key ],
+		'icon'        => $prms_icons[ $prms_key ] ?? '',
+		'icon_url'    => $prms_icon_url,
 		'title'       => $prms_title,
 		'description' => $prms_description,
 		'popup'       => preg_match( '/[^\s\p{Z}]/u', $prms_popup_text ) ? $prms_popup : '',

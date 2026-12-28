@@ -266,6 +266,12 @@
 	background: color-mix(in srgb, var(--color-primary) 6%, transparent);
 }
 
+.prms-editorial-cards__icon img {
+	max-inline-size: 20px;
+	max-block-size: 20px;
+	object-fit: contain;
+}
+
 .prms-editorial-cards__copy h3 {
 	color: var(--color-heading);
 	font: 800 1.125rem / 1.25 var(--font-heading);

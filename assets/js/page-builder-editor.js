@@ -5,6 +5,13 @@
 	}
 
 	const key = (name) => `[data-key="field_prms_pb_faq_explorer_${name}"]`;
+	acf.addFilter('wysiwyg_tinymce_settings', (settings, id, field) => {
+		if (field.get('key') === 'field_prms_pb_hero_heading') {
+			settings.style_formats = [{ title: 'Highlight', inline: 'span', classes: 'prms-hero__highlight' }];
+			settings.content_style = `${settings.content_style || ''} .prms-hero__highlight { color: #dc2626; }`;
+		}
+		return settings;
+	});
 	const refresh = () => {
 		document.querySelectorAll('.prms-builder-internal').forEach((field) => { field.hidden = true; });
 		document.querySelectorAll('.layout[data-layout="faq_explorer"]').forEach((layout) => {

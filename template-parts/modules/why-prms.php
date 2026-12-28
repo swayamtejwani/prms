@@ -20,9 +20,10 @@ $prms_features = $args['features'];
 		<?php endif; ?>
 
 		<ul class="prms-why__features" role="list">
-			<?php foreach ( $prms_features as list( $prms_icon, $prms_title, $prms_description ) ) : ?>
+			<?php foreach ( $prms_features as $prms_feature ) : ?>
+				<?php list( $prms_icon, $prms_title, $prms_description ) = $prms_feature; ?>
 				<li class="prms-why__feature">
-					<?php if ( $prms_icon ) : ?><img src="<?php echo esc_url( get_theme_file_uri( 'assets/icons/why-prms-' . $prms_icon . '.svg' ) ); ?>" width="52" height="20" alt=""><?php endif; ?>
+					<?php if ( ! empty( $prms_feature[3] ) || $prms_icon ) : ?><img src="<?php echo esc_url( ( $prms_feature[3] ?? false ) ?: get_theme_file_uri( 'assets/icons/why-prms-' . $prms_icon . '.svg' ) ); ?>" width="52" height="20" alt=""><?php endif; ?>
 					<div class="prms-why__copy">
 						<h3 class="prms-why__title"><?php echo esc_html( $prms_title ); ?></h3>
 						<p class="prms-why__description"><?php echo esc_html( $prms_description ); ?></p>

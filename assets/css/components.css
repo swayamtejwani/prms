@@ -18,6 +18,24 @@
 	text-decoration: none;
 	overflow-wrap: anywhere;
 	cursor: pointer;
+	transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.prms-btn:not(.prms-btn--text):hover:not(:disabled, [aria-disabled="true"]) {
+		transform: translateY(-2px);
+		box-shadow: 0 6px 16px rgb(2 2 25 / 12%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.prms-btn {
+		transition: none;
+	}
+
+	.prms-btn:not(.prms-btn--text):hover:not(:disabled, [aria-disabled="true"]) {
+		transform: none;
+	}
 }
 
 .prms-btn__icon {
@@ -48,6 +66,10 @@
 	--button-border: var(--color-button-outline-border);
 
 	border-width: 1.5px;
+}
+
+.prms-btn--outline:hover:not(:disabled, [aria-disabled="true"]) {
+	--button-background: var(--color-bg-light);
 }
 
 .prms-btn--text {

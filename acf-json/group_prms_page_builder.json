@@ -18,7 +18,8 @@
 							"key": "field_prms_pb_hero_anchor",
 							"name": "anchor",
 							"label": "Anchor",
-							"type": "text"
+							"type": "text",
+							"instructions": "Optional section jump link, for example about-intro creates #about-intro. Leave blank if no link needs to jump here."
 						},
 						{
 							"key": "field_prms_pb_hero_instance_id",
@@ -48,8 +49,12 @@
 							"key": "field_prms_pb_hero_heading",
 							"name": "heading",
 							"label": "Heading",
-							"type": "textarea",
-							"required": 1
+							"type": "wysiwyg",
+							"required": 1,
+							"tabs": "all",
+							"toolbar": "prms_heading",
+							"media_upload": 0,
+							"instructions": "Select words and choose Styles → Highlight to apply the red accent."
 						},
 						{
 							"key": "field_prms_pb_hero_eyebrow",
@@ -83,7 +88,11 @@
 										"operator": "=="
 									}
 								]
-							]
+							],
+							"wrapper": {
+								"class": "prms-builder-internal"
+							},
+							"readonly": 1
 						},
 						{
 							"key": "field_prms_pb_hero_tagline",
@@ -648,6 +657,61 @@
 									"type": "textarea"
 								},
 								{
+									"key": "field_prms_pb_feature_grid_cards_icon_image",
+									"name": "icon_image",
+									"label": "Icon",
+									"type": "image",
+									"return_format": "id",
+									"preview_size": "thumbnail",
+									"library": "all",
+									"mime_types": "svg,png,webp,jpg,jpeg",
+									"conditional_logic": [
+										[
+											{
+												"field": "field_prms_pb_feature_grid_variant",
+												"operator": "==",
+												"value": "service_modal"
+											}
+										],
+										[
+											{
+												"field": "field_prms_pb_feature_grid_variant",
+												"operator": "==",
+												"value": "service_links"
+											}
+										],
+										[
+											{
+												"field": "field_prms_pb_feature_grid_variant",
+												"operator": "==",
+												"value": "editorial_features"
+											}
+										],
+										[
+											{
+												"field": "field_prms_pb_feature_grid_variant",
+												"operator": "==",
+												"value": "industry_tiles"
+											}
+										],
+										[
+											{
+												"field": "field_prms_pb_feature_grid_variant",
+												"value": "icon_features",
+												"operator": "=="
+											}
+										],
+										[
+											{
+												"field": "field_prms_pb_feature_grid_variant",
+												"value": "sector_cards",
+												"operator": "=="
+											}
+										]
+									],
+									"instructions": "Choose or upload an SVG or image. Existing cards keep their original icon until replaced."
+								},
+								{
 									"key": "field_prms_pb_feature_grid_cards_icon",
 									"name": "icon",
 									"label": "Icon",
@@ -740,7 +804,11 @@
 										"editorial-automotive": "automotive",
 										"editorial-bpo": "bpo"
 									},
-									"allow_null": 1
+									"allow_null": 1,
+									"wrapper": {
+										"class": "prms-builder-internal"
+									},
+									"readonly": 1
 								},
 								{
 									"key": "field_prms_pb_feature_grid_cards_image",
@@ -2085,5 +2153,5 @@
 		]
 	],
 	"active": true,
-	"modified": 1798298668
+	"modified": 1798440495
 }

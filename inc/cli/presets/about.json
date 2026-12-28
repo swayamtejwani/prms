@@ -4,8 +4,7 @@
 		"variant": "split_editorial",
 		"anchor": "",
 		"eyebrow": "ABOUT PRMS",
-		"heading": "12+ Years of Connecting Talent with Opportunity",
-		"heading_highlight": "Talent",
+		"heading": "12+ Years of Connecting <span class=\"prms-hero__highlight\">Talent</span> with Opportunity",
 		"description": "PRMS provides placement, staffing and HR consulting solutions that help businesses find, manage and develop the right talent.",
 		"image": "about-hero.png",
 		"primary_cta": {

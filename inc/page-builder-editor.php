@@ -69,7 +69,7 @@ function prms_builder_validate_rows( $valid, $value ) {
 			case 'feature_grid':
 				if ( in_array( $variant, array( 'service_modal', 'industry_tiles' ), true ) ) {
 					foreach ( prms_builder_items( $row[ $prefix . 'cards' ] ?? null ) as $card ) {
-						if ( empty( $card[ $prefix . 'cards_icon' ] ) ) {
+						if ( empty( $card[ $prefix . 'cards_icon_image' ] ) && empty( $card[ $prefix . 'cards_icon' ] ) ) {
 							return __( 'Service modal cards and industry tiles each require an icon.', 'prms' );
 						}
 					}
@@ -125,6 +125,15 @@ function prms_builder_validate_rows( $valid, $value ) {
 	return $valid;
 }
 add_filter( 'acf/validate_value/key=field_prms_page_sections', 'prms_builder_validate_rows', 10, 2 );
+
+/**
+ * Keep the Hero heading toolbar limited to inline formatting.
+ */
+function prms_heading_editor_toolbar( $toolbars ) {
+	$toolbars['PRMS Heading'] = array( 1 => array( 'styleselect', 'bold', 'italic', 'undo', 'redo', 'removeformat' ) );
+	return $toolbars;
+}
+add_filter( 'acf/fields/wysiwyg/toolbars', 'prms_heading_editor_toolbar' );
 
 /**
  * Keep the saved value in the FAQ select until its row options are initialized.

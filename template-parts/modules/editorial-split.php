@@ -18,7 +18,7 @@ $prms_image_attributes = $args['hero'] && 'high' === $args['priority']
 	<div class="prms-container prms-editorial-split__inner">
 		<div class="prms-editorial-split__copy">
 			<?php if ( $args['eyebrow'] ) : ?><p class="prms-editorial__eyebrow"><?php echo esc_html( $args['eyebrow'] ); ?></p><?php endif; ?>
-			<<?php echo esc_attr( $prms_tag ); ?> id="<?php echo esc_attr( $args['heading_id'] ); ?>" class="prms-editorial__heading"><?php echo prms_hero_heading_markup( $args['heading'], $args['highlight'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the shared heading helper. ?></<?php echo esc_attr( $prms_tag ); ?>>
+			<<?php echo esc_attr( $prms_tag ); ?> id="<?php echo esc_attr( $args['heading_id'] ); ?>" class="prms-editorial__heading"><?php echo $args['hero'] ? prms_hero_rich_heading( $args['heading'], $args['highlight'] ) : esc_html( $args['heading'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Restricted inline HTML or escaped title. ?></<?php echo esc_attr( $prms_tag ); ?>>
 			<?php if ( $args['description'] ) : ?>
 				<div class="prms-editorial__description"><?php echo $args['hero'] ? esc_html( $args['description'] ) : wp_kses_post( $args['description'] ); ?></div>
 			<?php endif; ?>

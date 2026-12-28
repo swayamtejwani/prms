@@ -93,7 +93,13 @@ function prms_seed_about( $args, $assoc_args ) {
 	foreach ( $rows as $row ) {
 		foreach ( array( 'image', 'background_image' ) as $name ) {
 			if ( isset( $row[ $name ] ) ) {
-				$row[ $name ] = prms_about_preset_attachment( $page_id, $row[ $name ], $alt_text[ $row[ $name ] ] );
+				$row[ $name ] = prms_import_builder_asset( $page_id, 'assets/images/editorial/' . $row[ $name ], $alt_text[ $row[ $name ] ], 'about-page/' . $row[ $name ] );
+			}
+		}
+		foreach ( $row['cards'] ?? array() as $index => $card ) {
+			$asset = prms_builder_original_icon( $row['variant'], $card['icon'] ?? '' );
+			if ( $asset ) {
+				$row['cards'][ $index ]['icon_image'] = prms_import_builder_asset( $page_id, $asset );
 			}
 		}
 		$row['instance_id'] = wp_generate_uuid4();
@@ -113,10 +119,11 @@ function prms_seed_about( $args, $assoc_args ) {
 }
 
 /**
- * Reuse or import one original About photo as a Media Library attachment.
+ * Reuse or import an original builder asset as a Media Library attachment.
  */
-function prms_about_preset_attachment( $page_id, $filename, $alt ) {
-	$marker = 'about-page/' . $filename;
+function prms_import_builder_asset( $page_id, $asset, $alt = '', $marker = '' ) {
+	$filename = basename( $asset );
+	$marker   = $marker ?: 'builder-icon/' . $asset;
 	$existing = get_posts( array(
 		'post_type'      => 'attachment',
 		'post_status'    => 'inherit',
@@ -141,7 +148,7 @@ function prms_about_preset_attachment( $page_id, $filename, $alt ) {
 
 	$attachment = false;
 	try {
-		if ( copy( get_theme_file_path( 'assets/images/editorial/' . $filename ), $temp ) ) {
+		if ( copy( get_theme_file_path( $asset ), $temp ) ) {
 			$attachment = media_handle_sideload(
 				array( 'name' => $filename, 'tmp_name' => $temp, 'error' => 0, 'size' => filesize( $temp ) ),
 				$page_id,

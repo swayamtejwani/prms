@@ -127,3 +127,24 @@ function prms_hero_heading_markup( $heading, $highlight ) {
 		. '<span class="prms-hero__highlight">' . esc_html( $text ) . '</span>'
 		. esc_html( substr( $heading, $offset + strlen( $text ) ) );
 }
+
+/**
+ * Render inline rich heading markup while keeping older plain-text values styled.
+ */
+function prms_hero_rich_heading( $heading, $legacy_highlight = '' ) {
+	$allowed = array( 'span' => array( 'class' => true ), 'strong' => array(), 'em' => array(), 'br' => array() );
+	$heading = preg_replace( '~</(?:p|div)>\s*(?=<(?:p|div)\b)~i', '<br>', $heading );
+	$markup  = trim( wp_kses( $heading, $allowed ) );
+	if ( $markup === wp_strip_all_tags( $markup ) && '' !== $legacy_highlight ) {
+		return prms_hero_heading_markup( html_entity_decode( $markup, ENT_QUOTES, 'UTF-8' ), $legacy_highlight );
+	}
+	// Limit the editor-provided span class to the highlight style.
+	return preg_replace_callback(
+		'~<span\b[^>]*>~i',
+		static function ( $tag ) {
+			return preg_match( '~\bclass\s*=\s*["\x27]prms-hero__highlight["\x27]~i', $tag[0] )
+				? '<span class="prms-hero__highlight">' : '<span>';
+		},
+		$markup
+	);
+}

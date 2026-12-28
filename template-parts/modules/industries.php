@@ -20,10 +20,11 @@ $prms_industries = $args['industries'];
 		<?php endif; ?>
 
 		<ul class="prms-industries__list" role="list">
-			<?php foreach ( $prms_industries as $prms_industry => list( $prms_label, $prms_icon, $prms_full_row ) ) : ?>
+			<?php foreach ( $prms_industries as $prms_industry ) : ?>
+				<?php list( $prms_label, $prms_icon, $prms_full_row ) = $prms_industry; ?>
 				<li class="prms-industry<?php echo $prms_full_row ? ' prms-industry--full' : ''; ?>">
 					<span class="prms-service-icon">
-						<img src="<?php echo esc_url( get_theme_file_uri( 'assets/icons/' . $prms_icon ) ); ?>" width="20" height="20" alt="">
+						<img src="<?php echo esc_url( ( $prms_industry[3] ?? false ) ?: get_theme_file_uri( 'assets/icons/' . $prms_icon ) ); ?>" width="20" height="20" alt="">
 					</span>
 					<span class="prms-industry__title"><?php echo esc_html( $prms_label ); ?></span>
 				</li>

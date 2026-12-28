@@ -287,15 +287,16 @@ function prms_builder_feature_items( $view, $row, $header ) {
 		$title = prms_builder_text( $item['title'] ?? null );
 		$copy  = prms_builder_text( $item['description'] ?? null );
 		$icon  = prms_builder_text( $item['icon'] ?? null );
+		$url   = prms_builder_icon_url( absint( $item['icon_image'] ?? 0 ) );
 		if ( '' === $title ) {
 			continue;
 		}
 
 		if ( 'why-prms' === $view ) {
 			$allowed    = array( 'experience', 'industry', 'talent', 'recruitment', 'hr', 'partnerships' );
-			$features[] = array( in_array( $icon, $allowed, true ) ? $icon : '', $title, $copy );
-		} elseif ( in_array( $icon, array( 'cpu', 'database', 'heart-pulse', 'factory', 'shopping-cart', 'graduation-cap', 'truck', 'building', 'coffee' ), true ) ) {
-			$features[] = array( $title, 'industry-' . $icon . '.svg', ! empty( $item['full_row'] ) );
+			$features[] = array( in_array( $icon, $allowed, true ) ? $icon : '', $title, $copy, $url );
+		} elseif ( $url || in_array( $icon, array( 'cpu', 'database', 'heart-pulse', 'factory', 'shopping-cart', 'graduation-cap', 'truck', 'building', 'coffee' ), true ) ) {
+			$features[] = array( $title, 'industry-' . $icon . '.svg', ! empty( $item['full_row'] ), $url );
 		}
 	}
 	return $features ? $header + array( ( 'why-prms' === $view ? 'features' : 'industries' ) => $features ) : null;

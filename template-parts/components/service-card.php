@@ -14,7 +14,7 @@ $prms_label = sprintf( __( '%1$s: %2$s', 'prms' ), $args['label'], $args['title'
 <article class="prms-service-card">
 	<div class="prms-service-card__header">
 		<span class="prms-service-icon">
-			<img src="<?php echo esc_url( get_theme_file_uri( $args['icon'] ) ); ?>" width="20" height="20" alt="">
+			<img src="<?php echo esc_url( ( $args['icon_url'] ?? false ) ?: get_theme_file_uri( $args['icon'] ) ); ?>" width="20" height="20" alt="">
 		</span>
 		<span class="prms-service-card__number" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $args['number'] ) ); ?></span>
 	</div>

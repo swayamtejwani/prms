@@ -23,6 +23,7 @@ $prms_list = $prms_numbered ? 'ol' : 'ul';
 			<?php foreach ( $args['cards'] as $prms_index => $prms_card ) : ?>
 				<?php
 				$prms_icon = $prms_card['icon'] ?? '';
+				$prms_url  = prms_builder_icon_url( absint( $prms_card['icon_image'] ?? 0 ) );
 				$prms_file = preg_match( '/^editorial-([a-z-]+)$/D', $prms_icon, $prms_match )
 					? 'assets/images/editorial/' . $prms_match[1] . '.svg'
 					: '';
@@ -30,8 +31,8 @@ $prms_list = $prms_numbered ? 'ol' : 'ul';
 				<li class="prms-editorial-cards__card">
 					<?php if ( $prms_numbered ) : ?>
 						<span aria-hidden="true" class="prms-editorial-cards__number"><?php echo esc_html( sprintf( '%02d', $prms_index + 1 ) ); ?></span>
-					<?php elseif ( $prms_file && is_file( get_theme_file_path( $prms_file ) ) ) : ?>
-						<span class="prms-editorial-cards__icon"><img src="<?php echo esc_url( get_theme_file_uri( $prms_file ) ); ?>" loading="lazy" alt=""></span>
+					<?php elseif ( $prms_url || ( $prms_file && is_file( get_theme_file_path( $prms_file ) ) ) ) : ?>
+						<span class="prms-editorial-cards__icon"><img src="<?php echo esc_url( $prms_url ?: get_theme_file_uri( $prms_file ) ); ?>" loading="lazy" alt=""></span>
 					<?php endif; ?>
 					<div class="prms-editorial-cards__copy">
 						<h3><?php echo esc_html( $prms_card['title'] ); ?></h3>

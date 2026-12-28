@@ -44,6 +44,9 @@ foreach ( array( 'hero_primary_cta' => 'primary', 'hero_secondary_cta' => 'outli
 if ( '' === $prms_heading && ! isset( $args['section_id'] ) ) {
 	$prms_heading = prms_hero_defaults()['hero_heading'];
 }
+$prms_heading_html = isset( $args['section_id'] )
+	? prms_hero_rich_heading( $prms_heading, (string) $prms_hero['hero_heading_highlight'] )
+	: prms_hero_heading_markup( $prms_heading, (string) $prms_hero['hero_heading_highlight'] );
 ?>
 <section class="prms-hero"<?php if ( ! empty( $args['section_id'] ) ) : ?> id="<?php echo esc_attr( $args['section_id'] ); ?>"<?php endif; ?> <?php if ( '' !== $prms_heading ) : ?>aria-labelledby="<?php echo esc_attr( $args['heading_id'] ?? 'prms-home-hero-title' ); ?>"<?php endif; ?>>
 	<div class="prms-container prms-hero__inner">
@@ -53,7 +56,7 @@ if ( '' === $prms_heading && ! isset( $args['section_id'] ) ) {
 					<p class="prms-hero-eyebrow"><?php echo esc_html( $prms_hero['hero_eyebrow'] ); ?></p>
 				<?php endif; ?>
 				<?php if ( '' !== $prms_heading ) : ?>
-					<<?php echo esc_attr( $prms_heading_tag ); ?> id="<?php echo esc_attr( $args['heading_id'] ?? 'prms-home-hero-title' ); ?>" class="prms-hero-heading"><?php echo prms_hero_heading_markup( $prms_heading, (string) $prms_hero['hero_heading_highlight'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped text and fixed markup. ?></<?php echo esc_attr( $prms_heading_tag ); ?>>
+					<<?php echo esc_attr( $prms_heading_tag ); ?> id="<?php echo esc_attr( $args['heading_id'] ?? 'prms-home-hero-title' ); ?>" class="prms-hero-heading"><?php echo $prms_heading_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Restricted inline HTML. ?></<?php echo esc_attr( $prms_heading_tag ); ?>>
 				<?php endif; ?>
 				<?php if ( $prms_hero['hero_description'] ) : ?>
 					<p class="prms-hero-description"><?php echo esc_html( $prms_hero['hero_description'] ); ?></p>

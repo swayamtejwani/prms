@@ -39,6 +39,10 @@ wp prms seed-about --apply
 
 The preset uses the ten sections from Figma frame `197:4`. It imports the four original photographs as editable Media Library fields and refuses to overwrite existing About page content or Page Builder rows. Work With Us and Hire Talent point to Contact, and Join Our Network points to Jobseekers. Edit the seeded sections from **Pages → About → PRMS — Page Builder**. About's tablet and mobile styling follows the theme breakpoints. The source frame is desktop-only.
 
+For Home and About pages seeded before rich Hero headings and uploadable feature icons were introduced, run `wp prms update-builder-fields --dry-run` followed by `wp prms update-builder-fields --apply` after deploying the updated theme. The command adds inline highlight markup and assigns Media Library copies of the original icons without replacing existing icon uploads. It leaves the legacy homepage fields available for rollback.
+
+In a Hero heading, select the words and choose **Styles → Highlight** in the Visual editor, or use `<span class="prms-hero__highlight">…</span>` in the Text editor. Leave **Anchor** empty unless the section needs a link such as `#about-intro`.
+
 With PRMS active, run these commands from the WordPress installation directory. On multisite, pass the intended site with WP-CLI's `--url=<site-url>` option.
 
 ```sh
