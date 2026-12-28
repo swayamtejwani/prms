@@ -30,6 +30,11 @@ $prms_copyright  = str_replace( '{year}', wp_date( 'Y' ), $prms_footer['footer_c
 $prms_credit     = (array) $prms_footer['footer_developer_credit'];
 $prms_credit_url = esc_url( $prms_credit['url'] ?? '' );
 $prms_credit_text = trim( $prms_credit['title'] ?? '' ) ?: __( 'Designed & Developed by Swayam Tejwani', 'prms' );
+$prms_credit_prefix = __( 'Designed & Developed by', 'prms' ) . ' ';
+$prms_credit_name   = $prms_credit_text;
+if ( 0 === strpos( $prms_credit_text, $prms_credit_prefix ) ) {
+	$prms_credit_name = substr( $prms_credit_text, strlen( $prms_credit_prefix ) );
+}
 $prms_email       = is_email( $prms_footer['footer_email'] );
 ?>
 <footer class="prms-footer">
@@ -96,6 +101,9 @@ $prms_email       = is_email( $prms_footer['footer_email'] );
 				<span><?php echo esc_html( $prms_copyright ); ?></span>
 				<?php if ( $prms_credit_url ) : ?>
 					<?php $prms_target = $prms_credit['target'] ?? ''; ?>
+					<?php if ( $prms_credit_name !== $prms_credit_text ) : ?>
+						<span><?php echo esc_html( $prms_credit_prefix ); ?></span>
+					<?php endif; ?>
 					<a href="<?php echo esc_url( $prms_credit_url ); ?>"
 						<?php if ( $prms_target ) : ?>
 							target="<?php echo esc_attr( $prms_target ); ?>"
@@ -103,7 +111,7 @@ $prms_email       = is_email( $prms_footer['footer_email'] );
 						<?php if ( '_blank' === strtolower( $prms_target ) ) : ?>
 							rel="noopener noreferrer"
 						<?php endif; ?>
-					><?php echo esc_html( $prms_credit_text ); ?></a>
+					><?php echo esc_html( $prms_credit_name ); ?></a>
 				<?php else : ?>
 					<span><?php echo esc_html( $prms_credit_text ); ?></span>
 				<?php endif; ?>
