@@ -1,0 +1,58 @@
+{
+	"key": "group_prms_jobs",
+	"title": "PRMS — Job Details",
+	"fields": [
+		{
+			"key": "field_prms_job_id",
+			"name": "job_id",
+			"label": "Job ID",
+			"type": "text"
+		},
+		{
+			"key": "field_prms_job_location",
+			"name": "job_location",
+			"label": "Location",
+			"type": "text"
+		},
+		{
+			"key": "field_prms_job_type",
+			"name": "job_type",
+			"label": "Job Type",
+			"type": "text"
+		},
+		{
+			"key": "field_prms_job_date",
+			"name": "job_date",
+			"label": "Job Date",
+			"type": "date_picker",
+			"display_format": "d M Y",
+			"return_format": "Y-m-d",
+			"first_day": 1
+		},
+		{
+			"key": "field_prms_job_requirements",
+			"name": "job_requirements",
+			"label": "Requirements",
+			"type": "wysiwyg",
+			"tabs": "all",
+			"toolbar": "basic",
+			"media_upload": 0
+		},
+		{
+			"key": "field_prms_job_company",
+			"name": "job_company",
+			"label": "Company",
+			"type": "text"
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "post_type",
+				"operator": "==",
+				"value": "jobs"
+			}
+		]
+	],
+	"active": true
+}
