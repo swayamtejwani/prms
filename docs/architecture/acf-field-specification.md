@@ -67,7 +67,7 @@ Phase 1 implements this schema as one Local JSON group, `group_prms_page_builder
 ## 11. Job Directory · `job_directory`
 
 - The `openings` variant supports an optional category browser with an editable eyebrow and heading. **Job Category Filter** `industries` selects IDs from `prms_job_category` without changing relationships. **Page Size** `page_size` controls the initial result count, seeded at six. **View All Button Label** `more_label` labels the link that loads the rest of the matching jobs in place.
-- The search hero submits a public keyword and optional location to its configured Search Destination page. The directory searches the job title, description, excerpt, and public job fields. Both card actions use the job's canonical permalink. Category pills use their taxonomy permalinks. The `similar` variant is reserved for the future single-job page.
+- The search hero submits a public keyword to its configured Search Destination page. The directory searches the job title, description, excerpt, and public job fields. Both card actions use the job's canonical permalink. Category links filter the same directory in place and preserve a submitted keyword. Without JavaScript they navigate to the same page with the filter in the URL. The `similar` variant is reserved for the future single-job page.
 
 ## 12. Job Preview · `job_preview`
 

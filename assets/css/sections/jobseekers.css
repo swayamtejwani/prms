@@ -36,11 +36,7 @@
 	padding-inline: var(--space-12);
 }
 
-.prms-job-search__field--location {
-	flex: 1 1 135px;
-}
-
-.prms-job-search__field :is(input, select) {
+.prms-job-search__field input {
 	appearance: none;
 	min-inline-size: 0;
 	inline-size: 100%;
@@ -58,10 +54,6 @@
 .prms-job-search__field img,
 .prms-job-card__location img {
 	flex: 0 0 auto;
-}
-
-.prms-job-search__field--location img:last-child {
-	pointer-events: none;
 }
 
 .prms-job-categories {
@@ -104,7 +96,7 @@
 	overflow-wrap: anywhere;
 }
 
-.prms-job-categories__list a:hover {
+.prms-job-categories__list a:is(:hover, [aria-current="true"]) {
 	background: var(--color-primary);
 	border-color: var(--color-primary);
 	color: var(--color-white);

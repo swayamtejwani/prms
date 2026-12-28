@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 function prms_job_search_input() {
 	$input = array();
-	foreach ( array( 'job_keyword', 'job_location' ) as $name ) {
+	foreach ( array( 'job_keyword', 'job_category' ) as $name ) {
 		$value = $_GET[ $name ] ?? ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public search, no writes.
 		$input[ $name ] = is_string( $value ) ? sanitize_text_field( wp_html_excerpt( wp_unslash( $value ), 120 ) ) : '';
 	}
@@ -32,28 +32,11 @@ function prms_public_job_posts() {
 	return $posts;
 }
 
-function prms_job_search_locations() {
-	$locations = array();
-	foreach ( prms_public_job_posts() as $post ) {
-		$location = trim( get_post_meta( $post->ID, 'job_location', true ) );
-		if ( '' !== $location ) {
-			$locations[] = $location;
-		}
-	}
-	$locations = array_unique( $locations );
-	natcasesort( $locations );
-	return $locations;
-}
-
 function prms_job_directory_posts( $input, $terms ) {
 	$keywords = preg_split( '/\s+/u', remove_accents( $input['job_keyword'] ), -1, PREG_SPLIT_NO_EMPTY );
 	$results  = array();
 
 	foreach ( prms_public_job_posts() as $post ) {
-		$location = trim( get_post_meta( $post->ID, 'job_location', true ) );
-		if ( '' !== $input['job_location'] && 0 !== strcasecmp( $location, $input['job_location'] ) ) {
-			continue;
-		}
 		if ( $terms && ! has_term( $terms, 'prms_job_category', $post ) ) {
 			continue;
 		}

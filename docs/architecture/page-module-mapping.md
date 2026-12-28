@@ -60,8 +60,8 @@ The [inventory](figma-section-inventory.md) records the observed source frames. 
 | Node | Region | Proposed owner |
 | --- | --- | --- |
 | `2036:3` | header | Shell |
-| `2036:28` | hero | `hero / job_search`, with published-job locations and keyword search |
-| `2036:57` | job-categories | `job_directory / openings`, with taxonomy archive links |
+| `2036:28` | hero | `hero / job_search`, with keyword search |
+| `2036:57` | job-categories | `job_directory / openings`, with in-place category filtering and an All Categories reset |
 | `2036:90` | job-results | Same directory row, scoped View All interaction and native job permalinks |
 | `2036:205` | job-detail-panel | Omitted per the approved Jobseekers scope |
 | `2036:269` | why-prms | `feature_grid / job_benefits` |
