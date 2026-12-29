@@ -100,11 +100,11 @@ The [inventory](figma-section-inventory.md) records the observed source frames. 
 | Node | Region | Proposed owner |
 | --- | --- | --- |
 | `2038:1006` | header | Shell |
-| `2038:1029` | reading-progress-track | Article template |
+| `2038:1029` | reading-progress-track | No visible track in the retrieved desktop frame |
 | `2038:1031` | back-link-container | Article template |
 | `2038:1036` | article-hero | Article template |
 | `2038:1044` | article-body-layout | Article template |
-| `2038:1080` | author-container | Article template |
+| `2038:1080` | author-container | Omitted per the approved Blog Details scope |
 | `2038:1087` | related-articles-section | post_collection partial |
 | `2038:1123` | career-cta-section | call_to_action partial |
 | `2038:1129` | footer | Shell |
@@ -140,7 +140,7 @@ The [inventory](figma-section-inventory.md) records the observed source frames. 
 - **Home** retains `front-page.php` as the route entry point. The Flex list preserves all 13 positions, including the published-post-dependent Insights slot. Read and render sections independently so zero Insights results do not suppress Final CTA or the footer.
 - **About, Digital Marketing, Jobseekers, FAQ and Contact** use the normal Page context and a shared Flexible Content renderer. Preserve ordinary editor content for pages with no builder configured. Existing Jobseekers links and the existing `digitalmarketing` slug stay valid.
 - **Blog Listing** uses `home.php` for the configured WordPress posts page. Its banner is a static PHP template. The newest published post becomes the featured article for the selected category. The main query excludes that post and supplies nine articles per page for the shared homepage card component. Category links and Load More work in place, with same-page links as a fallback. Newsletter signup lives in `newsletter/` and records addresses privately under **Posts → Newsletter**.
-- **Blog Details** uses native `single-post.php` and reusable partials for progress, back link, article header/meta, content/TOC, author, related posts and career CTA. Render `the_content` and native attachments. Page Builder rows belong to Pages. Article CTAs may share the CTA renderer with site-approved configuration later.
+- **Blog Details** uses native `single-post.php`, the native post body and attachments, and a heading-based table of contents. The article shows the publish date, reading time, and a modified date when it differs from the publish date. It includes share controls, related cards, and the careers CTA. Author details, views, comments, and likes are omitted from the article page.
 - **Job Details** uses a future `single-jobs.php` template. The breadcrumb and header/body derive from the job record. The application form uses trusted server-side job context. Similar jobs and resume CTA reuse the module renderers without creating synthetic WordPress Pages for individual jobs.
 - **Jobseekers search** can submit a validated GET query to the directory instance. Keep category and result regions in one module so selected filters and pagination share query state. The expanded preview is separate and uses the same job data source. Multiple directories on one page need independent query state and only one canonical default result target.
 - The two photo-backed statements are mapped from targeted screenshots. Confirm original background assets, crop, overlay and responsive behavior before implementation.

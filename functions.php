@@ -9,6 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/inc/theme-setup.php';
 require_once __DIR__ . '/inc/blog-listing.php';
+require_once __DIR__ . '/inc/blog-article.php';
 require_once __DIR__ . '/newsletter/newsletter.php';
 require_once __DIR__ . '/inc/blog-listing.php';
 require_once __DIR__ . '/newsletter/newsletter.php';

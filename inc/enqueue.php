@@ -37,7 +37,7 @@ function prms_enqueue_assets() {
 
 	$legacy  = is_front_page();
 	$modules = array();
-	if ( is_home() ) {
+	if ( is_home() || is_singular( 'post' ) ) {
 		$modules += array( 'editorial' => true, 'latest-blogs' => true, 'blog-card' => true );
 	}
 	if ( is_singular( 'jobs' ) ) {
@@ -75,6 +75,12 @@ function prms_enqueue_assets() {
 		$script = 'assets/js/blog-listing.js';
 		wp_enqueue_style( 'prms-blog-listing', get_theme_file_uri( $style ), array( 'prms-editorial', 'prms-latest-blogs' ), prms_asset_version( $style ) );
 		wp_enqueue_script( 'prms-blog-listing', get_theme_file_uri( $script ), array(), prms_asset_version( $script ), true );
+	}
+	if ( is_singular( 'post' ) ) {
+		$style  = 'assets/css/sections/blog-article.css';
+		$script = 'assets/js/blog-article.js';
+		wp_enqueue_style( 'prms-blog-article', get_theme_file_uri( $style ), array( 'prms-editorial', 'prms-latest-blogs' ), prms_asset_version( $style ) );
+		wp_enqueue_script( 'prms-blog-article', get_theme_file_uri( $script ), array(), prms_asset_version( $script ), true );
 	}
 	if ( isset( $modules['jobseekers'] ) ) {
 		$asset = 'assets/css/sections/jobseekers.css';
