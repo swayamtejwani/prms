@@ -98,7 +98,7 @@ function prms_job_submissions_confirm_bulk( $entries ) {
 		<h1><?php esc_html_e( 'Confirm bulk deletion', 'prms' ); ?></h1>
 		<section class="prms-submissions__card prms-submissions__danger">
 			<?php if ( $entries ) : ?>
-				<p><?php esc_html_e( 'These applications and their résumés will be permanently deleted.', 'prms' ); ?></p>
+				<p><?php esc_html_e( 'These applications and their resumes will be permanently deleted.', 'prms' ); ?></p>
 				<ul>
 					<?php foreach ( $entries as $entry ) : ?>
 						<li><?php echo esc_html( $entry->post_title . ' — ' . get_post_meta( $entry->ID, '_prms_job_title', true ) ); ?></li>
@@ -193,7 +193,7 @@ function prms_job_submissions_screen() {
 	<div class="wrap prms-submissions">
 		<h1><?php esc_html_e( 'Job Submissions', 'prms' ); ?></h1>
 		<?php if ( $deleted ) : ?>
-			<div class="notice notice-success"><p><?php printf( esc_html( _n( '%s application and its résumé deleted.', '%s applications and their résumés deleted.', $deleted, 'prms' ) ), esc_html( number_format_i18n( $deleted ) ) ); ?></p></div>
+			<div class="notice notice-success"><p><?php printf( esc_html( _n( '%s application and its resume deleted.', '%s applications and their resumes deleted.', $deleted, 'prms' ) ), esc_html( number_format_i18n( $deleted ) ) ); ?></p></div>
 		<?php endif; ?>
 		<?php if ( $failed ) : ?><div class="notice notice-warning"><p><?php esc_html_e( 'Some selected applications were unavailable or could not be deleted.', 'prms' ); ?></p></div><?php endif; ?>
 		<form class="prms-submissions__filters" method="get" action="<?php echo esc_url( admin_url( 'edit.php' ) ); ?>">
@@ -297,12 +297,12 @@ function prms_job_submission_detail( $entry ) {
 		<p><?php echo wp_kses( nl2br( esc_html( get_post_meta( $id, '_prms_cover', true ) ?: __( 'None provided.', 'prms' ) ) ), array( 'br' => array() ) ); ?></p>
 		</section>
 		<section class="prms-submissions__card">
-			<h2><?php esc_html_e( 'Résumé', 'prms' ); ?></h2>
-			<p class="prms-submissions__file"><a class="button button-primary" href="<?php echo esc_url( prms_application_action_url( $id, 'download' ) ); ?>"><?php esc_html_e( 'Download résumé', 'prms' ); ?></a> <span><?php echo esc_html( get_post_meta( $id, '_prms_resume_name', true ) ); ?></span></p>
+			<h2><?php esc_html_e( 'Resume', 'prms' ); ?></h2>
+			<p class="prms-submissions__file"><a class="button button-primary" href="<?php echo esc_url( prms_application_action_url( $id, 'download' ) ); ?>"><?php esc_html_e( 'Download resume', 'prms' ); ?></a> <span><?php echo esc_html( get_post_meta( $id, '_prms_resume_name', true ) ); ?></span></p>
 		</section>
 		<?php if ( '1' === prms_application_admin_input( 'confirm_delete' ) ) : ?>
 			<form class="prms-submissions__card prms-submissions__danger" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-				<p><?php esc_html_e( 'Permanently delete this application and its résumé?', 'prms' ); ?></p>
+				<p><?php esc_html_e( 'Permanently delete this application and its resume?', 'prms' ); ?></p>
 				<input type="hidden" name="action" value="prms_application_delete">
 				<input type="hidden" name="application" value="<?php echo esc_attr( $id ); ?>">
 				<?php wp_nonce_field( 'prms_application_delete_' . $id ); ?>
@@ -324,7 +324,7 @@ function prms_application_download() {
 	$file = get_option( 'prms_job_resume_' . $id );
 	$data = is_array( $file ) ? base64_decode( $file['data'], true ) : false;
 	if ( ! $data ) {
-		wp_die( esc_html__( 'Résumé unavailable.', 'prms' ), '', array( 'response' => 404 ) );
+		wp_die( esc_html__( 'Resume unavailable.', 'prms' ), '', array( 'response' => 404 ) );
 	}
 	$name = sanitize_file_name( $file['name'] ) ?: 'resume';
 	nocache_headers();
