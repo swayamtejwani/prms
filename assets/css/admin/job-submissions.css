@@ -1,0 +1,118 @@
+.prms-submissions { max-width: 1240px; }
+.prms-submissions--detail { max-width: 960px; }
+.prms-submissions h1 { margin-block-end: 16px; }
+
+.prms-submissions__filters,
+.prms-submissions__card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	padding: 20px;
+	margin-block: 16px;
+}
+
+.prms-submissions__filters,
+.prms-submissions__bulk,
+.prms-submissions__file {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.prms-submissions__filters { align-items: flex-end; }
+.prms-submissions__bulk { margin-block: 16px 10px; }
+
+.prms-submissions__filters label {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	font-weight: 600;
+	min-width: 0;
+}
+
+.prms-submissions__filters :is(input, select) {
+	min-height: 32px;
+	max-width: 100%;
+	font-weight: 400;
+}
+
+.prms-submissions__filters input[type="search"] { width: 245px; }
+
+.prms-submissions__table {
+	overflow-x: auto;
+	margin-block: 10px 16px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+}
+
+.prms-submissions__table table {
+	min-width: 720px;
+	border: 0;
+}
+
+.prms-submissions__table :is(th, td) {
+	padding-block: 12px;
+	overflow-wrap: anywhere;
+	vertical-align: middle;
+}
+
+.prms-submissions__table .prms-submissions__checkbox {
+	width: 32px;
+	text-align: center;
+}
+
+.prms-submissions__checkbox input { margin: 0; }
+.prms-submissions__table th[aria-sort] a {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.prms-submissions__card > :first-child { margin-block-start: 0; }
+.prms-submissions__card > :last-child { margin-block-end: 0; }
+.prms-submissions__card h2 { font-size: 17px; }
+
+.prms-submissions__details {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 24px;
+	margin: 0;
+}
+
+.prms-submissions__details > div {
+	flex: 0 0 calc((100% - 24px) / 2);
+	min-width: 0;
+	border-top: 1px solid #f0f0f1;
+	padding: 12px 0;
+	overflow-wrap: anywhere;
+}
+
+.prms-submissions__details dt { font-weight: 600; }
+.prms-submissions__details dd { margin: 4px 0 0; }
+
+.prms-submissions__file span {
+	min-width: 0;
+	overflow-wrap: anywhere;
+	color: #50575e;
+}
+
+.prms-submissions__danger { border-color: #d63638; }
+.prms-submissions__danger ul {
+	list-style: disc;
+	padding-inline-start: 22px;
+}
+
+.prms-submissions .prms-submissions__delete {
+	color: #b32d2e;
+	border-color: #b32d2e;
+}
+
+@media (max-width: 782px) {
+	.prms-submissions__details > div,
+	.prms-submissions__filters label {
+		flex-basis: 100%;
+	}
+
+	.prms-submissions__filters input[type="search"] { width: 100%; }
+}
