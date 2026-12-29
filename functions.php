@@ -13,6 +13,10 @@ require_once __DIR__ . '/inc/svg-icons.php';
 require_once __DIR__ . '/inc/svg-icons.php';
 require_once __DIR__ . '/inc/acf.php';
 require_once __DIR__ . '/inc/jobs.php';
+require_once __DIR__ . '/inc/job-applications.php';
+if ( is_admin() ) {
+	require_once __DIR__ . '/inc/job-applications-admin.php';
+}
 require_once __DIR__ . '/inc/job-directory.php';
 require_once __DIR__ . '/inc/job-directory.php';
 require_once __DIR__ . '/inc/jobs.php';

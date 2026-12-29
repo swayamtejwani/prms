@@ -37,6 +37,10 @@ function prms_enqueue_assets() {
 
 	$legacy  = is_front_page();
 	$modules = array();
+	if ( is_singular( 'jobs' ) ) {
+		$modules['editorial'] = true;
+		$modules['jobseekers'] = true;
+	}
 	if ( ! $legacy && is_page() ) {
 		foreach ( prms_builder_rows( get_queried_object_id() ) as $row ) {
 			$view = prms_builder_view( $row );
@@ -70,6 +74,12 @@ function prms_enqueue_assets() {
 	if ( isset( $modules['job-directory'] ) ) {
 		$asset = 'assets/js/job-directory.js';
 		wp_enqueue_script( 'prms-job-directory', get_theme_file_uri( $asset ), array(), prms_asset_version( $asset ), true );
+	}
+	if ( is_singular( 'jobs' ) ) {
+		$style = 'assets/css/sections/job-detail.css';
+		$script = 'assets/js/job-application.js';
+		wp_enqueue_style( 'prms-job-detail', get_theme_file_uri( $style ), array( 'prms-jobseekers' ), prms_asset_version( $style ) );
+		wp_enqueue_script( 'prms-job-application', get_theme_file_uri( $script ), array(), prms_asset_version( $script ), true );
 	}
 
 	$script = 'assets/js/main.js';

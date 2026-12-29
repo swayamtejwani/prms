@@ -1,0 +1,269 @@
+.prms-job-detail__breadcrumb {
+	background: var(--color-bg-light);
+	border-block-end: 1px solid var(--color-border);
+	padding-block: var(--space-16);
+}
+
+.prms-job-detail__breadcrumb ol,
+.prms-job-detail__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-8);
+	list-style: none;
+	margin-block: 0;
+}
+
+.prms-job-detail__breadcrumb li + li::before {
+	content: "/";
+	margin-inline-end: var(--space-8);
+	color: var(--color-text);
+}
+
+.prms-job-detail__breadcrumb a {
+	color: var(--color-text);
+}
+
+.prms-job-detail__breadcrumb [aria-current] {
+	color: var(--color-primary);
+	font-weight: 600;
+}
+
+.prms-job-detail__header {
+	padding-block: var(--space-48);
+	border-block-end: 1px solid var(--color-border);
+}
+
+.prms-job-detail__header-inner,
+.prms-job-detail__body,
+.prms-job-detail__contact > .prms-container {
+	display: flex;
+	gap: var(--space-48);
+}
+
+.prms-job-detail__header-inner,
+.prms-job-detail__contact > .prms-container {
+	align-items: center;
+	justify-content: space-between;
+}
+
+.prms-job-detail__header h1 {
+	margin: 0 0 var(--space-8);
+	color: var(--color-heading);
+	font: 800 clamp(2rem, 3.5vw, 2.5rem) / 1.2 var(--font-heading);
+}
+
+.prms-job-detail__header .prms-btn {
+	flex: 0 0 auto;
+}
+
+.prms-job-detail__meta {
+	padding: 0;
+	margin-block-start: var(--space-16);
+}
+
+.prms-job-detail__meta li {
+	padding: var(--space-4) var(--space-8);
+	border-radius: var(--radius-4);
+	background: var(--color-bg-light);
+	font-size: 0.875rem;
+}
+
+.prms-job-detail__body {
+	align-items: flex-start;
+	padding-block: 60px var(--space-80);
+}
+
+.prms-job-detail__copy {
+	flex: 1;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+	line-height: 1.7;
+}
+
+.prms-job-detail__copy :is(h2,h3,h4) {
+	margin-block: var(--space-32) var(--space-16);
+	border-block-end: 1px solid var(--color-border);
+	padding-block-end: var(--space-12);
+	color: var(--color-heading);
+	line-height: 1.3;
+}
+
+.prms-job-detail__copy h2:first-child {
+	margin-block-start: 0;
+}
+
+.prms-job-detail__copy li::marker {
+	color: var(--color-primary);
+}
+
+.prms-job-application {
+	--prms-job-submit: #4338ca;
+	--prms-job-submit-hover: #3730a3;
+	flex: 0 0 min(36%, 400px);
+	min-inline-size: 0;
+	padding: var(--space-32);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-8);
+	box-shadow: 0 8px 24px color-mix(in srgb, var(--color-secondary) 8%, transparent);
+	scroll-margin-block-start: var(--space-96);
+}
+
+.prms-job-application h2 {
+	font-size: 1.375rem;
+	margin: 0 0 var(--space-8);
+}
+
+.prms-job-application > p {
+	font-size: 0.875rem;
+}
+
+.prms-job-application__fields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-16) var(--space-12);
+	margin-block: var(--space-20);
+}
+
+.prms-job-application__fields label {
+	display: block;
+	flex: 1 1 calc((100% - var(--space-12)) / 2);
+	min-inline-size: 0;
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.prms-job-application__fields label.prms-job-application__wide {
+	flex-basis: 100%;
+}
+
+.prms-job-application :is(input:not([type="checkbox"]), textarea) {
+	display: block;
+	inline-size: 100%;
+	min-inline-size: 0;
+	margin-block-start: var(--space-4);
+	padding: var(--space-8);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-4);
+	background: var(--color-white);
+	color: var(--color-heading);
+	font: 400 0.875rem / 1.5 var(--font-body);
+}
+
+.prms-job-application textarea {
+	resize: vertical;
+}
+
+.prms-job-application__fields small {
+	display: block;
+	font-weight: 400;
+}
+
+.prms-job-application__consent {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--space-8);
+	font-size: 0.875rem;
+	margin-block-end: var(--space-20);
+}
+
+.prms-job-application button {
+	inline-size: 100%;
+	background-color: var(--prms-job-submit);
+	border-color: var(--prms-job-submit);
+}
+
+.prms-job-application button:hover:not(:disabled) {
+	background-color: var(--prms-job-submit-hover);
+	border-color: var(--prms-job-submit-hover);
+}
+
+.prms-job-application__status:empty {
+	margin: 0;
+}
+
+.prms-job-application__status[data-state] {
+	padding: var(--space-12);
+	border-radius: var(--radius-4);
+	background: var(--color-gray-100);
+	color: var(--color-heading);
+}
+
+.prms-job-application__status[data-state="error"] {
+	color: var(--color-red-700);
+	background: var(--color-error-bg);
+}
+
+.prms-job-detail__related {
+	padding-block: var(--space-80) 100px;
+	background: var(--color-bg-light);
+}
+
+.prms-job-detail__related h2,
+.prms-job-detail__contact h2 {
+	margin-block-start: var(--space-12);
+}
+
+.prms-job-detail__related .prms-job-card {
+	flex-basis: calc((100% - 2 * var(--space-24)) / 3);
+	background: var(--color-white);
+}
+
+.prms-job-detail__contact {
+	padding-block: var(--space-80);
+	background: var(--color-secondary);
+	color: var(--color-white);
+}
+
+.prms-job-detail__contact h2 {
+	color: inherit;
+}
+
+.prms-job-detail__contact .prms-container {
+	gap: var(--space-80);
+}
+
+.prms-job-detail__contact img {
+	inline-size: min(42%, 500px);
+	block-size: auto;
+	aspect-ratio: 25 / 16;
+	object-fit: cover;
+	border-radius: 6px;
+}
+
+@media (max-width: 1024px) {
+	.prms-job-detail__body {
+		gap: var(--space-32);
+	}
+	.prms-job-application {
+		flex-basis: min(43%, 400px);
+		padding: var(--space-24);
+	}
+	.prms-job-detail__related .prms-job-card {
+		flex-basis: calc((100% - var(--space-24)) / 2);
+	}
+}
+
+@media (max-width: 767px) {
+	.prms-job-detail__header-inner,
+	.prms-job-detail__body,
+	.prms-job-detail__contact > .prms-container {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--space-24);
+	}
+	.prms-job-detail__body {
+		padding-block: var(--space-40);
+	}
+	.prms-job-application,
+	.prms-job-detail__contact img {
+		inline-size: 100%;
+	}
+	.prms-job-detail__related .prms-job-card,
+	.prms-job-application__fields label {
+		flex-basis: 100%;
+	}
+	.prms-job-detail__related,
+	.prms-job-detail__contact {
+		padding-block: var(--space-48);
+	}
+}
