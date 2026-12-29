@@ -78,6 +78,14 @@ function prms_enqueue_assets() {
 		$asset = 'assets/js/faq-explorer.js';
 		wp_enqueue_script( 'prms-faq-explorer', get_theme_file_uri( $asset ), array(), prms_asset_version( $asset ), true );
 	}
+	if ( isset( $modules['contact'] ) ) {
+		$asset = 'assets/css/sections/contact.css';
+		wp_enqueue_style( 'prms-contact', get_theme_file_uri( $asset ), array( 'prms-editorial' ), prms_asset_version( $asset ) );
+	}
+	if ( isset( $modules['contact-form'] ) ) {
+		$asset = 'assets/js/contact-form.js';
+		wp_enqueue_script( 'prms-contact-form', get_theme_file_uri( $asset ), array(), prms_asset_version( $asset ), true );
+	}
 	if ( is_home() ) {
 		$style  = 'assets/css/sections/blog-listing.css';
 		$script = 'assets/js/blog-listing.js';

@@ -131,7 +131,33 @@ function prms_builder_view_data( $view, $row ) {
 				'primary'   => $primary,
 				'secondary' => $secondary,
 				'search_page' => absint( $row['search_destination'] ?? 0 ),
+			) + ( 'contact_split' === $row['variant'] ? array( 'tagline' => prms_builder_text( $row['tagline'] ?? null ) ) : array() ) : null;
+
+		case 'contact-options':
+			$cards = array_filter( prms_builder_items( $row['cards'] ?? null ), static function ( $card ) {
+				return '' !== prms_builder_text( $card['title'] ?? null );
+			} );
+			return $cards ? $header + array( 'cards' => $cards ) : null;
+
+		case 'contact-form':
+			return $heading && 'prms_enquiry' === ( $row['form_key'] ?? '' ) ? $header + array(
+				'submit_label' => prms_builder_text( $row['submit_label'] ?? null ) ?: __( 'Send Enquiry', 'prms' ),
+				'privacy'      => prms_builder_link( $row['privacy_link'] ?? null ),
 			) : null;
+
+		case 'office-information':
+			$telephone = prms_builder_text( $row['telephone'] ?? null );
+			return $heading ? $header + array(
+				'address'   => prms_builder_text( $row['address'] ?? null ),
+				'telephone' => $telephone,
+				'tel_url'   => preg_replace( '/(?!^\+)[^0-9]/', '', $telephone ),
+				'email'     => sanitize_email( prms_builder_text( $row['email'] ?? null ) ),
+				'hours'     => prms_builder_items( $row['hours'] ?? null ),
+			) : null;
+
+		case 'location-map':
+			$directions = prms_builder_link( $row['directions'] ?? null );
+			return $directions ? compact( 'image', 'heading', 'directions' ) : null;
 
 		case 'editorial-cards':
 			$cards = array_filter( prms_builder_items( $row['cards'] ?? null ), static function ( $card ) {
@@ -169,7 +195,7 @@ function prms_builder_view_data( $view, $row ) {
 				'subtle'    => 'subtle' === ( $row['photo_treatment'] ?? '' ),
 				'primary'   => $primary,
 				'secondary' => $secondary,
-			) + ( in_array( $row['variant'], array( 'support', 'tinted_simple' ), true ) ? array( 'action_icon' => 'assets/images/faq/arrow.svg' ) : array() ) : null;
+			) + ( in_array( $row['variant'], array( 'support', 'tinted_simple' ), true ) ? array( 'action_icon' => 'assets/images/faq/arrow.svg' ) : array() ) + ( 'contact_trust' === $row['variant'] ? array( 'hide_action_icon' => true ) : array() ) : null;
 
 		case 'hero':
 			$video = absint( $row['video'] ?? 0 );

@@ -39,6 +39,7 @@ function prms_builder_registry() {
 			'split_editorial' => array( 'editorial-split', 'editorial' ),
 			'job_search'      => array( 'editorial-split', 'editorial', 'jobseekers' ),
 			'centered_intro'  => array( 'centered-intro', 'editorial', 'faq' ),
+			'contact_split'   => array( 'editorial-split', 'editorial', 'contact' ),
 		),
 		'trust_strip'         => array( '' => array( 'trust-strip', 'trust-strip' ) ),
 		'split_content'       => array(
@@ -60,6 +61,7 @@ function prms_builder_registry() {
 			'numbered_rows'     => array( 'editorial-cards', 'editorial', 'digital-editorial' ),
 			'job_benefits'      => array( 'editorial-cards', 'editorial', 'jobseekers' ),
 			'guidance_cards'    => array( 'editorial-cards', 'editorial', 'jobseekers' ),
+			'contact_options'   => array( 'contact-options', 'editorial', 'contact' ),
 		),
 		'audience_panels'      => array( '' => array( 'employer-jobseeker', 'employer-jobseeker' ) ),
 		'process_steps'        => array(
@@ -79,13 +81,17 @@ function prms_builder_registry() {
 			'simple_light'    => array( 'editorial-statement', 'editorial' ),
 			'support'         => array( 'editorial-statement', 'editorial', 'faq' ),
 			'tinted_simple'   => array( 'editorial-statement', 'editorial', 'faq' ),
+			'contact_trust'   => array( 'editorial-statement', 'editorial', 'contact' ),
 		),
 		'job_directory'       => array( 'openings' => array( 'job-directory', 'editorial', 'jobseekers', 'job-directory' ) ),
 		'job_preview'         => array(),
 		'faq_explorer'         => array( '' => array( 'faq-explorer', 'editorial', 'faq', 'faq-explorer' ) ),
-		'form_section'         => array( 'consultation' => array( 'consultation', 'editorial', 'digital-editorial' ) ),
-		'office_information'   => array(),
-		'location_map'         => array(),
+		'form_section'         => array(
+			'consultation' => array( 'consultation', 'editorial', 'digital-editorial' ),
+			'enquiry'      => array( 'contact-form', 'editorial', 'contact', 'contact-form' ),
+		),
+		'office_information'   => array( '' => array( 'office-information', 'editorial', 'contact' ) ),
+		'location_map'         => array( '' => array( 'location-map', 'editorial', 'contact' ) ),
 	);
 }
 

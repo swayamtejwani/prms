@@ -1,0 +1,114 @@
+[
+	{
+		"acf_fc_layout": "hero",
+		"variant": "contact_split",
+		"eyebrow": "Contact PRMS",
+		"heading": "Let's Start a <span class=\"prms-hero__highlight\">Conversation</span>",
+		"description": "Whether you're looking for the right talent, exploring career opportunities, or need customized HR consulting, our nationwide team is here to help you succeed.",
+		"tagline": "Empowering Indian businesses since 2012",
+		"image": "hero.png"
+	},
+	{
+		"acf_fc_layout": "feature_grid",
+		"variant": "contact_options",
+		"cards": [
+			{
+				"eyebrow": "Employers",
+				"title": "Looking for Talent?",
+				"description": "Deploy specialized talent acquisition or scale temporary forces quickly with our database.",
+				"icon_image": "briefcase.svg",
+				"link": {
+					"title": "Hire Talent",
+					"url": "#enquiry",
+					"target": ""
+				}
+			},
+			{
+				"eyebrow": "Job Seekers",
+				"title": "Find Your Next Role",
+				"description": "Connect with MNCs and fast growing startups in India. Free placement assistance.",
+				"icon_image": "user.svg",
+				"link": {
+					"title": "Find a Job",
+					"url": "jobseekers",
+					"target": ""
+				}
+			},
+			{
+				"eyebrow": "General Info",
+				"title": "Have Questions?",
+				"description": "Get in touch for partnerships, corporate training requests, or general brand enquiries.",
+				"icon_image": "mail.svg",
+				"link": {
+					"title": "Contact Us",
+					"url": "#enquiry",
+					"target": ""
+				}
+			}
+		]
+	},
+	{
+		"acf_fc_layout": "form_section",
+		"variant": "enquiry",
+		"anchor": "enquiry",
+		"eyebrow": "Get in touch",
+		"heading": "Tell Us How We Can Help",
+		"form_key": "prms_enquiry",
+		"submit_label": "Send Enquiry"
+	},
+	{
+		"acf_fc_layout": "office_information",
+		"eyebrow": "Corporate Office",
+		"heading": "Our Headquarters",
+		"description": "<p>Our head offices host our executive recruitment divisions, payroll operations, and advisory consultancies.</p><p>Drop by during operating hours or schedule a virtual strategic breakdown session with our recruitment directors today.</p>",
+		"address": "217, 1st floor, 7 'A' Main Road, 4th Cross Hampi Nagar, Vijayanagar 2nd Stage, Bengaluru 560104",
+		"telephone": "+91 9880 299 342",
+		"email": "info@prms.co.in",
+		"hours": [
+			{
+				"label": "Monday – Friday",
+				"time_range": "9:00 AM – 6:00 PM IST"
+			},
+			{
+				"label": "Saturday",
+				"time_range": "10:00 AM – 2:00 PM IST (Sunday: Closed)"
+			}
+		]
+	},
+	{
+		"acf_fc_layout": "location_map",
+		"heading": "PRMS Corporate Office",
+		"image": "map.png",
+		"directions": {
+			"title": "Get Directions on Google Maps",
+			"url": "https://www.google.com/maps/search/?api=1&query=217%2C%201st%20floor%2C%207%20'A'%20Main%20Road%2C%204th%20Cross%20Hampi%20Nagar%2C%20Vijayanagar%202nd%20Stage%2C%20Bengaluru%20560104",
+			"target": "_blank"
+		}
+	},
+	{
+		"acf_fc_layout": "call_to_action",
+		"variant": "contact_trust",
+		"heading": "Your People. Your Growth. Our Expertise.",
+		"description": "Connect with PR Management Solutions for high-fidelity recruitment, compliant temporary staffing, and strategic HR consulting tailored to scale your institution safely.",
+		"primary_cta": {
+			"title": "Talk to Our Experts",
+			"url": "#enquiry",
+			"target": ""
+		}
+	},
+	{
+		"acf_fc_layout": "call_to_action",
+		"variant": "tinted_simple",
+		"heading": "Ready to Take the Next Step?",
+		"primary_cta": {
+			"title": "Hire Talent",
+			"url": "#enquiry",
+			"target": ""
+		},
+		"secondary_cta": {
+			"title": "Find a Job",
+			"url": "jobseekers",
+			"target": ""
+		}
+	}
+]

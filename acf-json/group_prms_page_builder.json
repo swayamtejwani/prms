@@ -42,7 +42,8 @@
 								"home_video": "Home Video",
 								"split_editorial": "Split Editorial",
 								"job_search": "Job Search",
-								"centered_intro": "Centered Intro"
+								"centered_intro": "Centered Intro",
+								"contact_split": "Contact Split"
 							}
 						},
 						{
@@ -113,6 +114,13 @@
 										"operator": "==",
 										"value": "split_editorial"
 									}
+								],
+								[
+									{
+										"field": "field_prms_pb_hero_variant",
+										"operator": "==",
+										"value": "contact_split"
+									}
 								]
 							]
 						},
@@ -141,6 +149,13 @@
 										"field": "field_prms_pb_hero_variant",
 										"operator": "==",
 										"value": "job_search"
+									}
+								],
+								[
+									{
+										"field": "field_prms_pb_hero_variant",
+										"operator": "==",
+										"value": "contact_split"
 									}
 								]
 							],
@@ -745,6 +760,13 @@
 												"field": "field_prms_pb_feature_grid_variant",
 												"value": "job_benefits",
 												"operator": "=="
+											}
+										],
+										[
+											{
+												"field": "field_prms_pb_feature_grid_variant",
+												"operator": "==",
+												"value": "contact_options"
 											}
 										]
 									],
@@ -1484,7 +1506,8 @@
 								"tinted_simple": "Tinted Simple",
 								"support": "Support",
 								"statement": "Statement",
-								"photo_statement": "Photo Statement"
+								"photo_statement": "Photo Statement",
+								"contact_trust": "Dark Contact Statement"
 							}
 						},
 						{
@@ -1545,6 +1568,13 @@
 										"operator": "==",
 										"value": "support"
 									}
+								],
+								[
+									{
+										"field": "field_prms_pb_call_to_action_variant",
+										"operator": "==",
+										"value": "contact_trust"
+									}
 								]
 							],
 							"return_format": "array"
@@ -1581,6 +1611,13 @@
 										"field": "field_prms_pb_call_to_action_variant",
 										"operator": "==",
 										"value": "support"
+									}
+								],
+								[
+									{
+										"field": "field_prms_pb_call_to_action_variant",
+										"operator": "==",
+										"value": "tinted_simple"
 									}
 								]
 							],
@@ -2039,9 +2076,10 @@
 							"type": "select",
 							"required": 1,
 							"choices": {
-								"prms_consultation": "PRMS Brand Consultation"
+								"prms_consultation": "PRMS Brand Consultation",
+								"prms_enquiry": "PRMS Contact Enquiry"
 							},
-							"instructions": "Pending an approved submission handler."
+							"instructions": "Select the handler that matches the design variant."
 						},
 						{
 							"key": "field_prms_pb_form_section_submit_label",
@@ -2216,5 +2254,5 @@
 		]
 	],
 	"active": true,
-	"modified": 1798559660
+	"modified": 1798563755
 }

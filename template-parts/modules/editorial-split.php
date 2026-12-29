@@ -23,6 +23,10 @@ if ( $prms_detail && $args['tinted'] ) {
 	$prms_classes .= ' prms-editorial-split--tinted';
 }
 $prms_search = 'job_search' === $args['variant'];
+$prms_contact = 'contact_split' === $args['variant'];
+if ( $prms_contact ) {
+	$prms_classes .= ' prms-editorial-split--contact';
+}
 $prms_resume = 'resume_dark' === $args['variant'];
 if ( $prms_search || $prms_resume ) {
 	$prms_classes .= $prms_search ? ' prms-editorial-split--job-search' : ' prms-editorial-split--resume-dark';
@@ -53,6 +57,9 @@ $prms_image_attributes = $args['hero'] && 'high' === $args['priority']
 						<li><?php if ( $prms_detail ) : ?><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/digital-marketing/list-dot.svg' ) ); ?>" alt=""><?php endif; ?><strong><?php echo esc_html( $prms_item['label'] ?? '' ); ?></strong> <?php echo esc_html( $prms_item['description'] ?? '' ); ?></li>
 					<?php endforeach; ?>
 				</ul>
+			<?php endif; ?>
+			<?php if ( $prms_contact && $args['tagline'] ) : ?>
+				<p class="prms-contact-tagline"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/contact/line.svg' ) ); ?>" alt=""><?php echo esc_html( $args['tagline'] ); ?></p>
 			<?php endif; ?>
 			<?php
 			if ( $prms_search ) {

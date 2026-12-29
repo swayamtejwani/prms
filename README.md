@@ -38,6 +38,14 @@ Run `wp prms seed-faq --dry-run` and then `wp prms seed-faq --apply` from the Wo
 
 In **Pages → FAQ → PRMS — Page Builder**, open **FAQ Explorer** to edit the questions, rich-text answers, category labels, and search placeholder. To categorize a question, copy the matching key from the Categories repeater. Leave it blank for a question that should appear under All only. The desktop layout follows Figma `2040:1205`. The starter answer shown in Figma is carried over, and the other six are adapted from the [existing PRMS FAQ](https://www.prms.co.in/faq).
 
+### Contact
+
+From the WordPress root, run `wp prms seed-contact --dry-run` and then `wp prms seed-contact --apply`. The existing `contact` page must be empty and the Jobseekers page must be published. The command keeps the page's publication status and imports the original design assets. Update the office address, phone, email, business hours and directions in **Pages → Contact → PRMS — Page Builder**. Review the address and directions together before publication. The design contains conflicting city labels and uses an illustrative map, so the preset links to a Maps search for the displayed street address.
+
+Under **Contact Enquiries → Settings**, change the notification recipient (initially `swayam.tejwani@gmail.com`). Under **Contact Enquiries → Submissions**, search by name or email, filter by interest, click the Submitted header to sort, and use the native Trash and bulk actions. The submission detail includes the message and mail status. A submission is saved before WordPress attempts email delivery.
+
+To verify on an authorized test site, submit the form with a missing required value and an invalid phone, then submit a valid test enquiry. Confirm its fields and notification status in Submissions, check the configured inbox and the admin link in the email, then trash and permanently delete the test entry.
+
 The consultation form uses the site's WordPress administration email as its recipient and WordPress mail delivery. Confirm mail delivery on staging before relying on the form for enquiries. The finalized source frame is desktop-only, so tablet and mobile follow the theme breakpoints.
 
 ### About page

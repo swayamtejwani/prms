@@ -137,6 +137,8 @@ The editable FAQ preset uses `hero/centered_intro`, `faq_explorer`, `call_to_act
 | `2042:1511` | final-cta | call_to_action |
 | `2042:1520` | footer | Shell |
 
+The Contact preset uses `hero/contact_split`, `feature_grid/contact_options`, `form_section/enquiry`, `office_information`, `location_map`, `call_to_action/contact_trust` and `call_to_action/tinted_simple`. The office street address and directions are editable. The map asset is illustrative and the directions open an address search. The form requires a name, email, interest and message. Phone and company are optional. Enquiries are stored privately and their notification recipient is configured in Contact Enquiries settings.
+
 ## Routing and ownership
 
 - **Home** retains `front-page.php` as the route entry point. The Flex list preserves all 13 positions, including the published-post-dependent Insights slot. Read and render sections independently so zero Insights results do not suppress Final CTA or the footer.
