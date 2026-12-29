@@ -1,6 +1,22 @@
 document.querySelectorAll('[data-prms-article]').forEach((article) => {
 	const toc = article.querySelector('[data-article-toc]');
-	const headings = Array.from(article.querySelectorAll('[data-article-content] :is(h2, h3)')).filter((heading) => heading.textContent.trim());
+	const content = article.querySelector('[data-article-content]');
+	const headings = Array.from(content.querySelectorAll('h2, h3')).filter((heading) => heading.textContent.trim());
+	if (!headings.length && content.hasAttribute('data-article-legacy-headings')) {
+		content.querySelectorAll(':scope > p').forEach((paragraph) => {
+			const bold = paragraph.firstElementChild;
+			const title = paragraph.textContent.trim();
+			if (!bold?.matches('strong, b') || paragraph.childElementCount !== 1 ||
+				!title || title.length > 140 || bold.textContent.trim() !== title) {
+				return;
+			}
+			const heading = document.createElement('h2');
+			Array.from(paragraph.attributes).forEach(({ name, value }) => heading.setAttribute(name, value));
+			heading.append(...paragraph.childNodes);
+			paragraph.replaceWith(heading);
+			headings.push(heading);
+		});
+	}
 
 	if (toc && headings.length) {
 		const list = toc.querySelector('ul');

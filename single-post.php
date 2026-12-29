@@ -52,7 +52,7 @@ get_header();
 					</nav>
 				<?php endif; ?>
 				<div class="prms-article__main">
-					<div class="prms-article__content" data-article-content>
+					<div class="prms-article__content" data-article-content <?php if ( ! $prms_private && get_post_meta( $prms_id, '_prms_wix_post_id', true ) ) : ?>data-article-legacy-headings<?php endif; ?>>
 						<?php the_content(); ?>
 						<?php wp_link_pages( array( 'before' => '<nav class="prms-article__pages" aria-label="' . esc_attr__( 'Article pages', 'prms' ) . '">', 'after' => '</nav>' ) ); ?>
 					</div>
