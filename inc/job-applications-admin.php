@@ -58,6 +58,43 @@ function prms_add_job_submissions_column( $columns ) {
 }
 add_filter( 'manage_jobs_posts_columns', 'prms_add_job_submissions_column' );
 
+function prms_sortable_job_submissions_column( $columns ) {
+	if ( current_user_can( 'manage_options' ) ) {
+		$columns['prms_submissions'] = array( 'prms_submissions', true );
+	}
+	return $columns;
+}
+add_filter( 'manage_edit-jobs_sortable_columns', 'prms_sortable_job_submissions_column' );
+
+/**
+ * Sort all matching jobs before WordPress paginates the admin list.
+ */
+function prms_sort_jobs_by_submissions( $clauses, $query ) {
+	if ( ! $query->is_main_query() || 'jobs' !== $query->get( 'post_type' )
+		|| 'prms_submissions' !== $query->get( 'orderby' ) || ! current_user_can( 'manage_options' )
+		|| 'edit-jobs' !== ( get_current_screen()->id ?? '' ) ) {
+		return $clauses;
+	}
+
+	global $wpdb;
+	$clauses['join'] .= $wpdb->prepare(
+		" LEFT JOIN (
+			SELECT m.meta_value AS job_id, COUNT(DISTINCT p.ID) AS total
+			FROM {$wpdb->postmeta} AS m
+			INNER JOIN {$wpdb->posts} AS p ON p.ID = m.post_id
+			WHERE m.meta_key = %s AND p.post_type = %s AND p.post_status = %s
+			GROUP BY m.meta_value
+		) AS prms_application_counts ON prms_application_counts.job_id = CAST({$wpdb->posts}.ID AS CHAR)",
+		'_prms_job_post',
+		'prms_application',
+		'private'
+	);
+	$order = 'ASC' === strtoupper( (string) $query->get( 'order' ) ) ? 'ASC' : 'DESC';
+	$clauses['orderby'] = "COALESCE(prms_application_counts.total, 0) $order, {$wpdb->posts}.post_date DESC, {$wpdb->posts}.ID DESC";
+	return $clauses;
+}
+add_filter( 'posts_clauses', 'prms_sort_jobs_by_submissions', 10, 2 );
+
 function prms_render_job_submissions_column( $column, $job_id ) {
 	if ( 'prms_submissions' !== $column || ! current_user_can( 'manage_options' ) ) {
 		return;
