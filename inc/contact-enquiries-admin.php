@@ -21,10 +21,11 @@ function prms_enquiry_register_settings() {
 add_action( 'admin_init', 'prms_enquiry_register_settings' );
 
 function prms_enquiry_validate_recipient( $value ) {
-	if ( is_string( $value ) && is_email( trim( $value ) ) ) {
-		return sanitize_email( trim( $value ) );
+	$recipients = prms_enquiry_parse_recipients( $value );
+	if ( $recipients ) {
+		return implode( ', ', $recipients );
 	}
-	add_settings_error( 'prms_enquiry_email', 'invalid_email', __( 'Enter a valid notification email address.', 'prms' ) );
+	add_settings_error( 'prms_enquiry_email', 'invalid_email', __( 'Enter valid notification email addresses separated by commas. The previous recipients were kept.', 'prms' ) );
 	return prms_enquiry_recipient();
 }
 
@@ -39,8 +40,11 @@ function prms_enquiry_settings() {
 		<form method="post" action="options.php">
 			<?php settings_fields( 'prms_enquiry_settings' ); ?>
 			<table class="form-table"><tr>
-				<th scope="row"><label for="prms-enquiry-email"><?php esc_html_e( 'Notification email', 'prms' ); ?></label></th>
-				<td><input class="regular-text" id="prms-enquiry-email" name="prms_enquiry_email" type="email" required value="<?php echo esc_attr( prms_enquiry_recipient() ); ?>"></td>
+				<th scope="row"><label for="prms-enquiry-email"><?php esc_html_e( 'Notification emails', 'prms' ); ?></label></th>
+				<td>
+					<input class="regular-text" id="prms-enquiry-email" name="prms_enquiry_email" type="email" multiple required aria-describedby="prms-enquiry-email-help" value="<?php echo esc_attr( prms_enquiry_recipient() ); ?>">
+					<p class="description" id="prms-enquiry-email-help"><?php esc_html_e( 'Separate multiple email addresses with commas.', 'prms' ); ?></p>
+				</td>
 			</tr></table>
 			<?php submit_button(); ?>
 		</form>

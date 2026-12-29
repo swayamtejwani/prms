@@ -48,6 +48,27 @@ function prms_enquiry_recipient() {
 	return get_option( 'prms_enquiry_email', 'swayam.tejwani@gmail.com' );
 }
 
+/**
+ * Return all recipients, or an empty list if any entry is invalid.
+ *
+ * @param mixed $value Comma-separated notification addresses.
+ * @return string[]
+ */
+function prms_enquiry_parse_recipients( $value ) {
+	if ( ! is_string( $value ) || preg_match( '/[\r\n]/', $value ) ) {
+		return array();
+	}
+
+	$addresses = array_map( 'trim', explode( ',', $value ) );
+	foreach ( $addresses as $address ) {
+		if ( strlen( $address ) > 254 || ! is_email( $address ) ) {
+			return array();
+		}
+	}
+
+	return array_values( array_unique( $addresses ) );
+}
+
 function prms_validate_enquiry( $data ) {
 	$phone = $data['phone'];
 	$digits = strlen( preg_replace( '/[^0-9]/', '', $phone ) );
@@ -125,8 +146,8 @@ function prms_store_enquiry( $data ) {
 	$interest = prms_enquiry_interests()[ $data['interest'] ];
 	$link = admin_url( 'post.php?post=' . $id . '&action=edit' );
 	$body = sprintf( "Name: %s\nEmail: %s\nPhone: %s\nCompany: %s\nInterested in: %s\n\n%s\n\nView submission: %s", $data['name'], $data['email'], $data['phone'], $data['company'], $interest, $data['message'], $link );
-	$recipient = prms_enquiry_recipient();
-	$sent = is_email( $recipient ) && wp_mail( $recipient, __( 'New PRMS contact enquiry', 'prms' ), $body, array( 'Reply-To: ' . $data['email'] ) );
+	$recipients = prms_enquiry_parse_recipients( prms_enquiry_recipient() );
+	$sent = $recipients && wp_mail( $recipients, __( 'New PRMS contact enquiry', 'prms' ), $body, array( 'Reply-To: ' . $data['email'] ) );
 	update_post_meta( $id, '_prms_enquiry_mail', $sent ? 'accepted' : 'failed' );
 	return true;
 }
