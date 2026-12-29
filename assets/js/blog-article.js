@@ -50,21 +50,35 @@ document.querySelectorAll('[data-prms-article]').forEach((article) => {
 		toc.hidden = false;
 		let active = -1;
 		let scheduled = false;
-		function highlightSection() {
-			scheduled = false;
-			const threshold = 140;
-			let index = 0;
-			headings.forEach((heading, i) => {
-				if (heading.getBoundingClientRect().top <= threshold) {
-					index = i;
-				}
-			});
+		function setActiveSection(index) {
 			if (active !== index) {
 				links[active]?.removeAttribute('aria-current');
 				links[index].setAttribute('aria-current', 'location');
 				active = index;
 			}
 		}
+		function highlightSection() {
+			scheduled = false;
+			const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingBlockStart) || 0;
+			let index = 0;
+			headings.forEach((heading, i) => {
+				const margin = parseFloat(getComputedStyle(heading).scrollMarginBlockStart) || 0;
+				// Native anchor scrolling can round the final position to a device pixel.
+				if (heading.getBoundingClientRect().top <= padding + margin + 2) {
+					index = i;
+				}
+			});
+			setActiveSection(index);
+		}
+		function highlightHash() {
+			const index = links.findIndex((link) => link.hash === window.location.hash);
+			if (index >= 0) {
+				setActiveSection(index);
+			} else {
+				highlightSection();
+			}
+		}
+		window.addEventListener('hashchange', highlightHash);
 		window.addEventListener('scroll', () => {
 			if (!scheduled) {
 				scheduled = true;
@@ -73,7 +87,7 @@ document.querySelectorAll('[data-prms-article]').forEach((article) => {
 		}, { passive: true });
 		window.requestAnimationFrame(() => {
 			restoreAnchor?.scrollIntoView();
-			highlightSection();
+			highlightHash();
 		});
 	}
 

@@ -101,7 +101,7 @@
 
 .prms-article__content :is(h2, h3, h4) {
 	margin-block: var(--space-32) var(--space-12);
-	scroll-margin-block-start: 120px;
+	scroll-margin-block-start: calc(var(--prms-admin-bar-offset, 0px) + var(--layout-header-height) + var(--space-40));
 	color: var(--color-heading);
 	font: 800 1.75rem / 1.3 var(--font-heading);
 }
