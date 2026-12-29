@@ -36,7 +36,7 @@ $prms_list_id   = $args['heading_id'] . '-questions';
 		<p class="screen-reader-text" role="status" data-faq-status></p>
 		<div id="<?php echo esc_attr( $prms_list_id ); ?>" class="prms-faq__list">
 			<?php foreach ( $args['questions'] as $prms_index => $prms_item ) : ?>
-				<details class="prms-faq__item" data-faq-item="<?php echo esc_attr( $prms_item['category'] ); ?>" <?php echo 0 === $prms_index ? 'open' : ''; ?>>
+				<details class="prms-faq__item" name="<?php echo esc_attr( $prms_list_id ); ?>" data-faq-item="<?php echo esc_attr( $prms_item['category'] ); ?>" <?php echo 0 === $prms_index ? 'open' : ''; ?>>
 					<summary>
 						<span><?php echo esc_html( $prms_item['question'] ); ?></span>
 						<img class="prms-faq__plus" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/faq/plus.svg' ) ); ?>" width="20" height="20" alt="">
