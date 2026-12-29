@@ -24,6 +24,58 @@ function prms_job_application_menus() {
 }
 add_action( 'admin_menu', 'prms_job_application_menus' );
 
+/**
+ * Load counts once for the jobs on the current list page.
+ *
+ * @param int[] $job_ids Visible WordPress job IDs.
+ * @return array Counts keyed by job ID.
+ */
+function prms_job_application_counts( $job_ids ) {
+	global $wpdb;
+	$job_ids = array_values( array_unique( array_filter( array_map( 'absint', $job_ids ) ) ) );
+	if ( ! $job_ids ) {
+		return array();
+	}
+
+	$placeholders = implode( ', ', array_fill( 0, count( $job_ids ), '%s' ) );
+	$rows = $wpdb->get_results( $wpdb->prepare(
+		"SELECT m.meta_value AS job_id, COUNT(DISTINCT p.ID) AS total
+		FROM {$wpdb->postmeta} AS m
+		INNER JOIN {$wpdb->posts} AS p ON p.ID = m.post_id
+		WHERE m.meta_key = %s AND p.post_type = %s AND p.post_status = %s
+		AND m.meta_value IN ($placeholders)
+		GROUP BY m.meta_value",
+		array_merge( array( '_prms_job_post', 'prms_application', 'private' ), array_map( 'strval', $job_ids ) )
+	), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- A single aggregate for the visible jobs.
+	return array_column( $rows, 'total', 'job_id' );
+}
+
+function prms_add_job_submissions_column( $columns ) {
+	if ( current_user_can( 'manage_options' ) ) {
+		$columns['prms_submissions'] = __( 'Submissions', 'prms' );
+	}
+	return $columns;
+}
+add_filter( 'manage_jobs_posts_columns', 'prms_add_job_submissions_column' );
+
+function prms_render_job_submissions_column( $column, $job_id ) {
+	if ( 'prms_submissions' !== $column || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	global $wp_query;
+	static $counts;
+	if ( null === $counts ) {
+		$counts = prms_job_application_counts( array_merge( array( $job_id ), wp_list_pluck( $wp_query->posts ?? array(), 'ID' ) ) );
+	}
+	$count = (int) ( $counts[ $job_id ] ?? 0 );
+	$url   = add_query_arg( 'job_post', $job_id, prms_application_admin_url() );
+	$label = sprintf( _n( '%1$s submission for %2$s', '%1$s submissions for %2$s', $count, 'prms' ), number_format_i18n( $count ), get_the_title( $job_id ) );
+	?>
+	<a href="<?php echo esc_url( $url ); ?>" aria-label="<?php echo esc_attr( $label ); ?>"><?php echo esc_html( number_format_i18n( $count ) ); ?></a>
+	<?php
+}
+add_action( 'manage_jobs_posts_custom_column', 'prms_render_job_submissions_column', 10, 2 );
+
 function prms_require_application_admin() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		wp_die( esc_html__( 'You do not have permission to access job applications.', 'prms' ), '', array( 'response' => 403 ) );
@@ -163,10 +215,19 @@ function prms_job_submissions_screen() {
 
 	$search = prms_application_admin_input( 'applicant' );
 	$job    = prms_application_admin_input( 'job' );
+	$job_post = absint( prms_application_admin_input( 'job_post' ) );
+	if ( preg_match( '/^post:([1-9][0-9]*)$/D', $job, $match ) ) {
+		$job_post = (int) $match[1];
+		$job      = '';
+	} elseif ( 0 === strpos( $job, 'title:' ) ) {
+		$job = substr( $job, strlen( 'title:' ) );
+	}
 	$order  = 'asc' === prms_application_admin_input( 'order' ) ? 'ASC' : 'DESC';
 	$page   = max( 1, absint( prms_application_admin_input( 'paged' ) ) );
 	$filter = array( 'relation' => 'AND' );
-	if ( '' !== $job ) {
+	if ( $job_post ) {
+		$filter[] = array( 'key' => '_prms_job_post', 'value' => (string) $job_post, 'compare' => '=' );
+	} elseif ( '' !== $job ) {
 		$filter[] = array( 'key' => '_prms_job_title', 'value' => $job, 'compare' => '=' );
 	}
 	if ( '' !== $search ) {
@@ -184,7 +245,7 @@ function prms_job_submissions_screen() {
 		'orderby'        => array( 'date' => $order, 'ID' => $order ),
 		'meta_query'     => $filter, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Admin search over private applications.
 	) );
-	$args = array_filter( array( 'applicant' => $search, 'job' => $job, 'order' => strtolower( $order ) ), 'strlen' );
+	$args = array_filter( array( 'applicant' => $search, 'job' => $job_post || '' === $job ? '' : 'title:' . $job, 'job_post' => $job_post ? (string) $job_post : '', 'order' => strtolower( $order ) ), 'strlen' );
 	$base = add_query_arg( array_map( 'rawurlencode', $args ), prms_application_admin_url() );
 	$sort = add_query_arg( 'order', 'ASC' === $order ? 'desc' : 'asc', $base );
 	$deleted = absint( prms_application_admin_input( 'deleted' ) );
@@ -204,13 +265,16 @@ function prms_job_submissions_screen() {
 			<label><?php esc_html_e( 'Job title', 'prms' ); ?>
 				<select name="job">
 					<option value=""><?php esc_html_e( 'All job titles', 'prms' ); ?></option>
+					<?php if ( $job_post ) : ?>
+						<option value="<?php echo esc_attr( 'post:' . $job_post ); ?>" selected><?php echo esc_html( 'jobs' === get_post_type( $job_post ) ? get_the_title( $job_post ) : __( 'Selected job', 'prms' ) ); ?></option>
+					<?php endif; ?>
 					<?php foreach ( prms_application_job_titles() as $title ) : ?>
-						<option value="<?php echo esc_attr( $title ); ?>" <?php selected( $job, $title ); ?>><?php echo esc_html( $title ); ?></option>
+						<option value="<?php echo esc_attr( 'title:' . $title ); ?>" <?php selected( $job_post ? '' : $job, $title ); ?>><?php echo esc_html( $title ); ?></option>
 					<?php endforeach; ?>
 				</select>
 			</label>
 			<button class="button"><?php esc_html_e( 'Filter', 'prms' ); ?></button>
-			<?php if ( '' !== $search || '' !== $job ) : ?><a href="<?php echo esc_url( prms_application_admin_url() ); ?>"><?php esc_html_e( 'Clear filters', 'prms' ); ?></a><?php endif; ?>
+			<?php if ( '' !== $search || '' !== $job || $job_post ) : ?><a href="<?php echo esc_url( prms_application_admin_url() ); ?>"><?php esc_html_e( 'Clear filters', 'prms' ); ?></a><?php endif; ?>
 		</form>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" data-prms-submissions-bulk>
 		<input type="hidden" name="action" value="prms_application_bulk_delete">
