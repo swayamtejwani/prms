@@ -70,6 +70,14 @@ function prms_enqueue_assets() {
 		$asset = 'assets/css/sections/digital-editorial.css';
 		wp_enqueue_style( 'prms-digital-editorial', get_theme_file_uri( $asset ), array( 'prms-editorial' ), prms_asset_version( $asset ) );
 	}
+	if ( isset( $modules['faq'] ) ) {
+		$asset = 'assets/css/sections/faq.css';
+		wp_enqueue_style( 'prms-faq', get_theme_file_uri( $asset ), array( 'prms-editorial' ), prms_asset_version( $asset ) );
+	}
+	if ( isset( $modules['faq-explorer'] ) ) {
+		$asset = 'assets/js/faq-explorer.js';
+		wp_enqueue_script( 'prms-faq-explorer', get_theme_file_uri( $asset ), array(), prms_asset_version( $asset ), true );
+	}
 	if ( is_home() ) {
 		$style  = 'assets/css/sections/blog-listing.css';
 		$script = 'assets/js/blog-listing.js';

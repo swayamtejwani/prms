@@ -1,0 +1,88 @@
+[
+	{
+		"acf_fc_layout": "hero",
+		"variant": "centered_intro",
+		"eyebrow": "PRMS Support",
+		"heading": "Frequently Asked Questions",
+		"description": "Find answers to common questions about PRMS, our HR solutions and recruitment services."
+	},
+	{
+		"acf_fc_layout": "faq_explorer",
+		"show_search": 1,
+		"search_placeholder": "Search your question…",
+		"categories": [
+			{
+				"key": "general",
+				"label": "General"
+			},
+			{
+				"key": "jobseekers",
+				"label": "Jobseekers"
+			}
+		],
+		"questions": [
+			{
+				"question": "What services does PR Management Solutions offer?",
+				"answer": "<p>PR Management Solutions provides a comprehensive range of HR and workforce solutions. Our services include Talent Acquisition, where we specialize in recruiting top-tier talent across various industries; Staffing Solutions, offering both temporary and permanent staffing options; HR Consulting, providing expert guidance on HR policies, compliance, and organizational development; Payroll Management, managing payroll processing and compliance to ensure accuracy; and Training and Development, designing programs to enhance employee skills and foster organizational growth.</p>",
+				"category_key": "general"
+			},
+			{
+				"question": "How does PR Management Solutions ensure the quality of candidates during the recruitment process?",
+				"answer": "<p>We assess candidates at several stages, combining skills assessments, behavioral interviews and reference checks. The goal is to identify people whose abilities and approach fit the role and the client’s working environment.</p>",
+				"category_key": "jobseekers"
+			},
+			{
+				"question": "Can PR Management Solutions provide temporary staffing for specific projects or short-term needs?",
+				"answer": "<p>Yes. PRMS provides temporary staffing for project work, seasonal demand and other short-term needs, giving clients flexibility when they need to expand their teams.</p>",
+				"category_key": "general"
+			},
+			{
+				"question": "What makes PR Management Solutions stand out in the HR services industry?",
+				"answer": "<p>We start by understanding each client’s goals and workplace culture. Our team then draws on its industry experience to tailor the HR support to the organization and the outcomes it wants to achieve.</p>",
+				"category_key": "general"
+			},
+			{
+				"question": "How does PR Management Solutions ensure cultural fit during the recruitment process?",
+				"answer": "<p>We ask clients about their values, ways of working and team dynamics. We use those insights to shape interviews and scenario-based assessments that help us understand how a candidate might work with the team.</p>",
+				"category_key": "jobseekers"
+			},
+			{
+				"question": "Can PR Management Solutions assist with international hiring or global workforce management?",
+				"answer": "<p>Yes. PRMS supports international hiring and global workforce needs, including the practical challenges of cross-border recruitment, local employment requirements and differences in workplace culture.</p>",
+				"category_key": "general"
+			},
+			{
+				"question": "What is PR Management Solutions' approach to data security and privacy?",
+				"answer": "<p>PRMS uses data protection procedures and security measures to safeguard client and candidate information. Staff receive training on the handling of sensitive information and applicable privacy requirements.</p>",
+				"category_key": "general"
+			}
+		]
+	},
+	{
+		"acf_fc_layout": "call_to_action",
+		"variant": "support",
+		"heading": "Still Have Questions?",
+		"description": "Our team is ready to help you find the right HR solution.",
+		"primary_cta": {
+			"title": "Contact PRMS",
+			"url": "contact",
+			"target": ""
+		},
+		"secondary_cta": {
+			"title": "Find a Job",
+			"url": "jobseekers",
+			"target": ""
+		}
+	},
+	{
+		"acf_fc_layout": "call_to_action",
+		"variant": "tinted_simple",
+		"eyebrow": "Get in touch",
+		"heading": "Let's Find the Right Solution for You",
+		"primary_cta": {
+			"title": "Talk to Our Experts",
+			"url": "contact",
+			"target": ""
+		}
+	}
+]

@@ -121,6 +121,8 @@ The [inventory](figma-section-inventory.md) records the observed source frames. 
 | `2040:1292` | final-cta | call_to_action |
 | `2040:1301` | footer | Shell |
 
+The editable FAQ preset uses `hero/centered_intro`, `faq_explorer`, `call_to_action/support` and `call_to_action/tinted_simple`. The desktop source is verified. Tablet and mobile keep the same order with responsive gutters, wrapping category controls and compact vertical spacing. Figma only exposes the first answer and does not show category membership. The preset adapts the other answers from the existing PRMS FAQ and groups candidate assessment and cultural-fit questions under Jobseekers.
+
 ## Contact — `2042:1351`
 
 | Node | Region | Proposed owner |

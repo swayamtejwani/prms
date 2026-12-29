@@ -1481,6 +1481,7 @@
 								"dark_cards": "Dark Cards",
 								"simple_dark": "Simple Dark",
 								"simple_light": "Simple Light",
+								"tinted_simple": "Tinted Simple",
 								"support": "Support",
 								"statement": "Statement",
 								"photo_statement": "Photo Statement"
@@ -1510,6 +1511,13 @@
 							"label": "Primary CTA",
 							"type": "link",
 							"conditional_logic": [
+								[
+									{
+										"field": "field_prms_pb_call_to_action_variant",
+										"operator": "==",
+										"value": "tinted_simple"
+									}
+								],
 								[
 									{
 										"field": "field_prms_pb_call_to_action_variant",
@@ -1938,9 +1946,8 @@
 									"key": "field_prms_pb_faq_explorer_questions_category_key",
 									"name": "category_key",
 									"label": "Category Key",
-									"type": "select",
-									"choices": {},
-									"allow_null": 1
+									"type": "text",
+									"instructions": "Enter a key from Categories above. Leave blank to show this question under All only."
 								}
 							],
 							"min": 1
@@ -2209,5 +2216,5 @@
 		]
 	],
 	"active": true,
-	"modified": 1798443653
+	"modified": 1798559660
 }

@@ -75,8 +75,8 @@ Phase 1 implements this schema as one Local JSON group, `group_prms_page_builder
 
 ## 13. FAQ Explorer · `faq_explorer`
 
-- **Search Placeholder** `search_placeholder` (Text, optional; preset from approved copy). **Categories** `categories` (Repeater; **Key** `key` Text and **Label** `label` Text, both required and unique keys). **Questions** `questions` (Repeater, one or more; **Question** `question` Text, **Answer** `answer` WYSIWYG, **Category Key** `category_key` Select from configured categories, required only if categorized; validate cross-reference). **Show Search** `show_search` (True/False, default true). Category tabs shown with configured categories; generate All in renderer.
-- Proposed empty questions/categories by default. Approve copy before import and define accessible no-results and no-JS states.
+- **Search Placeholder** `search_placeholder` (Text, optional). **Categories** `categories` (Repeater with a required unique **Key** and required **Label**). **Questions** `questions` (Repeater with required **Question** text and **Answer** WYSIWYG and optional **Category Key** text). **Show Search** `show_search` (True/False, default true). Category filters show configured categories and an automatically generated All option.
+- Implemented with empty questions/categories by default and an opt-in FAQ preset. Category Key uses a text field matching the row-local category key, since ACF Local JSON cannot populate this select from sibling rows. Unknown keys appear under All only. Native disclosures remain readable without JavaScript, and the search and category controls appear once their script initializes.
 
 ## 14. Form Section · `form_section`
 

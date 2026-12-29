@@ -86,6 +86,38 @@ function prms_builder_view_data( $view, $row ) {
 	$header      = compact( 'heading', 'eyebrow', 'description' );
 
 	switch ( $view ) {
+		case 'centered-intro':
+			return $heading ? $header : null;
+
+		case 'faq-explorer':
+			$categories = array();
+			foreach ( prms_builder_items( $row['categories'] ?? null ) as $item ) {
+				$key   = sanitize_key( prms_builder_text( $item['key'] ?? null ) );
+				$label = prms_builder_text( $item['label'] ?? null );
+				if ( '' !== $key && '' !== $label && ! isset( $categories[ $key ] ) ) {
+					$categories[ $key ] = $label;
+				}
+			}
+			$questions = array();
+			foreach ( prms_builder_items( $row['questions'] ?? null ) as $item ) {
+				$question = prms_builder_text( $item['question'] ?? null );
+				$answer   = wp_kses_post( prms_builder_text( $item['answer'] ?? null ) );
+				$key      = sanitize_key( prms_builder_text( $item['category_key'] ?? null ) );
+				if ( '' !== $question && '' !== $answer ) {
+					$questions[] = array(
+						'question' => $question,
+						'answer'   => $answer,
+						'category' => isset( $categories[ $key ] ) ? $key : '',
+					);
+				}
+			}
+			return $questions ? array(
+				'categories'  => $categories,
+				'questions'   => $questions,
+				'show_search' => ! empty( $row['show_search'] ),
+				'placeholder' => prms_builder_text( $row['search_placeholder'] ?? null ),
+			) : null;
+
 		case 'editorial-split':
 			return $heading ? $header + array(
 				'hero'      => 'hero' === $row['acf_fc_layout'],
@@ -137,7 +169,7 @@ function prms_builder_view_data( $view, $row ) {
 				'subtle'    => 'subtle' === ( $row['photo_treatment'] ?? '' ),
 				'primary'   => $primary,
 				'secondary' => $secondary,
-			) : null;
+			) + ( in_array( $row['variant'], array( 'support', 'tinted_simple' ), true ) ? array( 'action_icon' => 'assets/images/faq/arrow.svg' ) : array() ) : null;
 
 		case 'hero':
 			$video = absint( $row['video'] ?? 0 );

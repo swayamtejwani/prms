@@ -32,6 +32,12 @@ The workflow lints PHP before opening SSH, then checks the remote WordPress inst
 
 After deploying the theme with ACF Pro active, run `wp prms seed-digital-marketing --dry-run` and then `wp prms seed-digital-marketing --apply` from the WordPress root. The command targets the existing published Digital Marketing page and stops if the page has existing editor content or Page Builder data. It installs nine sections from Figma `215:4`, imports the original photos, and resolves both CTA links to the published Contact page. Edit the result under **Pages → Digital Marketing → PRMS — Page Builder**.
 
+### FAQ
+
+Run `wp prms seed-faq --dry-run` and then `wp prms seed-faq --apply` from the WordPress root with ACF Pro active. The command targets an existing empty page with the slug `faq`, requires published Contact and Jobseekers pages for the buttons, and preserves the FAQ page's publication status. It refuses to overwrite existing editor content or Page Builder data.
+
+In **Pages → FAQ → PRMS — Page Builder**, open **FAQ Explorer** to edit the questions, rich-text answers, category labels, and search placeholder. To categorize a question, copy the matching key from the Categories repeater. Leave it blank for a question that should appear under All only. The desktop layout follows Figma `2040:1205`. The starter answer shown in Figma is carried over, and the other six are adapted from the [existing PRMS FAQ](https://www.prms.co.in/faq).
+
 The consultation form uses the site's WordPress administration email as its recipient and WordPress mail delivery. Confirm mail delivery on staging before relying on the form for enquiries. The finalized source frame is desktop-only, so tablet and mobile follow the theme breakpoints.
 
 ### About page
