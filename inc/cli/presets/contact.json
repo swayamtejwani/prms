@@ -76,16 +76,6 @@
 		]
 	},
 	{
-		"acf_fc_layout": "location_map",
-		"heading": "PRMS Corporate Office",
-		"image": "map.png",
-		"directions": {
-			"title": "Get Directions on Google Maps",
-			"url": "https://www.google.com/maps/search/?api=1&query=217%2C%201st%20floor%2C%207%20'A'%20Main%20Road%2C%204th%20Cross%20Hampi%20Nagar%2C%20Vijayanagar%202nd%20Stage%2C%20Bengaluru%20560104",
-			"target": "_blank"
-		}
-	},
-	{
 		"acf_fc_layout": "call_to_action",
 		"variant": "contact_trust",
 		"heading": "Your People. Your Growth. Our Expertise.",

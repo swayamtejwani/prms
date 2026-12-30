@@ -40,7 +40,7 @@ In **Pages → FAQ → PRMS — Page Builder**, open **FAQ Explorer** to edit th
 
 ### Contact
 
-From the WordPress root, run `wp prms seed-contact --dry-run` and then `wp prms seed-contact --apply`. The existing `contact` page must be empty and the Jobseekers page must be published. The command keeps the page's publication status and imports the original design assets. Update the office address, phone, email, business hours and directions in **Pages → Contact → PRMS — Page Builder**. Review the address and directions together before publication. The design contains conflicting city labels and uses an illustrative map, so the preset links to a Maps search for the displayed street address.
+From the WordPress root, run `wp prms seed-contact --dry-run` and then `wp prms seed-contact --apply`. The existing `contact` page must be empty and the Jobseekers page must be published. The command keeps the page's publication status, imports the assets for the six preset sections, and leaves the map out. Update the office address, phone, email and business hours in **Pages → Contact → PRMS — Page Builder**.
 
 Under **Contact Enquiries → Settings**, enter one notification email or a comma-separated list (initially `swayam.tejwani@gmail.com`). WordPress sends each enquiry notification to all configured addresses. Under **Contact Enquiries → Submissions**, search by name or email, filter by interest, click the Submitted header to sort, and use the native Trash and bulk actions. The submission detail includes the message and mail status. A submission is saved before WordPress attempts email delivery.
 

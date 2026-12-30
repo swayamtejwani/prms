@@ -47,8 +47,8 @@ function prms_seed_contact( $args, $assoc_args ) {
 
 	$preset = __DIR__ . '/presets/contact.json';
 	$rows = is_readable( $preset ) ? json_decode( file_get_contents( $preset ), true ) : null;
-	if ( ! is_array( $rows ) || 7 !== count( $rows ) ) {
-		WP_CLI::error( 'The seven-section Contact preset could not be loaded.' );
+	if ( ! is_array( $rows ) || 6 !== count( $rows ) ) {
+		WP_CLI::error( 'The six-section Contact preset could not be loaded.' );
 	}
 
 	$definitions = array_column( $field['layouts'], 'sub_fields', 'name' );
@@ -86,7 +86,7 @@ function prms_seed_contact( $args, $assoc_args ) {
 		WP_CLI::log( sprintf( '%02d %s — %s', $index + 1, $row['acf_fc_layout'], wp_strip_all_tags( $row['heading'] ?? 'Contact options' ) ) );
 	}
 	if ( ! $apply ) {
-		WP_CLI::success( 'Validated seven Contact sections. No data or attachments were written.' );
+		WP_CLI::success( 'Validated six Contact sections. No data or attachments were written.' );
 		return;
 	}
 
@@ -113,7 +113,7 @@ function prms_seed_contact( $args, $assoc_args ) {
 	if ( ! prms_builder_values_match( $keyed, get_field( $field['key'], $page_id, false ) ) ) {
 		WP_CLI::error( 'The saved fields did not round-trip. Review Contact before retrying.' );
 	}
-	WP_CLI::success( 'Saved and verified seven editable Contact sections.' );
+	WP_CLI::success( 'Saved and verified six editable Contact sections.' );
 }
 
 WP_CLI::add_command( 'prms seed-contact', 'prms_seed_contact' );
