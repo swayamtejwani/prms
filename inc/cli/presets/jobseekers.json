@@ -70,32 +70,17 @@
 			{
 				"title": "Prepare Your Profile",
 				"description": "Build a compelling resume and professional profile that showcases your skills and experience effectively.",
-				"image": "profile.png",
-				"link": {
-					"title": "Read More",
-					"url": "#",
-					"target": ""
-				}
+				"image": "profile.png"
 			},
 			{
 				"title": "Explore Opportunities",
 				"description": "Browse roles across industries, set up job alerts and stay informed about new openings that match your goals.",
-				"image": "opportunities.png",
-				"link": {
-					"title": "Read More",
-					"url": "#",
-					"target": ""
-				}
+				"image": "opportunities.png"
 			},
 			{
 				"title": "Stay Connected",
 				"description": "Join our talent network to receive personalized job recommendations and career insights from PRMS.",
-				"image": "network.png",
-				"link": {
-					"title": "Read More",
-					"url": "#",
-					"target": ""
-				}
+				"image": "network.png"
 			}
 		]
 	},
