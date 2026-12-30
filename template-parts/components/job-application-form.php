@@ -27,7 +27,7 @@ $prms_privacy = get_privacy_policy_url();
 			<label><?php esc_html_e( 'Full Name', 'prms' ); ?> <span aria-hidden="true">*</span><input name="full_name" required autocomplete="name" maxlength="120"></label>
 			<label><?php esc_html_e( 'Email Address', 'prms' ); ?> <span aria-hidden="true">*</span><input name="email" type="email" required autocomplete="email" maxlength="254"></label>
 			<label><?php esc_html_e( 'Phone Number', 'prms' ); ?> <span aria-hidden="true">*</span><input name="phone" type="tel" required autocomplete="tel" maxlength="30"></label>
-			<label><?php esc_html_e( 'Résumé / CV', 'prms' ); ?> <span aria-hidden="true">*</span><input name="resume" type="file" required aria-describedby="prms-job-resume-types" accept=".pdf,.doc,.docx"><small id="prms-job-resume-types"><?php esc_html_e( 'PDF, DOC or DOCX. Maximum 5 MB.', 'prms' ); ?></small></label>
+			<label><?php esc_html_e( 'Resume / CV', 'prms' ); ?> <span aria-hidden="true">*</span><input name="resume" type="file" required aria-describedby="prms-job-resume-types" accept=".pdf,.doc,.docx"><small id="prms-job-resume-types"><?php esc_html_e( 'PDF, DOC or DOCX. Maximum 5 MB.', 'prms' ); ?></small></label>
 			<label class="prms-job-application__wide"><?php esc_html_e( 'Cover Letter (optional)', 'prms' ); ?><textarea name="cover_letter" rows="4" maxlength="5000"></textarea></label>
 		</div>
 		<label class="prms-job-application__consent">
